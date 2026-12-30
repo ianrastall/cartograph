@@ -1,8 +1,8 @@
 # Cartograph C17 0.2.1 – handoff
 
-30 December 2026. Exploring, practice rounds, the capital and biggest cities of each country, settings and text size, installer. See the [migration](docs/migration.md). 0.2.1 corrects capitals. Installed on the user's account and committed locally on 30 December 2026; nothing is published, and there is no remote.
+30 December 2026. Exploring, practice rounds, the capital and biggest cities of each country, settings and text size, installer. See the [migration](docs/migration.md). 0.2.1 corrects capitals. Published at <https://github.com/ianrastall/cartograph>.
 
-**This is a geography quiz, not a road map.** 0.1.0 also had streets, roads, exact borders and detailed shores from the user's 250 GB of Offline Maps, and 160,756 towns. The user tried it and wanted none of that: capital, biggest cities, and that's it. It is all in commit `066d2a8` if it is ever needed. Don't bring it back unasked.
+**This is a geography quiz, not a road map.** 0.1.0 also had streets, roads, exact borders and detailed shores, read from map packages of 250 GB, and 160,756 towns. In use that was far too much: capital, biggest cities, and that's it. It is all in commit `066d2a8` if it is ever needed.
 
 ## Layout
 
@@ -29,7 +29,7 @@ In a search, a city whose name is typed in full comes first ("milan" is Milan, n
 
 ## The window on the screen
 
-Windows may open a window behind a taskbar at the top, where its title bar cannot be reached; the user has theirs there. `MainWindow::keepOnScreen` moves the window into the free part of the screen: at the start, also for a position saved earlier, when the taskbar or the screen changes, and after larger text. The rule itself is `app/placement.hpp`. The offscreen screens of the tests have no taskbar, so check a change with a real one.
+Windows may open a window behind a taskbar at the top, where its title bar cannot be reached. `MainWindow::keepOnScreen` moves the window into the free part of the screen: at the start, also for a position saved earlier, when the taskbar or the screen changes, and after larger text. The rule itself is `app/placement.hpp`. The offscreen screens of the tests have no taskbar, so check a change with a real one.
 
 ## Tests
 

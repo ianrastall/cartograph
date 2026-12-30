@@ -1,7 +1,7 @@
 # Installs, starts, updates and removes a trial version in a scratch folder. Nothing appears on the screen or in the Start menu.
 $ErrorActionPreference = 'Stop'
 $base = (Resolve-Path "$PSScriptRoot\..").Path
-. "$base\..\local.ps1"
+if (!$env:Qt6_ROOT) { . "$base\..\local.ps1" }
 $offscreen = "$env:Qt6_ROOT\plugins\platforms"
 $work = "$base\build\trial-$([guid]::NewGuid())"
 New-Item -ItemType Directory -Path "$work\profile\Cartograph C17" -Force | Out-Null

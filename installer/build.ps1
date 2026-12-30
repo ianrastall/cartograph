@@ -6,8 +6,14 @@ $ErrorActionPreference = 'Stop'
 $base = (Resolve-Path "$PSScriptRoot\..").Path
 if (!$Out) { $Out = $base }
 if (!$Trial) {
-    & pwsh -NoProfile -File "$base\..\build.ps1" cartograph Release
-    if ($LASTEXITCODE) { throw 'The build or its tests failed.' }
+    if (Test-Path -LiteralPath "$base\..\local.ps1") { . "$base\..\local.ps1" }        # where Visual Studio and Qt are
+    Push-Location $base
+    try {
+        foreach ($step in { cmake --preset windows-msvc-release }, { cmake --build --preset windows-msvc-release }, { ctest --preset windows-msvc-release }) {
+            & $step
+            if ($LASTEXITCODE) { throw 'The build or its tests failed.' }
+        }
+    } finally { Pop-Location }
 }
 $version = (Get-Item -LiteralPath "$base\build\windows-msvc-release\bin\CartographC17.exe").VersionInfo.ProductVersion
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'No version.' }
