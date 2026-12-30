@@ -9,7 +9,7 @@
     <Original Condition="'$(Original)'==''">D:\unity\cartograph\Cartograph</Original>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs;Streets.cs;Unity.cs" />
+    <Compile Include="Program.cs;Unity.cs" />
     <Compile Include="$(Original)\Assets\Atlas.cs" />
     <Compile Include="$(Original)\Assets\Chart.cs" />
     <Compile Include="$(Original)\Assets\RegionalRoads.cs" />

@@ -47,14 +47,14 @@ void checkWindow(QApplication &app, MainWindow &window, AtlasModel &model, QuizM
     type("braz", Qt::Key_Return);
     expect(model.card().title == "Brazil" && !hits->isVisible() && search->text().isEmpty(), "Enter opens the first result");
     ok = save("country") && ok;
-    type("Springfield Illinois", 0);
-    expect(hits->isVisible() && hits->count() == 1, "results while typing");
+    type("milan", 0);
+    expect(hits->isVisible() && hits->count() >= 1 && hits->item(0)->text().contains("Italy"), "results while typing");
     ok = save("search") && ok;
     type({}, Qt::Key_Return);
-    expect(model.town() >= 0, "a town opens");
+    expect(model.city() >= 0 && model.card().context == "Italy", "a city opens");
     ok = save("city") && ok;
-    click("Country View");
-    expect(model.town() < 0 && model.card().title.startsWith("United States"), "back to its country");
+    click("Country");
+    expect(model.city() < 0 && model.card().title == "Italy", "back to its country");
     model.fit();
     const QPointF brasilia = model.toScreen({-47.88f, -15.79f}) / d;
     mouse(QEvent::MouseButtonPress, brasilia, Qt::LeftButton, Qt::LeftButton);
@@ -197,11 +197,16 @@ void checkWindow(QApplication &app, MainWindow &window, AtlasModel &model, QuizM
     expect(quiz.over() && quiz.score() == 10, "the round on the map ends");
     key(Qt::Key_Escape);
 
-    // ---- Names of towns ----
-    type("belgium", Qt::Key_Return);
-    ok = save("towns") && ok;
+    // ---- Names of cities ----
+    for (const char *name : {"luxembourg", "united states of america", "france"}) {
+        type(name, Qt::Key_Return);
+        ok = save("cities-" + QString(name).left(6)) && ok;
+        int count = 0, own = 0;
+        for (int i : model.citiesInView()) { own += cg_city_at(model.atlas(), i)->home == model.selected(); ++count; }
+        expect(own > 1 && own < 10 && count < 60, "the capital and the biggest cities");
+    }
     double slowest = 0;
-    for (float zoom = 8; zoom < 1000; zoom *= 1.5f) {
+    for (float zoom = 1; zoom < 1000; zoom *= 1.5f) {
         model.magnify(zoom / model.zoom(), QRectF(map->rect()).center() * d);
         map->grab();                        // draws the map; the second time only the names are new
         QElapsedTimer clock;
@@ -212,62 +217,23 @@ void checkWindow(QApplication &app, MainWindow &window, AtlasModel &model, QuizM
     printf("names on the map: %.1f ms at most\n", slowest);
     model.locate();
     app.processEvents();
-    bool town = false;
-    for (int y = 100; y < map->height() - 20 && !town; y += 6) for (int x = 100; x < map->width() - 20 && !town; x += 10) {
+    bool city = false;
+    for (int y = 100; y < map->height() - 20 && !city; y += 6) for (int x = 100; x < map->width() - 20 && !city; x += 10) {
         const QPointF p(x, y);
         if (map->childAt(x, y)) continue;
         mouse(QEvent::MouseMove, p, Qt::NoButton, Qt::NoButton);
         if (map->cursor().shape() != Qt::PointingHandCursor) continue;
+        const float zoom = model.zoom();
         mouse(QEvent::MouseButtonPress, p, Qt::LeftButton, Qt::LeftButton);
         mouse(QEvent::MouseButtonRelease, p, Qt::LeftButton, Qt::NoButton);
-        town = model.town() >= 0;
+        city = model.city() >= 0 && model.zoom() == zoom;
     }
-    expect(town, "the name of a town opens its card");
-    ok = save("town") && ok;
-    // ---- Streets ----
-    auto wait = [&](auto until) {
-        QElapsedTimer t;
-        for (t.start(); !until() && t.elapsed() < 5000;) app.processEvents(QEventLoop::AllEvents, 20);
-        app.processEvents();
-        return until();
-    };
-    auto *makers = [&] { for (auto *l : map->findChildren<QLabel *>()) if (l->openExternalLinks()) return l; return static_cast<QLabel *>(nullptr); }();
-    auto afar = [&] { model.magnify(.0001f, {}); app.processEvents(); return !model.details() && !makers->isVisible(); };
-    expect(makers && afar(), "no streets from afar");
-    type("Andorra la Vella", 0);
-    for (int i = 0; i < hits->count(); ++i) if (hits->item(i)->text().contains("La Vella", Qt::CaseInsensitive)) { model.choose(i); break; }
-    search->clear();
-    model.locate();
-    expect(wait([&] { return model.streets() && makers->isVisible() && makers->text().contains("OpenStreetMap"); }), "streets, and who made them");
-    ok = save("streets") && ok;
-    expect(!model.streetNamesInView().isEmpty(), "names of streets");
-    model.magnify(3, QPointF(model.width() / 2.0, model.height() / 2.0));
-    expect(model.streets(), "streets stay until there are better ones");
-    expect(wait([&] { return !model.detailsLoading(); }), "closer streets");
-    wait([t = QElapsedTimer(), started = false]() mutable { if (!started) { t.start(); started = true; } return t.elapsed() > 400; });
-    ok = save("streets-near") && ok;
-    press("Roads");
-    expect(!model.streets() && model.details() && makers->isVisible(), "only shores and water without roads");
-    press("Roads");
-    expect(model.streets(), "streets come back");
-    expect(afar(), "streets go when they are too small");
-    // The harbour of Monaco is missing in the outlines of the atlas.
-    model.search("Monaco");
+    expect(city, "the name of a city opens its card and leaves the map alone");
+    ok = save("city-on-map") && ok;
+    model.search("Texas");
     model.choose(0);
-    const cg_point harbour{7.4265f, 43.7350f}, rock{7.4245f, 43.7312f};
-    auto closer = [&](float zoom) {
-        model.magnify(zoom / model.zoom(), QPointF(model.width() / 2.0, model.height() / 2.0));
-        model.pan(rock, {});
-    };
-    closer(20000);
-    expect(wait([&] { return model.details() && !model.detailsLoading(); }), "shores");
-    ok = save("shores") && ok;
-    const int monaco = model.placeAt(model.toScreen(rock));
-    expect(model.placeName(monaco) == "Monaco" && model.placeAt(model.toScreen(harbour)) == -1, "the harbour is water");
-    const cg_point beausoleil{7.4140f, 43.7371f};
-    expect(wait([&] { model.picture(); return model.placeName(model.placeAt(model.toScreen(beausoleil))) == "France"; }), "the town behind Monaco is in France");
-    ok = save("borders") && ok;
-    expect(afar(), "back to the outlines");
+    ok = save("division") && ok;
+    model.backToCountry();
     model.fit();
 
     // ---- Size of the text ----
@@ -325,7 +291,7 @@ void checkWindow(QApplication &app, MainWindow &window, AtlasModel &model, QuizM
     AtlasModel model2(5);
     QuizModel quiz2(model2, 5);
     MainWindow window2(model2, quiz2, again);
-    expect(!model2.water() && model2.roads() && model2.page() == AtlasModel::Page::Geography && quiz2.area() == 3, "switches come back");
+    expect(!model2.water() && model2.page() == AtlasModel::Page::Geography && quiz2.area() == 3, "switches come back");
     expect(window2.size() == QSize(1100, 700), "the size of the window comes back");
     expect(qFuzzyCompare(app.font().pointSizeF(), plain * .9), "the size of the text comes back");
     app.exit(ok ? 0 : 1);

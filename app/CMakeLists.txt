@@ -1,8 +1,8 @@
 find_package(Qt6 6.12 REQUIRED COMPONENTS Core Widgets)
 set(CMAKE_AUTOMOC ON)
 add_library(cartograph_vm STATIC ../viewmodels/atlas_model.cpp ../viewmodels/atlas_model.hpp
-    ../viewmodels/quiz_model.cpp ../viewmodels/quiz_model.hpp ../viewmodels/street_loader.cpp ../viewmodels/street_loader.hpp
-    ../services/offline_maps.cpp ../services/offline_maps.hpp ../services/settings.cpp ../services/settings.hpp)
+    ../viewmodels/quiz_model.cpp ../viewmodels/quiz_model.hpp
+    ../services/settings.cpp ../services/settings.hpp)
 target_include_directories(cartograph_vm PUBLIC ../viewmodels ../services)
 target_link_libraries(cartograph_vm PUBLIC Qt6::Core cartograph_core)
 configure_file(icon.rc.in "${CMAKE_CURRENT_BINARY_DIR}/icon.rc" @ONLY)
@@ -16,7 +16,7 @@ if(MSVC)
     endforeach()
 endif()
 if(BUILD_TESTING)
-    foreach(t atlas quiz settings loading)
+    foreach(t atlas quiz settings)
         add_executable(${t}_test ../tests/${t}.cpp)
         target_link_libraries(${t}_test PRIVATE cartograph_vm)
         if(MSVC)
@@ -26,7 +26,6 @@ if(BUILD_TESTING)
     foreach(t atlas quiz settings)
         add_test(NAME viewmodel.${t} COMMAND ${t}_test "${CMAKE_SOURCE_DIR}/content/atlas")
     endforeach()
-    add_test(NAME viewmodel.loading COMMAND loading_test "${CMAKE_SOURCE_DIR}/content/atlas" "${CMAKE_SOURCE_DIR}/tests/maps")
     # Off screen, Qt takes its fonts from a folder. The usual one of Windows makes sizes and pictures real.
     foreach(f segoeui segoeuib seguisym)
         file(COPY "$ENV{SystemRoot}/Fonts/${f}.ttf" DESTINATION "${CMAKE_BINARY_DIR}/fonts")
@@ -34,7 +33,7 @@ if(BUILD_TESTING)
     foreach(t screen screen-150 screen-small)
         add_test(NAME app.${t} COMMAND CartographC17 --smoke-test WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}/tests")
     endforeach()
-    set_tests_properties(viewmodel.atlas viewmodel.quiz viewmodel.settings viewmodel.loading app.screen app.screen-150 app.screen-small PROPERTIES TIMEOUT 60
+    set_tests_properties(viewmodel.atlas viewmodel.quiz viewmodel.settings app.screen app.screen-150 app.screen-small PROPERTIES TIMEOUT 60
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QPA_FONTDIR=${CMAKE_BINARY_DIR}/fonts;QT_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt6::Core>/../plugins"
         ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
     foreach(t screen screen-150 screen-small)

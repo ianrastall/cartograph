@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(Cartograph VERSION 0.1.0 LANGUAGES C CXX)
+project(Cartograph VERSION 0.2.0 LANGUAGES C CXX)
 include(CTest)
 option(CARTOGRAPH_GUI "Build the Qt desktop preview" ON)
 set(CMAKE_C_STANDARD 17)
@@ -13,9 +13,7 @@ if(MSVC AND MSVC_VERSION GREATER_EQUAL 1952)
 endif()
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
-add_library(cartograph_core STATIC core/atlas.c core/chart.c core/file_windows.c core/borders.c core/fold.c core/ground.c core/inflate.c core/maps.c core/nearest.c
-    core/package_windows.c core/search.c core/tile.c)
-target_link_libraries(cartograph_core PRIVATE winsqlite3)
+add_library(cartograph_core STATIC core/atlas.c core/chart.c core/file_windows.c core/fold.c core/search.c)
 target_compile_definitions(cartograph_core PRIVATE CG_VERSION="${PROJECT_VERSION}" _CRT_SECURE_NO_WARNINGS)
 target_include_directories(cartograph_core PUBLIC core)
 add_executable(cartograph-cli cli/main.c)
@@ -25,6 +23,7 @@ target_link_libraries(cartograph-cli PRIVATE cartograph_core shell32)
 # The atlas goes beside the programs.
 file(GLOB_RECURSE atlas_files CONFIGURE_DEPENDS content/atlas/*)
 add_custom_command(OUTPUT atlas.stamp
+    COMMAND "${CMAKE_COMMAND}" -E rm -rf "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/atlas"
     COMMAND "${CMAKE_COMMAND}" -E copy_directory_if_different "${CMAKE_CURRENT_SOURCE_DIR}/content/atlas" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/atlas"
     COMMAND "${CMAKE_COMMAND}" -E touch atlas.stamp
     DEPENDS ${atlas_files})
@@ -36,17 +35,9 @@ if(BUILD_TESTING)
     target_link_libraries(core_test PRIVATE cartograph_core)
     file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/damaged")
     add_test(NAME core.atlas COMMAND core_test "${CMAKE_CURRENT_SOURCE_DIR}/content/atlas" "${CMAKE_CURRENT_SOURCE_DIR}/tests/reference" "${CMAKE_BINARY_DIR}/damaged")
-    add_executable(streets_test tests/streets.c)
-    target_compile_definitions(streets_test PRIVATE _CRT_SECURE_NO_WARNINGS)
-    target_link_libraries(streets_test PRIVATE cartograph_core)
-    if(MSVC)
-        target_compile_options(streets_test PRIVATE /utf-8)
-    endif()
-    add_test(NAME core.streets COMMAND streets_test "${CMAKE_CURRENT_SOURCE_DIR}/content/atlas" "${CMAKE_CURRENT_SOURCE_DIR}/tests/maps"
-        "${CMAKE_CURRENT_SOURCE_DIR}/tests/reference/streets.txt" "${CMAKE_BINARY_DIR}/damaged")
-    add_test(NAME cli.search COMMAND cartograph-cli "${CMAKE_CURRENT_SOURCE_DIR}/content/atlas" search "Springfield Illinois")
-    set_tests_properties(cli.search PROPERTIES PASS_REGULAR_EXPRESSION "^Springfield\tIllinois\tUnited States")
-    set_tests_properties(core.atlas core.streets cli.search PROPERTIES TIMEOUT 120)
+    add_test(NAME cli.search COMMAND cartograph-cli "${CMAKE_CURRENT_SOURCE_DIR}/content/atlas" search "Paris France")
+    set_tests_properties(cli.search PROPERTIES PASS_REGULAR_EXPRESSION "^Paris\t[^\t]*\tFrance")
+    set_tests_properties(core.atlas cli.search PROPERTIES TIMEOUT 120)
 endif()
 if(MSVC)
     foreach(t cartograph_core cartograph-cli)

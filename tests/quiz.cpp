@@ -107,10 +107,10 @@ static void run(AtlasModel &m) {
     q.stop();
     CHECK(!m.practice() && m.selected() == last && m.highlighted() == last);
 
-    // A round before the first answer leaves the chosen place alone, but not a town.
-    find(m, "Springfield Illinois");
+    // A round before the first answer leaves the chosen place alone, but not a city.
+    find(m, "Chicago");
     q.start(Game::FindOnMap);
-    CHECK(m.town() < 0);
+    CHECK(m.city() < 0);
     q.stop();
     CHECK(m.card().title.startsWith("United States"));
 
@@ -145,13 +145,14 @@ static void run(AtlasModel &m) {
     }
     std::printf("rounds in countries: %d without questions, %d with fewer than four\n", empty, few);
 
-    // Names of towns
+    // Names of cities: only a few
     find(m, "Belgium");
-    const auto towns = m.townsInView();
-    CHECK(towns.size() > 10);
-    find(m, "Tokyo");
+    const auto cities = m.citiesInView();
+    CHECK(cities.size() > 3 && cities.size() < 20);
+    find(m, "Illinois");
+    CHECK(m.layer() > 0);
     m.fit();
-    CHECK(m.townsInView().isEmpty());
+    for (int i : m.citiesInView()) CHECK(cg_city_at(m.atlas(), i)->home == cg_city_at(m.atlas(), m.citiesInView().first())->home);
 }
 
 int main(int argc, char **argv) {

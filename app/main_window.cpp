@@ -1,4 +1,5 @@
 #include "main_window.hpp"
+#include "placement.hpp"
 #include "map_view.hpp"
 #include "practice_panel.hpp"
 #include "theme.hpp"
@@ -16,6 +17,7 @@
 #include <QTextBrowser>
 #include <QTimer>
 #include <QVBoxLayout>
+#include <QWindow>
 
 // Fusion only darkens a button that is on; here it also takes the colour of a selection.
 static void showWhenOn(QPushButton *b) {
@@ -30,7 +32,9 @@ MainWindow::MainWindow(AtlasModel &model, QuizModel &quiz, Settings &settings)
     size_.apply([=, this] {
         setMinimumSize(std::min(size_.px(TextSize::WindowWidth), room.width()), std::min(size_.px(TextSize::WindowHeight), room.height() - 32));
     });
-    if (!restoreGeometry(settings_.bytes("window"))) resize(QSize(size_.px(1320), size_.px(820)).boundedTo(room * .9));
+    const bool again = restoreGeometry(settings_.bytes("window"));
+    if (!again) resize(QSize(size_.px(1320), size_.px(820)).boundedTo(room * .9));
+    keepOnScreen(!again);
     auto *all = new QVBoxLayout(this);
     all->setContentsMargins(0, 0, 0, 0);
     all->setSpacing(0);
@@ -116,16 +120,8 @@ MainWindow::MainWindow(AtlasModel &model, QuizModel &quiz, Settings &settings)
         row->addWidget(b);
         return b;
     };
-    toggle(tr("Roads"), "roads", [this](bool on) { model_.setRoads(on); });
     names_ = toggle(tr("Labels"), "labels", [this](bool on) { map_->setLabels(on); });
     toggle(tr("Water"), "water", [this](bool on) { model_.setWater(on); });
-    streets_ = new QLabel(map_);
-    streets_->setAutoFillBackground(true);
-    streets_->setContentsMargins(6, 2, 6, 3);
-    streets_->setTextInteractionFlags(Qt::LinksAccessibleByMouse);
-    streets_->setOpenExternalLinks(true);
-    streets_->hide();
-    connect(&model_, &AtlasModel::detailsChanged, this, &MainWindow::showStreets);
     hits_ = new QListWidget(this);
     hits_->hide();
     hits_->setAccessibleName(tr("Search results"));
@@ -193,7 +189,7 @@ void MainWindow::makeSizeButtons(QHBoxLayout *bar) {
         settings_.set("text", size_.percent());
         if (model_.ready()) showCard();
         if (quiz_.active()) practice_->refresh();
-        QMetaObject::invokeMethod(this, &MainWindow::placeOverlays, Qt::QueuedConnection);
+        QMetaObject::invokeMethod(this, [this] { keepOnScreen(false); placeOverlays(); }, Qt::QueuedConnection);
     });
 }
 
@@ -206,32 +202,44 @@ void MainWindow::about() {
     box->setText(tr("<h3>Cartograph C17 %1</h3>"
         "<p>An offline atlas. Its own code is in the public domain.</p>"
         "<p><b>Facts</b>: CIA World Factbook, with the dates of its figures.<br>"
-        "<b>Towns and divisions</b>: <a href='https://github.com/dr5hn/countries-states-cities-database'>Countries, States and Cities Database</a>, "
+        "<b>Cities and divisions</b>: <a href='https://github.com/dr5hn/countries-states-cities-database'>Countries, States and Cities Database</a>, "
         "under the <a href='https://opendatacommons.org/licenses/odbl/1-0/'>ODbL 1.0</a>.<br>"
-        "<b>Rivers, lakes, roads, major towns</b>: Natural Earth.<br>"
+        "<b>Rivers and lakes</b>: Natural Earth.<br>"
         "<b>Borders and centres</b>: geoBoundaries, GeoNames, and © <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap contributors</a> (ODbL).<br>"
-        "<b>Flags</b>: Flagpedia.<br>"
-        "<b>Streets, borders, shores and water up close</b>: the regions downloaded with Offline Maps, if there are any. © OpenStreetMap contributors, Geofabrik (ODbL).</p>"
+        "<b>Flags</b>: Flagpedia.</p>"
         "<p>Uses Qt %2 under the LGPL 3. All licences are in the <i>licences</i> folder beside the program.</p>").arg(cg_version(), qVersion()));
     box->open();
 }
 
-// The makers of the streets and shores are named wherever these show.
-void MainWindow::showStreets() {
-    const bool there = model_.details() != nullptr;
-    if (!there && model_.detailsLoading()) {
-        // Most take less time than it takes to read a message.
-        QTimer::singleShot(500, this, [this] {
-            if (model_.details() || !model_.detailsLoading()) return;
-            streets_->setText(tr("Loading details…"));
-            streets_->show();
-            placeOverlays();
-        });
-        return;
-    }
-    if (there) streets_->setText(tr("Details © <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap contributors</a>, Geofabrik"));
-    if (there != streets_->isVisibleTo(map_)) streets_->setVisible(there);
-    placeOverlays();
+// Windows may put a window behind a taskbar at the top or the left, where its title bar cannot be reached.
+void MainWindow::keepOnScreen(bool middle) {
+    if (windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen | Qt::WindowMinimized)) return;
+    winId();                                            // or the frame is not known yet
+    const QMargins frame = windowHandle()->frameMargins();
+    const QScreen *on = QGuiApplication::screenAt(frameGeometry().center());
+    const QRect room = (on && !middle ? on : screen())->availableGeometry();
+    const QSize size = this->size().boundedTo(room.marginsRemoved(frame).size()).expandedTo(minimumSize());
+    const QPoint to = placed({pos(), size.grownBy(frame)}, room, middle).topLeft();
+    if (size != this->size()) resize(size);
+    if (to != pos()) move(to);
+}
+
+void MainWindow::showEvent(QShowEvent *e) {
+    QWidget::showEvent(e);
+    if (e->spontaneous() || watching_) return;
+    // The taskbar may move, or the screen change, while the window is open.
+    watching_ = true;
+    auto watch = [this](QScreen *s) {
+        disconnect(room_);
+        if (s) room_ = connect(s, &QScreen::availableGeometryChanged, this, [this] { keepOnScreen(false); });
+    };
+    connect(windowHandle(), &QWindow::screenChanged, this, watch);
+    watch(screen());
+}
+
+void MainWindow::changeEvent(QEvent *e) {
+    QWidget::changeEvent(e);
+    if (e->type() == QEvent::WindowStateChange && watching_) QMetaObject::invokeMethod(this, [this] { keepOnScreen(false); }, Qt::QueuedConnection);
 }
 
 void MainWindow::closeEvent(QCloseEvent *e) {
@@ -306,24 +314,21 @@ QWidget *MainWindow::makeCard() {
 
     auto *actions = new QHBoxLayout;
     actions->setSpacing(6);
-    locate_ = new QPushButton;
+    locate_ = new QPushButton(tr("Locate"));
     second_ = new QPushButton;
-    capital_ = new QPushButton;
     size_.apply([this] {
         kicker_->setFont(size_.font(.85, true));
         flag_->setFixedSize(size_.px(72), size_.px(48));
         title_->setFont(size_.font(2, true));
         subtitle_->setFont(size_.font(1.15));
-        for (QPushButton *b : {locate_, second_, capital_}) b->setMinimumHeight(size_.px(34));
+        for (QPushButton *b : {locate_, second_}) b->setMinimumHeight(size_.px(34));
     });
     actions->addWidget(locate_, 1);
     actions->addWidget(second_, 1);
     all->addLayout(actions);
-    all->addWidget(capital_);
     connect(locate_, &QPushButton::clicked, &model_, &AtlasModel::locate);
-    connect(capital_, &QPushButton::clicked, &model_, &AtlasModel::zoomToCapital);
     connect(second_, &QPushButton::clicked, this, [this] {
-        if (model_.town() < 0 && model_.layer() == 0) model_.openDivisions(); else model_.backToCountry();
+        if (model_.city() < 0 && model_.layer() == 0) model_.openDivisions(); else model_.backToCountry();
     });
 
     pages_ = new QWidget;
@@ -365,12 +370,9 @@ void MainWindow::showCard() {
         flag.setDevicePixelRatio(d);
     }
     flag_->setPixmap(flag);
-    locate_->setText(c.town ? tr("City View") : tr("Locate"));
-    second_->setText(c.town ? tr("Country View") : c.inside ? tr("Back to Country") : tr("Divisions (%1)").arg(c.divisions));
-    second_->setVisible(c.town || c.inside || c.divisions > 0);
-    capital_->setText(c.inside ? tr("Zoom to Centre") : tr("Zoom to Capital"));
-    capital_->setVisible(c.pinned);
-    pages_->setVisible(!c.town);
+    second_->setText(c.city ? tr("Country Card") : c.inside ? tr("Back to Country") : tr("Divisions (%1)").arg(c.divisions));
+    second_->setVisible(c.city || c.inside || c.divisions > 0);
+    pages_->setVisible(!c.city);
     QString html;
     for (const AtlasModel::Row &row : c.rows) {
         if (!row.title.isEmpty()) html += "<p style='margin:0 0 2px 0; color:" + palette().color(QPalette::Link).name() + "'><b><small>" + row.title.toHtmlEscaped().toUpper() + "</small></b></p>";
@@ -405,8 +407,6 @@ void MainWindow::placeOverlays() {
     layers_->adjustSize();
     zoom_->move(16, map_->height() - zoom_->height() - 16);
     layers_->move(map_->width() - layers_->width() - 16, 14);
-    streets_->adjustSize();
-    streets_->move(map_->width() - streets_->width(), map_->height() - streets_->height());
     if (hits_->isVisible()) {
         int height = 2 * hits_->frameWidth();
         for (int i = 0; i < hits_->count(); ++i) height += hits_->sizeHintForRow(i);

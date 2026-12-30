@@ -20,13 +20,15 @@ class MainWindow final : public QWidget {
 public:
     MainWindow(AtlasModel &model, QuizModel &quiz, Settings &settings);
 protected:
+    void showEvent(QShowEvent *) override;
+    void changeEvent(QEvent *) override;
     void closeEvent(QCloseEvent *) override;
     void resizeEvent(QResizeEvent *) override;
     void keyPressEvent(QKeyEvent *) override;
     bool eventFilter(QObject *, QEvent *) override;
 private:
+    void keepOnScreen(bool middle);
     QWidget *makeCard();
-    void showStreets();
     void makeSizeButtons(QHBoxLayout *bar);
     void about();
     void showCard();
@@ -40,6 +42,8 @@ private:
     QuizModel &quiz_;
     Settings &settings_;
     TextSize size_;
+    bool watching_ = false;
+    QMetaObject::Connection room_;
     MapView *map_;
     QLineEdit *search_;
     QListWidget *hits_;
@@ -48,8 +52,8 @@ private:
     QButtonGroup *games_;
     QPushButton *random_, *end_, *names_;
     QWidget *zoom_, *layers_;
-    QLabel *kicker_, *context_, *flag_, *title_, *subtitle_, *status_, *streets_;
-    QPushButton *locate_, *second_, *capital_;
+    QLabel *kicker_, *context_, *flag_, *title_, *subtitle_, *status_;
+    QPushButton *locate_, *second_;
     QWidget *pages_;
     QTextBrowser *facts_;
 };

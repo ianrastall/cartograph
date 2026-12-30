@@ -1,5 +1,6 @@
 // Settings are kept, and a damaged file does no harm.
 #include "settings.hpp"
+#include "../app/placement.hpp"
 #include <QCoreApplication>
 #include <QFile>
 #include <QRandomGenerator>
@@ -58,6 +59,15 @@ int main(int argc, char **argv) {
     CHECK(nowhere.number("text", 100, 80, 200) == 90);
     qputenv("LOCALAPPDATA", "C:\\Some where");
     CHECK(Settings::defaultFile() == "C:/Some where/Cartograph C17/settings.ini");
+    // Below a taskbar at the top, the title bar can still be reached.
+    const QRect below(0, 48, 1920, 1032);
+    CHECK(placed({0, 0, 1553, 964}, below, false) == QRect(0, 48, 1553, 964));
+    CHECK(placed({0, 0, 1553, 964}, below, true) == QRect(183, 82, 1553, 964));
+    CHECK(placed({300, 100, 800, 600}, below, false) == QRect(300, 100, 800, 600));
+    CHECK(placed({1500, 900, 800, 600}, below, false) == QRect(1120, 480, 800, 600));
+    CHECK(placed({-500, 60, 2500, 1200}, below, false).topLeft() == QPoint(0, 48));         // larger than the room
+    CHECK(placed({0, 0, 800, 600}, {60, 0, 1860, 1080}, false).left() == 60);               // a taskbar at the left
+    CHECK(placed({-900, 10, 800, 600}, {-1280, 0, 1280, 1024}, false).left() == -900);      // a second screen
     std::printf("%d failed\n", failed);
     return failed ? 1 : 0;
 }

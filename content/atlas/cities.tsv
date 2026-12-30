@@ -1,0 +1,622 @@
+Afghanistan	Kabul	69.1813	34.5186	1	Kabul	Asia/Kabul
+Afghanistan	Kandahar	65.7101	31.6133	0	Kandahar	Asia/Kabul
+Afghanistan	Herat	62.1997	34.3482	0	Herat	Asia/Kabul
+Aland	Mariehamn	19.9490	60.0970	1	Mariehamn	Europe/Mariehamn
+Albania	Tirana	19.8189	41.3275	1	Tirana	Europe/Tirane
+Albania	Durrës	19.4252	41.3314	0	Durrës	Europe/Tirane
+Albania	Vlorë	19.4832	40.4686	0	Vlorë	Europe/Tirane
+Algeria	Algiers	3.0486	36.7650	1	Algiers	Africa/Algiers
+Algeria	Oran	-0.6359	35.6991	0	Oran	Africa/Algiers
+Algeria	Constantine	6.6147	36.3650	0	Constantine	Africa/Algiers
+American Samoa	Pago Pago	-170.7066	-14.2766	1		
+Andorra	Andorra	1.5266	42.5108	1		
+Angola	Luanda	13.2325	-8.8363	1	Luanda	Africa/Luanda
+Angola	Huambo	15.7392	-12.7761	0	Huambo	Africa/Luanda
+Angola	Lubango	13.4925	-14.9172	0	Huíla	Africa/Luanda
+Antigua and Barbuda	Saint John's	-61.8500	17.1180	1	Saint John	America/Antigua
+Argentina	Buenos Aires	-58.4325	-34.6107	1		
+Argentina	Córdoba	-64.1810	-31.4135	0	Córdoba	America/Argentina/Cordoba
+Argentina	Rosario	-60.6393	-32.9468	0	Santa Fe	America/Argentina/Cordoba
+Argentina	Mendoza	-68.8272	-32.8908	0	Mendoza	America/Argentina/Mendoza
+Argentina	San Miguel de Tucumán	-65.2226	-26.8241	0	Tucumán	America/Argentina/Tucuman
+Armenia	Yerevan	44.5116	40.1831	1	Yerevan	Asia/Yerevan
+Armenia	Gyumri	43.8453	40.7942	0	Shirak	Asia/Yerevan
+Armenia	Vanadzor	44.4939	40.8046	0	Lori	Asia/Yerevan
+Aruba	Oranjestad	-70.0255	12.5215	1	Oranjestad	America/Aruba
+Australia	Sydney	151.2073	-33.8678	0	New South Wales	Australia/Sydney
+Australia	Melbourne	144.9633	-37.8140	0	Victoria	Australia/Melbourne
+Australia	Brisbane	153.0281	-27.4679	0	Queensland	Australia/Brisbane
+Australia	Perth	115.8614	-31.9522	0	Western Australia	Australia/Perth
+Australia	Adelaide	138.5986	-34.9287	0	South Australia	Australia/Adelaide
+Australia	Canberra	149.1290	-35.2830	1	Australian Capital Territory	Australia/Sydney
+Austria	Vienna	16.3647	48.2020	1	Vienna	Europe/Vienna
+Austria	Graz	15.4500	47.0667	0	Styria	Europe/Vienna
+Austria	Linz	14.2861	48.3064	0	Upper Austria	Europe/Vienna
+Azerbaijan	Baku	49.8603	40.3972	1	Baku	Asia/Baku
+Azerbaijan	Sumqayit	49.6686	40.5897	0	Sumqayit	Asia/Baku
+Azerbaijan	Ganja	46.3606	40.6828	0	Ganja	Asia/Baku
+Bahamas	Nassau	-77.3333	25.0667	1	New Providence	America/Nassau
+Bahamas	Freeport	-78.7000	26.5333	0	Freeport	America/Nassau
+Bahrain	Manama	50.5831	26.2361	1	Capital	Asia/Bahrain
+Bangladesh	Dhaka	90.4066	23.7250	1	Dhaka	Asia/Dhaka
+Bangladesh	Chittagong	91.8000	22.3400	0	Chattogram	Asia/Dhaka
+Bangladesh	Khulna	89.5500	22.8200	0	Khulna	Asia/Dhaka
+Bangladesh	Rajshahi	88.6000	24.3700	0	Rajshahi	Asia/Dhaka
+Bangladesh	Sylhet	91.7355	24.8919	0	Sylhet	Asia/Dhaka
+Barbados	Bridgetown	-59.6165	13.1020	1	Saint Michael	America/Barbados
+Belarus	Minsk	27.5647	53.9019	1	Minsk	Europe/Minsk
+Belarus	Gomel	30.9754	52.4345	0	Gomel	Europe/Minsk
+Belarus	Vitebsk	30.2049	55.1904	0	Vitebsk	Europe/Minsk
+Belgium	Brussels	4.3314	50.8353	1	Brussels-Capital	Europe/Brussels
+Belgium	Antwerp	4.4035	51.2199	0	Antwerp	Europe/Brussels
+Belgium	Ghent	3.7167	51.0500	0	East Flanders	Europe/Brussels
+Belize	Belize City	-88.1976	17.4995	0	Belize	America/Belize
+Belize	San Ignacio	-89.0696	17.1588	0	Cayo	America/Belize
+Belize	Belmopan	-88.7671	17.2520	1	Cayo	America/Belize
+Benin	Cotonou	2.4044	6.3630	1	Littoral	Africa/Porto-Novo
+Benin	Porto-Novo	2.6036	6.4965	0	Ouémé	Africa/Porto-Novo
+Benin	Parakou	2.6303	9.3372	0	Borgou	Africa/Porto-Novo
+Bermuda	Hamilton	-64.7830	32.2940	1	Hamilton	Atlantic/Bermuda
+Bhutan	Thimphu	89.6390	27.4730	1	Thimphu	Asia/Thimphu
+Bhutan	Phuntsholing	89.3884	26.8516	0	Chukha	Asia/Thimphu
+Bolivia	Santa Cruz	-63.2277	-17.7526	0		
+Bolivia	La Paz	-68.1519	-16.4960	1	La Paz	America/La_Paz
+Bolivia	Cochabamba	-66.1568	-17.3895	0	Cochabamba	America/La_Paz
+Bosnia and Herzegovina	Sarajevo	18.3830	43.8500	1	Federation of Bosnia and Herzegovina	Europe/Sarajevo
+Bosnia and Herzegovina	Banja Luka	17.1939	44.7784	0	Republika Srpska	Europe/Sarajevo
+Bosnia and Herzegovina	Tuzla	18.6671	44.5384	0	Federation of Bosnia and Herzegovina	Europe/Sarajevo
+Botswana	Gaborone	25.9119	-24.6463	1	South-East	Africa/Gaborone
+Botswana	Francistown	27.5002	-21.1703	0		
+Botswana	Maun	23.4167	-19.9833	0	North-West	Africa/Gaborone
+Brazil	São Paulo	-46.6361	-23.5475	0	São Paulo	America/Sao_Paulo
+Brazil	Rio de Janeiro	-43.3307	-22.9201	0	Rio de Janeiro	America/Sao_Paulo
+Brazil	Belo Horizonte	-43.9378	-19.9208	0	Minas Gerais	America/Sao_Paulo
+Brazil	Brasília	-47.9180	-15.7814	1	Distrito Federal	America/Sao_Paulo
+Brazil	Salvador	-38.5108	-12.9711	0	Bahia	America/Bahia
+Brazil	Fortaleza	-38.5431	-3.7172	0	Ceará	America/Fortaleza
+Brazil	Manaus	-60.0128	-3.0436	0	Amazonas	America/Manaus
+Brazil	Porto Alegre	-51.2302	-30.0328	0	Rio Grande do Sul	America/Sao_Paulo
+Brunei	Bandar Seri Begawan	114.9333	4.8833	1	Brunei-Muara	Asia/Brunei
+Brunei	Kuala Belait	114.2312	4.5836	0	Belait	Asia/Brunei
+Bulgaria	Sofia	23.3147	42.6853	1	Sofia City	Europe/Sofia
+Bulgaria	Plovdiv	24.7499	42.1419	0	Plovdiv	Europe/Sofia
+Bulgaria	Varna	27.9167	43.2074	0	Varna	Europe/Sofia
+Burkina Faso	Ouagadougou	-1.5267	12.3723	1	Centre	Africa/Ouagadougou
+Burkina Faso	Bobo-Dioulasso	-4.2979	11.1771	0	Hauts-Bassins	Africa/Ouagadougou
+Burkina Faso	Koudougou	-2.3627	12.2526	0	Centre-Ouest	Africa/Ouagadougou
+Burundi	Bujumbura	29.3600	-3.3761	1	Bujumbura Mairie	Africa/Bujumbura
+Burundi	Gitega	29.9246	-3.4271	0	Gitega	Africa/Bujumbura
+Cabo Verde	Praia	-23.5167	14.9167	1	Praia	Atlantic/Cape_Verde
+Cabo Verde	Mindelo	-24.9804	16.8901	0	São Vicente	Atlantic/Cape_Verde
+Cambodia	Phnom Penh	104.9147	11.5520	1	Phnom Penh	Asia/Phnom_Penh
+Cambodia	Siem Reap	103.8606	13.3618	0	Siem Reap	Asia/Phnom_Penh
+Cambodia	Battambang	103.1982	13.1027	0	Battambang	Asia/Phnom_Penh
+Cameroon	Douala	9.7043	4.0483	0	Littoral	Africa/Douala
+Cameroon	Yaoundé	11.5147	3.8686	1	Centre	Africa/Douala
+Cameroon	Bamenda	10.1460	5.9597	0	Northwest	Africa/Douala
+Canada	Toronto	-79.4163	43.7001	0	Ontario	America/Toronto
+Canada	Montreal	-73.6825	45.5001	0	Quebec	America/Toronto
+Canada	Vancouver	-123.1193	49.2497	0	British Columbia	America/Vancouver
+Canada	Calgary	-114.0853	51.0501	0	Alberta	America/Edmonton
+Canada	Edmonton	-113.4687	53.5501	0	Alberta	America/Edmonton
+Canada	Ottawa	-75.7020	45.4186	1	Ontario	America/Toronto
+Cayman Islands	George Town	-81.3716	19.2947	1	Grand Cayman	America/Cayman
+Central African Republic	Bangui	18.5583	4.3666	1	Bangui	Africa/Bangui
+Central African Republic	Berbérati	15.8895	4.3121	0	Mambéré-Kadéï	Africa/Bangui
+Central African Republic	Bambari	20.6757	5.7679	0	Ouaka	Africa/Bangui
+Chad	N'Djamena	15.0472	12.1150	1	N'Djamena	Africa/Ndjamena
+Chad	Moundou	16.0833	8.5667	0	Logone Occidental	Africa/Ndjamena
+Chad	Abéché	20.8324	13.8292	0	Ouaddaï	Africa/Ndjamena
+Chile	Santiago	-70.6505	-33.4402	1	Región Metropolitana de Santiago	America/Santiago
+Chile	Valparaíso	-71.6296	-33.0360	0	Valparaíso	America/Santiago
+Chile	Concepción	-73.0498	-36.8270	0	Biobío	America/Santiago
+China	Shanghai	121.4346	31.2187	0		
+China	Beijing	116.3942	39.9017	1	Beijing	Asia/Shanghai
+China	Guangzhou	113.2622	23.1252	0		
+China	Shenzhen	114.0614	22.5481	0		
+China	Chongqing	106.5577	29.5603	0	Chongqing	Asia/Shanghai
+China	Chengdu	104.0680	30.6722	0		
+China	Wuhan	114.2674	30.5824	0		
+China	Xi'an	108.9286	34.2583	0	Shaanxi	Asia/Shanghai
+Colombia	Bogota	-74.0853	4.5984	1		
+Colombia	Medellín	-75.5636	6.2518	0	Antioquia	America/Bogota
+Colombia	Cali	-76.5810	3.4103	0	Valle del Cauca	America/Bogota
+Colombia	Barranquilla	-74.7813	10.9685	0	Atlántico	America/Bogota
+Colombia	Cartagena	-75.5159	10.4014	0		
+Comoros	Moroni	43.2402	-11.7042	1	Grande Comore	Indian/Comoro
+Cook Islands	Avarua	-159.7852	-21.1959	1		
+Costa Rica	San José	-84.0788	9.9304	1	San José	America/Costa_Rica
+Costa Rica	Limón	-83.0360	9.9907	0	Limón	America/Costa_Rica
+Costa Rica	Alajuela	-84.2116	10.0162	0	Alajuela	America/Costa_Rica
+Croatia	Zagreb	16.0000	45.8000	1	City of Zagreb	Europe/Zagreb
+Croatia	Split	16.4392	43.5089	0	Split-Dalmatia	Europe/Zagreb
+Croatia	Rijeka	14.4424	45.3267	0	Primorje-Gorski Kotar	Europe/Zagreb
+Cuba	Havana	-82.3661	23.1339	1	Havana	America/Havana
+Cuba	Santiago de Cuba	-75.8267	20.0208	0	Santiago de Cuba	America/Havana
+Cuba	Camagüey	-77.9169	21.3808	0	Camagüey	America/Havana
+Curaçao	Willemstad	-68.8724	12.1123	1		
+Cyprus	Nicosia	33.3642	35.1753	1	Nicosia (Lefkoşa)	Asia/Famagusta
+Cyprus	Limassol	33.0379	34.6841	0	Limassol (Leymasun)	Asia/Nicosia
+Cyprus	Larnaca	33.6233	34.9229	0	Larnaca (Larnaka)	Asia/Famagusta
+Czechia	Prague	14.4229	50.0870	1	Praha, Hlavní město	Europe/Prague
+Czechia	Brno	16.6080	49.1952	0	Brno-město	Europe/Prague
+Czechia	Ostrava	18.2820	49.8347	0	Ostrava-město	Europe/Prague
+Democratic Republic of the Congo	Kinshasa	15.3130	-4.3278	1	Kinshasa	Africa/Kinshasa
+Democratic Republic of the Congo	Mbuji-Mayi	23.5898	-6.1360	0	Kasaï Oriental	Africa/Lubumbashi
+Democratic Republic of the Congo	Lubumbashi	27.4794	-11.6609	0	Haut-Katanga	Africa/Lubumbashi
+Democratic Republic of the Congo	Kananga	22.4166	-5.8962	0	Kasaï Central	Africa/Lubumbashi
+Democratic Republic of the Congo	Kisangani	25.1910	0.5153	0	Tshopo	Africa/Lubumbashi
+Denmark	København	12.5615	55.6805	1	Capital Region of Denmark	Europe/Copenhagen
+Denmark	Aarhus	10.2108	56.1567	0	Central Denmark	Europe/Copenhagen
+Denmark	Odense	10.3883	55.3959	0	Southern Denmark	Europe/Copenhagen
+Djibouti	Djibouti	43.1480	11.5950	1	Djibouti	Africa/Djibouti
+Djibouti	Ali Sabieh	42.7125	11.1558	0	Ali Sabieh	Africa/Djibouti
+Dominica	Roseau	-61.3870	15.3010	1	Saint George	America/Dominica
+Dominican Republic	Santo Domingo	-69.9297	18.4707	1	Distrito Nacional	America/Santo_Domingo
+Dominican Republic	Santiago	-70.6696	19.5003	0		
+Dominican Republic	San Pedro de Macorís	-69.3086	18.4539	0	San Pedro de Macorís	America/Santo_Domingo
+Ecuador	Guayaquil	-79.8862	-2.1962	0	Guayas	America/Guayaquil
+Ecuador	Quito	-78.5020	-0.2130	1	Pichincha	America/Guayaquil
+Ecuador	Cuenca	-79.0045	-2.9005	0	Azuay	America/Guayaquil
+Egypt	Cairo	31.2480	30.0519	1	Cairo	Africa/Cairo
+Egypt	Alexandria	29.9158	31.2018	0	Alexandria	Africa/Cairo
+Egypt	Port Said	32.2841	31.2565	0	Port Said	Africa/Cairo
+Egypt	Suez	32.5263	29.9737	0	Suez	Africa/Cairo
+Egypt	Luxor	32.6421	25.6989	0	Luxor	Africa/Cairo
+El Salvador	San Salvador	-89.2156	13.7033	1	San Salvador	America/El_Salvador
+El Salvador	Santa Ana	-89.5597	13.9942	0	Santa Ana	America/El_Salvador
+El Salvador	San Miguel	-88.1833	13.4833	0	San Miguel	America/El_Salvador
+Equatorial Guinea	Bata	9.7658	1.8639	0	Litoral	Africa/Malabo
+Equatorial Guinea	Malabo	8.7833	3.7500	1	Bioko Norte	Africa/Malabo
+Eritrea	Asmara	38.9333	15.3333	1	Maekel	Africa/Asmara
+Eritrea	Keren	38.4511	15.7779	0	Anseba	Africa/Asmara
+Eritrea	Massawa	39.4746	15.6081	0	Northern Red Sea	Africa/Asmara
+Estonia	Tallinn	24.7280	59.4339	1	Tallinn	Europe/Tallinn
+Estonia	Tartu	26.7251	58.3806	0	Tartu	Europe/Tallinn
+Estonia	Narva	28.1903	59.3772	0	Narva	Europe/Tallinn
+Ethiopia	Addis Ababa	38.6981	9.0353	1	Addis Ababa	Africa/Addis_Ababa
+Ethiopia	Dire Dawa	41.8661	9.5931	0	Dire Dawa	Africa/Addis_Ababa
+Ethiopia	Mekele	39.4753	13.4967	0	Tigray	Africa/Addis_Ababa
+Ethiopia	Gondar	37.4667	12.6000	0	Amhara	Africa/Addis_Ababa
+Ethiopia	Hawassa	38.4763	7.0621	0	Sidama	Africa/Addis_Ababa
+Falkland Islands	Stanley	-57.8500	-51.7000	1		
+Faroe Islands	Torshavn	-6.7716	62.0097	1	Streymoy	Atlantic/Faroe
+Federated States of Micronesia	Palikir	158.1500	6.9166	1	Pohnpei	Pacific/Pohnpei
+Fiji	Suva	178.4417	-18.1330	1	Rewa	Pacific/Fiji
+Fiji	Lautoka	177.4505	-17.6169	0	Ba	Pacific/Fiji
+Fiji	Nadi	177.4162	-17.8031	0	Ba	Pacific/Fiji
+Finland	Helsinki	24.9325	60.1638	1	Uusimaa	Europe/Helsinki
+Finland	Tampere	23.7600	61.4981	0	Pirkanmaa	Europe/Helsinki
+Finland	Turku	22.2687	60.4515	0	Finland Proper	Europe/Helsinki
+France	Paris	2.3530	48.8581	1	Paris	Europe/Paris
+France	Marseille	5.3811	43.2970	0	Bouches-du-Rhône	Europe/Paris
+France	Lyon	4.8467	45.7485	0	Métropole de Lyon	Europe/Paris
+France	Toulouse	1.4437	43.6043	0	Haute-Garonne	Europe/Paris
+France	Nice	7.2661	43.7031	0	Alpes-Maritimes	Europe/Paris
+French Polynesia	Papeete	-149.5667	-17.5334	1	Windward Islands	Pacific/Tahiti
+Gabon	Libreville	9.4580	0.3854	1	Estuaire	Africa/Libreville
+Gabon	Port-Gentil	8.7815	-0.7193	0	Ogooué-Maritime	Africa/Libreville
+Gabon	Franceville	13.5836	-1.6333	0	Haut-Ogooué	Africa/Libreville
+Gambia	Serekunda	-16.6781	13.4383	0	Banjul	Africa/Banjul
+Gambia	Brikama	-16.6494	13.2714	0	West Coast	Africa/Banjul
+Gambia	Banjul	-16.5780	13.4527	1	Banjul	Africa/Banjul
+Georgia	Tbilisi	44.7888	41.7270	1	Tbilisi	Asia/Tbilisi
+Georgia	Batumi	41.6339	41.6423	0	Adjara	Asia/Tbilisi
+Georgia	Kutaisi	42.6946	42.2679	0	Imereti	Asia/Tbilisi
+Germany	Berlin	13.3996	52.5238	1	Berlin	Europe/Berlin
+Germany	Hamburg	10.0153	53.5753	0	Hamburg	Europe/Berlin
+Germany	Munich	11.5755	48.1374	0	Bavaria	Europe/Berlin
+Germany	Cologne	6.9475	50.9316	0		
+Germany	Frankfurt	8.6751	50.1003	0		
+Ghana	Accra	-0.2187	5.5520	1	Greater Accra	Africa/Accra
+Ghana	Kumasi	-1.6244	6.6885	0	Ashanti	Africa/Accra
+Ghana	Tamale	-0.8393	9.4008	0	Northern	Africa/Accra
+Gibraltar	Gibraltar	-5.3460	36.1283	1		
+Greece	Athens	23.7314	37.9853	1	Attica	Europe/Athens
+Greece	Thessaloniki	22.9309	40.6436	0	Central Macedonia	Europe/Athens
+Greece	Patras	21.7344	38.2444	0	West Greece	Europe/Athens
+Greenland	Nuuk	-51.7327	64.1983	1	Sermersooq	America/Nuuk
+Grenada	Saint George's	-61.7416	12.0526	1	Saint George	America/Grenada
+Guam	Agana	144.7500	13.4700	1		
+Guatemala	Guatemala City	-90.5289	14.6231	1	Guatemala	America/Guatemala
+Guatemala	Quetzaltenango	-91.5181	14.8347	0	Quetzaltenango	America/Guatemala
+Guatemala	Cobán	-90.3708	15.4708	0	Alta Verapaz	America/Guatemala
+Guernsey	Saint Peter Port	-2.5353	49.4598	1	St Peter Port	Europe/Guernsey
+Guinea	Conakry	-13.6822	9.5335	1	Conakry	Africa/Conakry
+Guinea	Nzérékoré	-8.8179	7.7562	0	Nzérékoré	Africa/Conakry
+Guinea	Kankan	-9.3057	10.3854	0	Kankan	Africa/Conakry
+Guinea-Bissau	Bissau	-15.5984	11.8650	1	Bissau	Africa/Bissau
+Guinea-Bissau	Gabú	-14.2222	12.2800	0	Gabú	Africa/Bissau
+Guyana	Georgetown	-58.1670	6.8020	1	Demerara-Mahaica	America/Guyana
+Guyana	Linden	-58.3071	6.0081	0	Upper Demerara-Berbice	America/Guyana
+Haiti	Port-au-Prince	-72.3380	18.5430	1	Ouest	America/Port-au-Prince
+Haiti	Cap-Haïtien	-72.2000	19.7600	0	Nord	America/Port-au-Prince
+Haiti	Gonaïves	-72.6893	19.4475	0	Artibonite	America/Port-au-Prince
+Honduras	Tegucigalpa	-87.2195	14.1040	1	Francisco Morazán	America/Tegucigalpa
+Honduras	San Pedro Sula	-88.0250	15.5042	0	Cortés	America/Tegucigalpa
+Honduras	La Ceiba	-86.7822	15.7597	0	Atlántida	America/Tegucigalpa
+Hong Kong S.A.R.	Hong Kong	114.1831	22.3069	1		
+Hungary	Budapest	19.0814	47.5020	1	Budapest	Europe/Budapest
+Hungary	Debrecen	21.6333	47.5333	0	Debrecen	Europe/Budapest
+Hungary	Szeged	20.1482	46.2530	0	Szeged	Europe/Budapest
+Iceland	Reykjavík	-21.9365	64.1435	1	Reykjavík	Atlantic/Reykjavik
+Iceland	Akureyri	-18.0878	65.6835	0	Akureyri	Atlantic/Reykjavik
+India	Mumbai	72.8826	19.0728	0	Maharashtra	Asia/Kolkata
+India	New Delhi	77.2000	28.6000	1	Delhi	Asia/Kolkata
+India	Bengaluru	77.5937	12.9719	0	Karnataka	Asia/Kolkata
+India	Kolkata	88.3685	22.5696	0		
+India	Chennai	80.2785	13.0878	0	Tamil Nadu	Asia/Kolkata
+India	Hyderabad	78.4564	17.3840	0	Telangana	Asia/Kolkata
+India	Ahmedabad	72.5873	23.0258	0	Gujarat	Asia/Kolkata
+India	Pune	73.8554	18.5196	0	Maharashtra	Asia/Kolkata
+Indonesia	Jakarta	106.8275	-6.1725	1		
+Indonesia	Surabaya	112.7508	-7.2492	0	Jawa Timur	Asia/Jakarta
+Indonesia	Bandung	107.6069	-6.9222	0	Jawa Barat	Asia/Jakarta
+Indonesia	Medan	98.6667	3.5833	0	Sumatera Utara	Asia/Jakarta
+Indonesia	Makassar	119.4319	-5.1486	0	Sulawesi Selatan	Asia/Makassar
+Iran	Tehran	51.4224	35.6739	1	Tehran	Asia/Tehran
+Iran	Mashhad	59.5680	36.3156	0	Razavi Khorasan	Asia/Tehran
+Iran	Isfahan	51.6746	32.6525	0	Isfahan	Asia/Tehran
+Iran	Shiraz	52.5311	29.6103	0	Fars	Asia/Tehran
+Iran	Tabriz	46.2919	38.0800	0	East Azerbaijan	Asia/Tehran
+Iraq	Baghdad	44.3919	33.3406	1	Baghdad	Asia/Baghdad
+Iraq	Mosul	43.1189	36.3350	0	Nineveh	Asia/Baghdad
+Iraq	Basra	47.8111	30.5149	0		
+Ireland	Dublin	-6.2570	53.3467	1	Dublin	Europe/Dublin
+Ireland	Cork	-8.4706	51.8980	0	Cork	Europe/Dublin
+Ireland	Galway	-9.0500	53.2877	0	Galway	Europe/Dublin
+Isle of Man	Douglas	-4.4803	54.1491	1		
+Israel	Jerusalem	35.2066	31.7784	1	Jerusalem	Asia/Jerusalem
+Israel	Tel Aviv	34.7806	32.0809	0	Tel Aviv	Asia/Jerusalem
+Israel	Haifa	34.9885	32.8184	0	Haifa	Asia/Jerusalem
+Italy	Rome	12.4813	41.8979	1	Rome	Europe/Rome
+Italy	Milan	9.1895	45.4643	0	Milan	Europe/Rome
+Italy	Naples	14.2681	40.8522	0	Naples	Europe/Rome
+Italy	Turin	7.6868	45.0705	0	Turin	Europe/Rome
+Italy	Palermo	13.3500	38.1200	0	Palermo	Europe/Rome
+Ivory Coast	Abidjan	-4.0202	5.3231	1	Abidjan	Africa/Abidjan
+Ivory Coast	Bouaké	-5.0303	7.6939	0	Vallée du Bandama	Africa/Abidjan
+Ivory Coast	Yamoussoukro	-5.2767	6.8205	0	Yamoussoukro	Africa/Abidjan
+Jamaica	Kingston	-76.7674	17.9771	1	Kingston	America/Jamaica
+Jamaica	Montego Bay	-77.9188	18.4712	0	Saint James	America/Jamaica
+Japan	Tokyo	139.7495	35.6870	1	Tokyo	Asia/Tokyo
+Japan	Yokohama	139.6500	35.4333	0	Kanagawa	Asia/Tokyo
+Japan	Osaka	135.5022	34.6937	0	Ōsaka	Asia/Tokyo
+Japan	Nagoya	136.9064	35.1815	0	Aichi	Asia/Tokyo
+Japan	Sapporo	141.3543	43.0619	0	Hokkaidō	Asia/Tokyo
+Jordan	Amman	35.9314	31.9520	1	Amman	Asia/Amman
+Jordan	Zarqa	36.0880	32.0727	0	Zarqa	Asia/Amman
+Jordan	Irbid	35.8500	32.5556	0	Irbid	Asia/Amman
+Kazakhstan	Almaty	76.9286	43.2567	0	Almaty	Asia/Almaty
+Kazakhstan	Nur-Sultan	71.4278	51.1811	1	Astana	Asia/Almaty
+Kazakhstan	Shymkent	69.5956	42.3200	0		
+Kenya	Nairobi	36.8147	-1.2814	1	Nairobi City	Africa/Nairobi
+Kenya	Mombasa	39.6636	-4.0547	0	Mombasa	Africa/Nairobi
+Kenya	Kisumu	34.7617	-0.1022	0	Kisumu	Africa/Nairobi
+Kiribati	Tarawa	172.9770	1.3278	1	Gilbert	Pacific/Tarawa
+Kosovo	Pristina	21.1660	42.6667	1	Pristina	Europe/Belgrade
+Kosovo	Prizren	20.7397	42.2139	0	Prizren	Europe/Belgrade
+Kuwait	Kuwait City	47.9764	29.3717	1	Al Asimah	Asia/Kuwait
+Kyrgyzstan	Bishkek	74.5833	42.8750	1	Bishkek	Asia/Bishkek
+Kyrgyzstan	Osh	72.7985	40.5283	0	Osh	Asia/Bishkek
+Kyrgyzstan	Karakol	78.3936	42.4907	0	Issyk-Kul	Asia/Bishkek
+Laos	Vientiane	102.6000	17.9667	1	Vientiane	Asia/Vientiane
+Laos	Savannakhet	104.7622	16.5703	0	Savannakhet	Asia/Vientiane
+Laos	Pakse	105.7990	15.1202	0	Champasak	Asia/Vientiane
+Latvia	Riga	24.1000	56.9500	1	Riga	Europe/Riga
+Latvia	Daugavpils	26.5333	55.8833	0	Daugavpils	Europe/Riga
+Latvia	Liepāja	21.0109	56.5047	0	Liepāja	Europe/Riga
+Lebanon	Beirut	35.5078	33.8739	1	Beirut	Asia/Beirut
+Lebanon	Tripoli	35.8441	34.4335	0	North	Asia/Beirut
+Lebanon	Sidon	35.3715	33.5575	0	South	Asia/Beirut
+Lesotho	Maseru	27.4833	-29.3167	1	Maseru	Africa/Maseru
+Liberia	Monrovia	-10.7969	6.3005	1	Montserrado	Africa/Monrovia
+Liberia	Gbarnga	-9.4712	6.9954	0	Bong	Africa/Monrovia
+Liberia	Buchanan	-10.0496	5.8769	0	Grand Bassa	Africa/Monrovia
+Libya	Tripoli	13.1800	32.8925	1	Tripoli	Africa/Tripoli
+Libya	Benghazi	20.0686	32.1149	0	Benghazi	Africa/Tripoli
+Libya	Misrata	15.0993	32.3800	0		
+Liechtenstein	Vaduz	9.5167	47.1337	1	Vaduz	Europe/Vaduz
+Lithuania	Vilnius	25.3166	54.6834	1	Vilnius	Europe/Vilnius
+Lithuania	Kaunas	23.9096	54.9027	0	Kaunas	Europe/Vilnius
+Lithuania	Klaipėda	21.1167	55.7167	0	Klaipėdos miestas	Europe/Vilnius
+Luxembourg	Luxembourg	6.1300	49.6117	1	Luxembourg	Europe/Luxembourg
+Luxembourg	Esch-sur-Alzette	5.9806	49.4958	0	Esch-sur-Alzette	Europe/Luxembourg
+Macao S.A.R	Macau	113.5444	22.1891	1		
+Madagascar	Antananarivo	47.5147	-18.9147	1		
+Madagascar	Toamasina	49.4023	-18.1492	0	Toamasina	Indian/Antananarivo
+Madagascar	Antsirabe	47.0338	-19.8494	0		
+Malawi	Lilongwe	33.7833	-13.9833	1	Central	Africa/Blantyre
+Malawi	Blantyre	35.0085	-15.7850	0	Southern	Africa/Blantyre
+Malawi	Mzuzu	34.0207	-11.4656	0	Northern	Africa/Blantyre
+Malaysia	Kuala Lumpur	101.6887	3.1398	1	Kuala Lumpur	Asia/Kuala_Lumpur
+Malaysia	George Town	100.3354	5.4112	0	Penang	Asia/Kuala_Lumpur
+Malaysia	Johor Bahru	103.7578	1.4655	0	Johor	Asia/Kuala_Lumpur
+Maldives	Malé	73.5089	4.1720	1	Kaafu	Indian/Maldives
+Mali	Bamako	-8.0020	12.6520	1	Bamako	Africa/Bamako
+Mali	Sikasso	-5.6665	11.3176	0	Sikasso	Africa/Bamako
+Mali	Ségou	-6.2157	13.4317	0	Ségou	Africa/Bamako
+Malta	Valletta	14.5147	35.8997	1	Valletta	Europe/Malta
+Mauritania	Nouakchott	-15.9753	18.0864	1		
+Mauritania	Nouadhibou	-17.0384	20.9419	0	Dakhlet Nouadhibou	Africa/Nouakchott
+Mauritius	Port Louis	57.5000	-20.1666	1	Port Louis	Indian/Mauritius
+Mexico	Mexico City	-99.1329	19.4444	1	Ciudad de México	America/Mexico_City
+Mexico	Guadalajara	-103.3333	20.6833	0	Jalisco	America/Mexico_City
+Mexico	Monterrey	-100.2839	25.6269	0	Nuevo León	America/Monterrey
+Mexico	Puebla	-98.2062	19.0413	0	Puebla	America/Mexico_City
+Mexico	Tijuana	-116.9721	32.5022	0	Baja California	America/Tijuana
+Moldova	Chișinău	28.8577	47.0050	1	Chișinău	Europe/Chisinau
+Moldova	Tiraspol	29.6291	46.8427	0	Transnistria	Europe/Chisinau
+Moldova	Bălți	27.9293	47.7631	0	Bălți	Europe/Chisinau
+Monaco	Monaco	7.4215	43.7372	1		
+Mongolia	Ulaanbaatar	106.9147	47.9186	1	Ulaanbaatar	Asia/Ulaanbaatar
+Mongolia	Erdenet	104.0833	49.0333	0	Orkhon	Asia/Ulaanbaatar
+Mongolia	Darkhan	105.9727	49.4628	0		
+Montenegro	Podgorica	19.2663	42.4660	1	Podgorica	Europe/Podgorica
+Montenegro	Nikšić	18.9445	42.7731	0	Nikšić	Europe/Podgorica
+Morocco	Casablanca	-7.5579	33.5884	0	Casablanca	Africa/Casablanca
+Morocco	Fez	-5.0029	34.0561	0		
+Morocco	Marrakesh	-7.9999	31.6342	0	Marrakech	Africa/Casablanca
+Morocco	Rabat	-6.8364	34.0253	1	Rabat	Africa/Casablanca
+Mozambique	Maputo	32.5872	-25.9533	1	Maputo	Africa/Maputo
+Mozambique	Nampula	39.2666	-15.1165	0	Nampula	Africa/Maputo
+Mozambique	Beira	34.8389	-19.8436	0	Sofala	Africa/Maputo
+Myanmar	Yangon	96.1561	16.8053	0	Yangon	Asia/Yangon
+Myanmar	Mandalay	96.0836	21.9747	0	Mandalay	Asia/Yangon
+Myanmar	Naypyidaw	96.1167	19.7685	1		
+Namibia	Windhoek	17.0835	-22.5700	1	Khomas	Africa/Windhoek
+Namibia	Walvis Bay	14.5053	-22.9575	0	Erongo	Africa/Windhoek
+Namibia	Rundu	19.7667	-17.9333	0	Kavango East	Africa/Windhoek
+Nepal	Kathmandu	85.3147	27.7186	1		
+Nepal	Pokhara	84.0056	28.2040	0		
+Nepal	Biratnagar	87.2701	26.4550	0	Koshi	Asia/Kathmandu
+Netherlands	Amsterdam	4.9147	52.3519	1	North Holland	Europe/Amsterdam
+Netherlands	Rotterdam	4.4792	51.9225	0	South Holland	Europe/Amsterdam
+Netherlands	The Hague	4.2986	52.0767	0	South Holland	Europe/Amsterdam
+New Caledonia	Nouméa	166.4443	-22.2625	1		
+New Zealand	Auckland	174.7635	-36.8485	0	Auckland	Pacific/Auckland
+New Zealand	Christchurch	172.6333	-43.5333	0	Canterbury	Pacific/Auckland
+New Zealand	Wellington	174.7772	-41.2921	1	Wellington	Pacific/Auckland
+Nicaragua	Managua	-86.2704	12.1550	1	Managua	America/Managua
+Nicaragua	León	-86.8780	12.4379	0	León	America/Managua
+Nicaragua	Matagalpa	-85.9175	12.9256	0	Matagalpa	America/Managua
+Niger	Niamey	2.1147	13.5187	1	Niamey	Africa/Niamey
+Niger	Zinder	8.9881	13.8072	0	Zinder	Africa/Niamey
+Niger	Maradi	7.1017	13.5000	0	Maradi	Africa/Niamey
+Nigeria	Lagos	3.3947	6.4541	0	Lagos	Africa/Lagos
+Nigeria	Kano	8.5167	12.0001	0	Kano	Africa/Lagos
+Nigeria	Ibadan	3.9059	7.3776	0	Oyo	Africa/Lagos
+Nigeria	Abuja	7.4895	9.0546	1	Abuja Federal Capital Territory	Africa/Lagos
+Nigeria	Port Harcourt	7.0000	4.7500	0	Rivers	Africa/Lagos
+North Korea	Pyongyang	125.7527	39.0214	1	Pyongyang	Asia/Pyongyang
+North Korea	Hamhung	127.5364	39.9183	0	South Hamgyong	Asia/Pyongyang
+North Korea	Chongjin	129.7758	41.7956	0	North Hamgyong	Asia/Pyongyang
+North Macedonia	Skopje	21.4335	42.0000	1	Karpoš	Europe/Skopje
+North Macedonia	Bitola	21.3347	41.0314	0	Bitola	Europe/Skopje
+North Macedonia	Kumanovo	21.7144	42.1322	0	Kumanovo	Europe/Skopje
+Norway	Oslo	10.7480	59.9186	1	Oslo	Europe/Oslo
+Norway	Bergen	5.3280	60.3920	0	Vestland	Europe/Oslo
+Norway	Trondheim	10.3969	63.4281	0	Trøndelag	Europe/Oslo
+Oman	Muscat	58.3783	23.5852	1	Muscat	Asia/Muscat
+Oman	Salalah	54.0924	17.0150	0	Dhofar	Asia/Muscat
+Oman	Sohar	56.7094	24.3474	0	Al Batinah North	Asia/Muscat
+Pakistan	Karachi	67.0104	24.8608	0	Sindh	Asia/Karachi
+Pakistan	Lahore	74.3507	31.5580	0	Punjab	Asia/Karachi
+Pakistan	Faisalabad	73.0897	31.4155	0	Punjab	Asia/Karachi
+Pakistan	Rawalpindi	73.0479	33.5973	0	Punjab	Asia/Karachi
+Pakistan	Peshawar	71.5785	34.0080	0	Khyber Pakhtunkhwa	Asia/Karachi
+Pakistan	Islamabad	73.0806	33.6894	1	Islamabad	Asia/Karachi
+Palestine	Gaza City	34.4450	31.5300	1	Gaza	Asia/Gaza
+Palestine	Hebron	35.0792	31.5326	0	Hebron	Asia/Hebron
+Palestine	Nablus	35.2065	32.2244	0	Nablus	Asia/Hebron
+Panama	Panama City	-79.5350	8.9700	1	Panamá	America/Panama
+Panama	Colón	-79.9001	9.3545	0	Colón	America/Panama
+Panama	David	-82.4309	8.4273	0	Chiriquí Province	America/Panama
+Papua New Guinea	Port Moresby	147.1925	-9.4647	1	Port Moresby	Pacific/Port_Moresby
+Papua New Guinea	Lae	147.0000	-6.7300	0	Morobe	Pacific/Port_Moresby
+Papua New Guinea	Mount Hagen	144.2306	-5.8575	0	Western Highlands	Pacific/Port_Moresby
+Paraguay	Asunción	-57.6258	-25.2907	1		
+Paraguay	Ciudad del Este	-54.6111	-25.5097	0	Alto Paraná	America/Asuncion
+Paraguay	Encarnación	-55.8667	-27.3306	0	Itapúa	America/Asuncion
+Peru	Lima	-77.0520	-12.0461	1	Municipalidad Metropolitana de Lima	America/Lima
+Peru	Arequipa	-71.5350	-16.3989	0	Arequipa	America/Lima
+Peru	Trujillo	-79.0300	-8.1160	0	La Libertad	America/Lima
+Philippines	Manila	120.9803	14.6061	1	National Capital Region (Metro Manila)	Asia/Manila
+Philippines	Quezon City	121.0437	14.6760	0	National Capital Region (Metro Manila)	Asia/Manila
+Philippines	Davao	125.6128	7.0731	0	Davao del Sur	Asia/Manila
+Philippines	Cebu City	123.9000	10.3000	0	Cebu	Asia/Manila
+Philippines	Zamboanga	122.0761	6.9042	0	Zamboanga del Sur	Asia/Manila
+Poland	Warsaw	21.0053	52.2309	1	Mazovia	Europe/Warsaw
+Poland	Kraków	19.9325	50.0726	0	Lesser Poland	Europe/Warsaw
+Poland	Łódź	19.4739	51.7706	0	Łódź	Europe/Warsaw
+Poland	Wrocław	17.0386	51.1081	0	Lower Silesia	Europe/Warsaw
+Poland	Poznań	16.9299	52.4069	0	Greater Poland	Europe/Warsaw
+Portugal	Lisbon	-9.1468	38.7247	1	Lisbon	Europe/Lisbon
+Portugal	Porto	-8.6110	41.1496	0	Porto	Europe/Lisbon
+Portugal	Braga	-8.4200	41.5503	0	Braga	Europe/Lisbon
+Puerto Rico	San Juan	-66.1148	18.4632	1	San Juan	America/Puerto_Rico
+Puerto Rico	Ponce	-66.6141	18.0111	0	Ponce	America/Puerto_Rico
+Puerto Rico	Mayagüez	-67.1452	18.2013	0	Mayagüez	America/Puerto_Rico
+Qatar	Doha	51.5330	25.2866	1	Doha	Asia/Qatar
+Qatar	Al Khor	51.5058	25.6839	0	Al Khor	Asia/Qatar
+Republic of Serbia	Belgrade	20.4660	44.8206	1	Belgrade	Europe/Belgrade
+Republic of Serbia	Novi Sad	19.8369	45.2517	0	South Bačka	Europe/Belgrade
+Republic of Serbia	Niš	21.9033	43.3247	0	Nišava	Europe/Belgrade
+Republic of the Congo	Brazzaville	15.2827	-4.2572	1	Brazzaville	Africa/Brazzaville
+Republic of the Congo	Pointe-Noire	11.8635	-4.7761	0	Pointe-Noire	Africa/Brazzaville
+Republic of the Congo	Dolisie	12.6666	-4.1983	0	Niari	Africa/Brazzaville
+Romania	Bucharest	26.0980	44.4353	1	Bucharest	Europe/Bucharest
+Romania	Cluj-Napoca	23.6051	46.7779	0	Cluj	Europe/Bucharest
+Romania	Timișoara	21.2297	45.7564	0	Timiș	Europe/Bucharest
+Russia	Moscow	37.6136	55.7541	1	Moscow	Europe/Moscow
+Russia	Saint Petersburg	30.3141	59.9386	0	Saint Petersburg	Europe/Moscow
+Russia	Novosibirsk	82.9346	55.0415	0	Novosibirsk	Asia/Novosibirsk
+Russia	Yekaterinburg	60.6122	56.8519	0	Sverdlovsk	Asia/Yekaterinburg
+Russia	Kazan	49.1221	55.7887	0	Tatarstan	Europe/Moscow
+Russia	Omsk	73.3686	54.9924	0	Omsk	Asia/Omsk
+Russia	Krasnoyarsk	92.8672	56.0184	0	Krasnoyarsk	Asia/Krasnoyarsk
+Russia	Vladivostok	131.8735	43.1056	0	Primorsky	Asia/Vladivostok
+Rwanda	Kigali	30.0586	-1.9516	1	Kigali	Africa/Kigali
+Rwanda	Butare	29.7394	-2.5967	0	Southern	Africa/Kigali
+Saint Barthelemy	Gustavia	-62.8506	17.8979	1	Saint-Barthélemy	America/St_Barthelemy
+Saint Kitts and Nevis	Basseterre	-62.7170	17.3020	1	Saint George Basseterre	America/St_Kitts
+Saint Lucia	Castries	-60.9929	14.0079	1	Castries	America/St_Lucia
+Saint Martin	Marigot	-63.0822	18.0731	1	Saint-Martin	America/Marigot
+Saint Pierre and Miquelon	Saint-Pierre	-56.1775	46.7783	1	Saint-Pierre and Miquelon	America/Miquelon
+Saint Vincent and the Grenadines	Kingstown	-61.2202	13.1558	1	Saint George	America/St_Vincent
+Samoa	Apia	-171.7686	-13.8357	1	Tuamasaga	Pacific/Apia
+San Marino	San Marino	12.4418	43.9361	1	San Marino	Europe/San_Marino
+Saudi Arabia	Riyadh	46.7205	24.6345	1	Riyadh	Asia/Riyadh
+Saudi Arabia	Jeddah	39.1980	21.5424	0	Makkah	Asia/Riyadh
+Saudi Arabia	Mecca	39.8256	21.4266	0	Makkah	Asia/Riyadh
+Saudi Arabia	Medina	39.6142	24.4686	0	Al Madinah	Asia/Riyadh
+Saudi Arabia	Dammam	50.1033	26.4344	0	Eastern Province	Asia/Riyadh
+Senegal	Dakar	-17.4751	14.7178	1	Dakar	Africa/Dakar
+Senegal	Touba	-15.8833	14.8500	0	Diourbel Region	Africa/Dakar
+Senegal	Thiès	-16.9299	14.8107	0		
+Seychelles	Victoria	55.4500	-4.6166	1	La Rivière Anglaise	Indian/Mahe
+Sierra Leone	Freetown	-13.2362	8.4720	1	Western	Africa/Freetown
+Sierra Leone	Bo	-11.7383	7.9647	0	Southern	Africa/Freetown
+Sierra Leone	Kenema	-11.1903	7.8769	0	Eastern	Africa/Freetown
+Singapore	Singapore	103.8539	1.2950	1	Central Singapore	Asia/Singapore
+Slovakia	Bratislava	17.1170	48.1500	1	Bratislava	Europe/Bratislava
+Slovakia	Košice	21.2581	48.7139	0	Košice	Europe/Bratislava
+Slovakia	Prešov	21.2339	48.9984	0	Prešov	Europe/Bratislava
+Slovenia	Ljubljana	14.5150	46.0553	1	Ljubljana	Europe/Ljubljana
+Slovenia	Maribor	15.6467	46.5547	0	Maribor	Europe/Ljubljana
+Slovenia	Celje	15.2604	46.2309	0	Celje	Europe/Ljubljana
+Solomon Islands	Honiara	159.9498	-9.4380	1	Honiara	Pacific/Guadalcanal
+Solomon Islands	Gizo	156.8419	-8.1030	0	Western	Pacific/Guadalcanal
+Somalia	Mogadishu	45.3647	2.0686	1	Banaadir	Africa/Mogadishu
+Somalia	Kismayo	42.5454	-0.3582	0	Lower Juba	Africa/Mogadishu
+Somalia	Baidoa	43.6498	3.1138	0	Bay	Africa/Mogadishu
+Somaliland	Hargeisa	44.0653	9.5600	1		
+Somaliland	Berbera	45.0165	10.4351	0		
+South Africa	Johannesburg	28.0436	-26.2023	0	Gauteng	Africa/Johannesburg
+South Africa	Cape Town	18.4330	-33.9181	1	Western Cape	Africa/Johannesburg
+South Africa	Durban	31.0292	-29.8579	0	KwaZulu-Natal	Africa/Johannesburg
+South Africa	Pretoria	28.1878	-25.7449	0	Gauteng	Africa/Johannesburg
+South Africa	Port Elizabeth	25.5981	-33.9684	0		
+South Korea	Seoul	126.9978	37.5683	1	Seoul	Asia/Seoul
+South Korea	Busan	129.0300	35.1017	0	Busan	Asia/Seoul
+South Korea	Incheon	126.7052	37.4565	0	Incheon	Asia/Seoul
+South Korea	Daegu	128.5911	35.8703	0	Daegu	Asia/Seoul
+South Korea	Daejeon	127.3849	36.3491	0	Daejeon	Asia/Seoul
+South Sudan	Juba	31.5825	4.8517	1	Central Equatoria	Africa/Juba
+South Sudan	Malakal	31.6605	9.5334	0	Upper Nile	Africa/Juba
+South Sudan	Wau	27.9897	7.7011	0	Western Bahr el Ghazal	Africa/Juba
+Spain	Madrid	-3.6853	40.4020	1	Madrid	Europe/Madrid
+Spain	Barcelona	2.1590	41.3888	0	Barcelona	Europe/Madrid
+Spain	Valencia	-0.3774	39.4697	0	Valencia	Europe/Madrid
+Spain	Seville	-5.9807	37.4051	0		
+Spain	Zaragoza	-0.8833	41.6500	0	Zaragoza	Europe/Madrid
+Sri Lanka	Colombo	79.8577	6.9320	1	Colombo	Asia/Colombo
+Sri Lanka	Kandy	80.6336	7.2906	0	Central	Asia/Colombo
+Sri Lanka	Jaffna	80.0074	9.6684	0	Jaffna	Asia/Colombo
+Sudan	Khartoum	32.5322	15.5900	1	Khartoum	Africa/Khartoum
+Sudan	Omdurman	32.4777	15.6445	0	Khartoum	Africa/Khartoum
+Sudan	Port Sudan	37.2164	19.6175	0	Red Sea	Africa/Khartoum
+Suriname	Paramaribo	-55.1670	5.8350	1	Paramaribo	America/Paramaribo
+Suriname	Nieuw Nickerie	-56.9730	5.9261	0	Nickerie	America/Paramaribo
+Sweden	Stockholm	18.0663	59.3241	1	Stockholm	Europe/Stockholm
+Sweden	Gothenburg	11.9668	57.7072	0	Västra Götaland	Europe/Stockholm
+Sweden	Malmö	13.0007	55.6059	0	Skåne	Europe/Stockholm
+Switzerland	Zürich	8.5500	47.3667	0	Zürich	Europe/Zurich
+Switzerland	Geneva	6.1457	46.2022	0	Geneva	Europe/Zurich
+Switzerland	Basel	7.5906	47.5547	0	Basel-Stadt	Europe/Zurich
+Switzerland	Bern	7.4670	46.9167	1	Bern	Europe/Zurich
+Syria	Damascus	36.2980	33.5020	1	Damascus	Asia/Damascus
+Syria	Aleppo	37.1612	36.2012	0	Aleppo	Asia/Damascus
+Syria	Homs	36.7234	34.7268	0	Homs	Asia/Damascus
+São Tomé and Principe	São Tomé	6.7297	0.3375	1	Água Grande	Africa/Sao_Tome
+Taiwan	Taipei	121.5683	25.0358	1	Taipei	Asia/Taipei
+Taiwan	Kaohsiung	120.3133	22.6163	0	Kaohsiung	Asia/Taipei
+Taiwan	Taichung	120.6839	24.1469	0	Taichung	Asia/Taipei
+Tajikistan	Dushanbe	68.7739	38.5600	1	Dushanbe	Asia/Dushanbe
+Tajikistan	Khujand	69.6222	40.2826	0	Sughd	Asia/Dushanbe
+Tajikistan	Bokhtar	68.7819	37.8340	0	Khatlon	Asia/Dushanbe
+Thailand	Bangkok	100.5147	13.7519	1	Bangkok	Asia/Bangkok
+Thailand	Chiang Mai	98.9847	18.7904	0	Chiang Mai	Asia/Bangkok
+Thailand	Nakhon Ratchasima	102.1020	14.9707	0	Nakhon Ratchasima	Asia/Bangkok
+Thailand	Hat Yai	100.4767	7.0084	0	Songkhla	Asia/Bangkok
+Thailand	Udon Thani	102.7859	17.4157	0	Udon Thani	Asia/Bangkok
+Timor-Leste	Dili	125.5795	-8.5594	1	Dili	Asia/Dili
+Timor-Leste	Baucau	126.4500	-8.4667	0	Baucau	Asia/Dili
+Togo	Lomé	1.2208	6.1339	1	Maritime	Africa/Lome
+Togo	Sokodé	1.1333	8.9833	0	Centrale	Africa/Lome
+Togo	Kara	1.1861	9.5511	0	Kara	Africa/Lome
+Tonga	Nuku'alofa	-175.2018	-21.1394	1	Tongatapu	Pacific/Tongatapu
+Trinidad and Tobago	Port-of-Spain	-61.5170	10.6520	1	Port of Spain	America/Port_of_Spain
+Trinidad and Tobago	San Fernando	-61.4684	10.2797	0	San Fernando	America/Port_of_Spain
+Tunisia	Tunis	10.1797	36.8028	1	Tunis	Africa/Tunis
+Tunisia	Sfax	10.7603	34.7406	0	Sfax	Africa/Tunis
+Tunisia	Sousse	10.6370	35.8254	0	Sousse	Africa/Tunis
+Turkmenistan	Ashgabat	58.3833	37.9500	1	Ashgabat	Asia/Ashgabat
+Turkmenistan	Türkmenabat	63.5786	39.0733	0	Lebap	Asia/Ashgabat
+Turkmenistan	Mary	61.8303	37.5938	0	Mary	Asia/Ashgabat
+Turks and Caicos Islands	Grand Turk	-71.1360	21.4664	1		
+Tuvalu	Funafuti	179.1942	-8.5243	1	Funafuti	Pacific/Funafuti
+Türkiye	Istanbul	28.9800	41.0100	0	Istanbul	Europe/Istanbul
+Türkiye	Ankara	32.8624	39.9292	1	Ankara	Europe/Istanbul
+Türkiye	İzmir	27.1500	38.4200	0	İzmir	Europe/Istanbul
+Türkiye	Bursa	29.0601	40.1956	0	Bursa	Europe/Istanbul
+Türkiye	Antalya	30.7000	36.8900	0	Antalya	Europe/Istanbul
+Uganda	Kampala	32.5814	0.3186	1	Kampala	Africa/Kampala
+Uganda	Gulu	32.2990	2.7746	0	Northern	Africa/Kampala
+Uganda	Mbarara	30.6485	-0.6047	0	Western	Africa/Kampala
+Ukraine	Kyiv	30.5147	50.4353	1	Kyiv	Europe/Kyiv
+Ukraine	Kharkiv	36.2527	49.9808	0	Kharkivska	Europe/Kyiv
+Ukraine	Odesa	30.7326	46.4775	0	Odeska	Europe/Kyiv
+Ukraine	Dnipro	35.0386	48.4593	0	Dnipropetrovska	Europe/Kyiv
+Ukraine	Donetsk	37.8022	48.0230	0	Donetska	Europe/Kyiv
+United Arab Emirates	Dubai	55.2873	25.2149	0		
+United Arab Emirates	Abu Dhabi	54.3666	24.4667	1	Abu Dhabi	Asia/Dubai
+United Arab Emirates	Sharjah	55.4121	25.3374	0	Sharjah	Asia/Dubai
+United Kingdom	London	-0.1187	51.5019	1	Westminster	Europe/London
+United Kingdom	Birmingham	-1.8998	52.4814	0	Birmingham	Europe/London
+United Kingdom	Manchester	-2.2500	53.4167	0	Manchester	Europe/London
+United Kingdom	Glasgow	-4.2576	55.8651	0	Glasgow	Europe/London
+United Kingdom	Leeds	-1.5478	53.7965	0	Leeds	Europe/London
+United Republic of Tanzania	Dar es Salaam	39.2664	-6.7981	1	Dar es Salaam	Africa/Dar_es_Salaam
+United Republic of Tanzania	Mwanza	32.9000	-2.5167	0	Mwanza	Africa/Dar_es_Salaam
+United Republic of Tanzania	Dodoma	35.7395	-6.1722	0	Dodoma	Africa/Dar_es_Salaam
+United States Virgin Islands	Charlotte Amalie	-64.9484	18.3413	1	Saint Thomas	America/St_Thomas
+United States of America	New York	-74.0060	40.7143	0	New York	America/New_York
+United States of America	Los Angeles	-118.2437	34.0522	0	California	America/Los_Angeles
+United States of America	Chicago	-87.6500	41.8500	0	Illinois	America/Chicago
+United States of America	Houston	-95.3633	29.7633	0	Texas	America/Chicago
+United States of America	Phoenix	-112.0740	33.4484	0	Arizona	America/Phoenix
+United States of America	Philadelphia	-75.1638	39.9523	0	Pennsylvania	America/New_York
+United States of America	San Antonio	-98.4936	29.4241	0	Texas	America/Chicago
+United States of America	San Diego	-117.1647	32.7157	0	California	America/Los_Angeles
+United States of America	Washington, D.C.	-77.0114	38.9015	1	District of Columbia	America/New_York
+Uruguay	Montevideo	-56.1868	-34.9054	1	Montevideo	America/Montevideo
+Uruguay	Salto	-57.9667	-31.3833	0	Salto	America/Montevideo
+Uruguay	Paysandú	-58.0807	-32.3171	0	Paysandú	America/Montevideo
+Uzbekistan	Tashkent	69.2688	41.3038	1	Tashkent	Asia/Tashkent
+Uzbekistan	Samarkand	66.9597	39.6542	0	Samarqand	Asia/Samarkand
+Uzbekistan	Namangan	71.6726	40.9983	0	Namangan	Asia/Tashkent
+Vanuatu	Port Vila	168.3166	-17.7334	1	Shefa	Pacific/Efate
+Vanuatu	Luganville	167.1624	-15.5199	0	Sanma	Pacific/Efate
+Vatican City	Vatican City	12.4530	41.9030	1		
+Venezuela	Caracas	-66.9190	10.5029	1	Distrito Capital	America/Caracas
+Venezuela	Maracaibo	-71.6124	10.6666	0	Zulia	America/Caracas
+Venezuela	Valencia	-68.0076	10.1620	0	Carabobo	America/Caracas
+Vietnam	Ho Chi Minh City	106.6296	10.8230	0	Hồ Chí Minh	Asia/Ho_Chi_Minh
+Vietnam	Hanoi	105.8481	21.0353	1	Hà Nội	Asia/Ho_Chi_Minh
+Vietnam	Haiphong	106.6834	20.8648	0	Hải Phòng	Asia/Ho_Chi_Minh
+Vietnam	Da Nang	108.2208	16.0678	0	Đà Nẵng	Asia/Ho_Chi_Minh
+Vietnam	Cần Thơ	105.7800	10.0400	0	Cần Thơ	Asia/Ho_Chi_Minh
+Wallis and Futuna	Mata-Utu	-176.1833	-13.2833	1	Uvea	Pacific/Wallis
+Western Sahara	Bir Lehlou	-9.6525	26.1192	1		
+Yemen	Sanaa	44.2046	15.3567	1	Amanat Al Asimah	Asia/Aden
+Yemen	Aden	45.0367	12.7794	0	Adan	Asia/Aden
+Yemen	Taiz	44.0209	13.5795	0	Ta'izz	Asia/Aden
+Zambia	Lusaka	28.2814	-15.4147	1	Lusaka	Africa/Lusaka
+Zambia	Kitwe	28.2132	-12.8024	0	Copperbelt	Africa/Lusaka
+Zambia	Ndola	28.6366	-12.9587	0	Copperbelt	Africa/Lusaka
+Zimbabwe	Harare	31.0428	-17.8158	1	Harare	Africa/Harare
+Zimbabwe	Bulawayo	28.5833	-20.1500	0	Bulawayo	Africa/Harare
+Zimbabwe	Mutare	32.6709	-18.9707	0	Manicaland	Africa/Harare
+eSwatini	Mbabane	31.1333	-26.3167	1	Hhohho	Africa/Mbabane
+eSwatini	Manzini	31.3800	-26.4988	0	Manzini	Africa/Mbabane

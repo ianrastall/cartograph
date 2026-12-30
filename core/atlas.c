@@ -273,20 +273,12 @@ static void read_places(loader *l) {
     }
 }
 
-/* ---- physical.bin, roads.bin ---- */
+/* ---- physical.bin ---- */
 
 static void read_physical(loader *l) {
     cg_atlas *a = l->a;
-    a->major_count = read_count(l, 16);
-    a->towns = scratch(l, 2, (size_t)a->major_count, sizeof *a->towns);
-    for (int32_t i = 0; i < a->major_count; ++i) {
-        cg_town *t = &a->towns[i];
-        *t = (cg_town){.country = "", .region = "", .code = "", .state_code = "", .zone = "", .year = ""};
-        t->rank = read_int(l);
-        memcpy(&t->at, take(l, sizeof t->at), sizeof t->at);
-        check_points(l, &t->at, 1);
-        t->name = read_text(l);
-    }
+    /* First come 5,000 towns, which are not used. */
+    for (int32_t n = read_count(l, 16); n > 0; --n) { take(l, 12); take(l, (size_t)read_count(l, 1)); }
     for (int k = 0; k < 2; ++k) {
         const int32_t n = read_count(l, 4);
         cg_path *p = keep(l, (size_t)n, sizeof *p);
@@ -296,170 +288,45 @@ static void read_physical(loader *l) {
     }
 }
 
-static void read_roads(loader *l) {
+/* ---- cities.tsv: country, city, longitude, latitude, 1 for a capital, region, time zone ---- */
+
+static void read_cities(loader *l) {
     cg_atlas *a = l->a;
-    if (memcmp(take(l, 4), "RDS1", 4) != 0) fail(l, CG_ERR_FORMAT, "is not a road file");
-    const unsigned char *start = l->p;
-    int32_t n = 0;
-    for (; l->p < l->end; ++n) { take(l, 1); take(l, (size_t)read_count(l, 8) * 8); }
-    l->p = start;
-    a->roads = keep(l, (size_t)n, sizeof *a->roads);
-    for (a->road_count = 0; a->road_count < n; ++a->road_count) {
-        const int32_t rank = *take(l, 1);
-        a->roads[a->road_count] = (cg_road){read_line(l), rank};
-    }
-}
-
-/* ---- localities.tsv ---- */
-
-/* Country, region and so on repeat many times. Each is kept once, with its folded form. */
-typedef struct word { const char *text, *fold; uint32_t hash; } word;
-typedef struct words { word *slots; size_t room, count; } words;
-
-static uint32_t hash_of(const char *s, size_t n) {
-    uint32_t h = 2166136261u;
-    for (size_t i = 0; i < n; ++i) h = (h ^ (unsigned char)s[i]) * 16777619u;
-    return h;
-}
-static const word *intern(loader *l, words *w, const char *s, size_t n) {
-    if (w->count * 2 >= w->room) {
-        const size_t room = w->room ? w->room * 2 : 8192;
-        word *bigger = calloc(room, sizeof *bigger);
-        if (!bigger) fail(l, CG_ERR_MEMORY, "not enough memory");
-        for (size_t i = 0; i < w->room; ++i) {
-            if (!w->slots[i].text) continue;
-            size_t k = w->slots[i].hash & (room - 1);
-            while (bigger[k].text) k = (k + 1) & (room - 1);
-            bigger[k] = w->slots[i];
-        }
-        free(w->slots);
-        l->scratch[3] = w->slots = bigger;
-        w->room = room;
-    }
-    const uint32_t h = hash_of(s, n);
-    size_t k = h & (w->room - 1);
-    while (w->slots[k].text && !(w->slots[k].hash == h && strncmp(w->slots[k].text, s, n) == 0 && w->slots[k].text[n] == 0)) k = (k + 1) & (w->room - 1);
-    if (!w->slots[k].text) {
-        const char *text = keep_text(l, s, n);
-        w->slots[k] = (word){text, keep_fold(l, text), h};
-        ++w->count;
-    }
-    return &w->slots[k];
-}
-
-typedef struct entry { const char *fold; int32_t town; } entry;
-static int by_fold(const void *x, const void *y) {
-    const entry *p = x, *q = y;
-    const int c = strcmp(p->fold, q->fold);
-    return c ? c : (p->town > q->town) - (p->town < q->town);
-}
-
-static bool two_letters(const char *fold) {          /* at least */
-    int n = 0;
-    for (; *fold && n < 2; ++fold) n += (*fold & 0xC0) != 0x80;
-    for (; (*fold & 0xC0) == 0x80; ++fold) {}
-    return n == 2;
-}
-
-static int32_t cell_of(cg_point p) {
-    const int32_t y = (int32_t)floorf(p.y) + 90, x = (int32_t)floorf(p.x) + 180;
-    return y * CG_CELL_ROW + x;
-}
-
-static void read_localities(loader *l) {
-    cg_atlas *a = l->a;
-    const int32_t major = a->major_count;
-    int32_t lines = 0;
+    const int32_t countries = a->layers[0].count;
+    int32_t lines = 1;
     for (const unsigned char *p = l->p; p < l->end; ++p) lines += *p == '\n';
-    const size_t room = (size_t)major + (size_t)lines + 1;
-
-    cg_town *towns = a->towns = scratch(l, 2, room, sizeof *towns);
-    town_folds *folds = scratch(l, 1, room, sizeof *folds);
-    int32_t *order = scratch(l, 0, room, sizeof *order);
-    entry *names = keep(l, (size_t)major, sizeof *names);
-    bool *used = keep(l, (size_t)major, sizeof *used);
-    memset(used, 0, (size_t)major);
-    for (int32_t i = 0; i < major; ++i) {
-        folds[i] = (town_folds){keep_fold(l, towns[i].name), "", "", "", ""};
-        names[i] = (entry){folds[i].name, i};
-    }
-    qsort(names, (size_t)major, sizeof *names, by_fold);
-
-    words w = {0};
-    int32_t n = major, ordered = 0;
+    a->cities = keep(l, (size_t)lines, sizeof *a->cities);
+    a->folds = keep(l, (size_t)lines, sizeof *a->folds);
+    a->first_cities = keep(l, (size_t)countries + 1, sizeof *a->first_cities);
+    memset(a->first_cities, 0, ((size_t)countries + 1) * sizeof *a->first_cities);
+    int32_t n = 0, home = 0;
     for (const char *s = (const char *)l->p, *end = (const char *)l->end; s < end;) {
         const char *stop = memchr(s, '\n', (size_t)(end - s));
         const char *next = stop ? stop + 1 : end;
         if (!stop) stop = end;
         if (stop > s && stop[-1] == '\r') --stop;
-        const char *f[12];
-        size_t len[12];
+        const char *f[7];
         int fields = 0;
-        for (const char *p = s; fields < 12; ) {
+        for (const char *p = s; fields < 7;) {
             const char *tab = memchr(p, '\t', (size_t)(stop - p));
-            f[fields] = p;
-            len[fields++] = (size_t)((tab ? tab : stop) - p);
+            f[fields++] = keep_text(l, p, (size_t)((tab ? tab : stop) - p));
             if (!tab) break;
             p = tab + 1;
         }
         s = next;
-        if (fields < 11) continue;
-        const cg_point at = {strtof(f[3], NULL), strtof(f[4], NULL)};
+        if (fields < 7) fail(l, CG_ERR_FORMAT, "has an incomplete line");
+        /* The countries come in the order of the atlas. */
+        while (home < countries && strcmp(a->places[home].name, f[0]) != 0) a->first_cities[++home] = n;
+        if (home == countries) fail(l, CG_ERR_FORMAT, "has a country that is unknown or in the wrong place");
+        const cg_point at = {strtof(f[2], NULL), strtof(f[3], NULL)};
         if (!(at.x >= -180 && at.x <= 180 && at.y >= -90 && at.y <= 90)) fail(l, CG_ERR_FORMAT, "has an invalid position");
-        const char *name = keep_text(l, f[2], len[2]), *fold = keep_fold(l, name);
-        if (!two_letters(fold)) continue;
-
-        /* The same place as a major town nearby? */
-        int32_t t = -1, low = 0, high = major;
-        while (low < high) {
-            const int32_t mid = (low + high) / 2;
-            if (strcmp(names[mid].fold, fold) < 0) low = mid + 1; else high = mid;
-        }
-        for (; low < major && strcmp(names[low].fold, fold) == 0; ++low) {
-            const cg_point q = towns[names[low].town].at;
-            if (fabsf(at.x - q.x) < .25f && fabsf(at.y - q.y) < .25f) { t = names[low].town; break; }
-        }
-        if (t >= 0) {
-            if (used[t]) continue;
-            used[t] = true;
-        } else {
-            t = n++;
-            towns[t] = (cg_town){.name = name, .at = at, .rank = (int32_t)strtol(f[0], NULL, 10)};
-        }
-        /* One after the other: interning may move the table */
-        const word code = *intern(l, &w, f[5], len[5]), country = *intern(l, &w, f[6], len[6]), region = *intern(l, &w, f[7], len[7]);
-        const word state = *intern(l, &w, f[8], len[8]), zone = *intern(l, &w, f[9], len[9]), year = *intern(l, &w, f[10], len[10]);
-        towns[t].code = code.text;
-        towns[t].country = country.text;
-        towns[t].region = region.text;
-        towns[t].state_code = state.text;
-        towns[t].zone = zone.text;
-        towns[t].year = year.text;
-        towns[t].population = len[1] ? (int32_t)strtol(f[1], NULL, 10) : 0;
-        folds[t] = (town_folds){fold, country.fold, region.fold, code.fold, state.fold};
-        order[ordered++] = t;
+        a->cities[n] = (cg_city){.name = f[1], .region = f[5], .zone = f[6], .at = at, .home = home, .capital = f[4][0] == '1'};
+        a->folds[n] = (city_folds){keep_fold(l, f[1]), keep_fold(l, f[5]), keep_fold(l, f[0])};
+        if (!a->folds[n].name[0]) fail(l, CG_ERR_FORMAT, "has a city without a name");
+        ++n;
     }
-    a->locality_count = ordered;
-    for (int32_t i = 0; i < major; ++i) if (!used[i] && two_letters(folds[i].name)) order[ordered++] = i;
-
-    /* The others go by degree square, so that those in view can be found quickly. */
-    int32_t *starts = keep(l, CG_CELLS + 1, sizeof *starts);
-    memset(starts, 0, (CG_CELLS + 1) * sizeof *starts);
-    for (int32_t i = major; i < n; ++i) ++starts[cell_of(towns[i].at) + 1];
-    for (int32_t i = 0; i < CG_CELLS; ++i) starts[i + 1] += starts[i];
-    int32_t *moved = keep(l, (size_t)n, sizeof *moved);
-    a->towns = keep(l, (size_t)n, sizeof *a->towns);
-    a->folds = keep(l, (size_t)n, sizeof *a->folds);
-    for (int32_t i = 0; i < n; ++i) {
-        moved[i] = i < major ? i : major + starts[cell_of(towns[i].at)]++;
-        a->towns[moved[i]] = towns[i];
-        a->folds[moved[i]] = folds[i];
-    }
-    a->town_count = n;
-    a->cell_ends = starts;                           /* each start has moved to its end */
-    a->order = keep(l, (size_t)ordered, sizeof *a->order);
-    a->order_count = ordered;
-    for (int32_t i = 0; i < ordered; ++i) a->order[i] = moved[order[i]];
+    while (home < countries) a->first_cities[++home] = n;
+    a->city_count = n;
 }
 
 /* ---- The whole ---- */
@@ -479,10 +346,8 @@ cg_status cg_atlas_open(const char *folder, cg_atlas **atlas, char *message, siz
         read_places(l);
         open_file(l, folder, "physical.bin");
         read_physical(l);
-        open_file(l, folder, "roads.bin");
-        read_roads(l);
-        open_file(l, folder, "localities.tsv");
-        read_localities(l);
+        open_file(l, folder, "cities.tsv");
+        read_cities(l);
     }
     const cg_status status = l->status;
     for (size_t i = 0; i < sizeof l->scratch / sizeof *l->scratch; ++i) free(l->scratch[i]);
@@ -512,17 +377,17 @@ int32_t cg_layer_of(const cg_atlas *a, const char *country) {
 }
 int32_t cg_place_count(const cg_atlas *a) { return a->place_count; }
 const cg_place *cg_place_at(const cg_atlas *a, int32_t i) { return i >= 0 && i < a->place_count ? &a->places[i] : NULL; }
-int32_t cg_town_count(const cg_atlas *a) { return a->town_count; }
-int32_t cg_major_town_count(const cg_atlas *a) { return a->major_count; }
-int32_t cg_locality_count(const cg_atlas *a) { return a->locality_count; }
-const cg_town *cg_town_at(const cg_atlas *a, int32_t i) { return i >= 0 && i < a->town_count ? &a->towns[i] : NULL; }
-const char *cg_town_fold(const cg_atlas *a, int32_t i) { return i >= 0 && i < a->town_count ? a->folds[i].name : ""; }
+int32_t cg_city_count(const cg_atlas *a) { return a->city_count; }
+const cg_city *cg_city_at(const cg_atlas *a, int32_t i) { return i >= 0 && i < a->city_count ? &a->cities[i] : NULL; }
+int32_t cg_cities_of(const cg_atlas *a, int32_t country, int32_t *count) {
+    const bool known = country >= 0 && country < a->layers[0].count;
+    *count = known ? a->first_cities[country + 1] - a->first_cities[country] : 0;
+    return known ? a->first_cities[country] : 0;
+}
 int32_t cg_river_count(const cg_atlas *a) { return a->river_count; }
 const cg_path *cg_river_at(const cg_atlas *a, int32_t i) { return i >= 0 && i < a->river_count ? &a->rivers[i] : NULL; }
 int32_t cg_lake_count(const cg_atlas *a) { return a->lake_count; }
 const cg_path *cg_lake_at(const cg_atlas *a, int32_t i) { return i >= 0 && i < a->lake_count ? &a->lakes[i] : NULL; }
-int32_t cg_road_count(const cg_atlas *a) { return a->road_count; }
-const cg_road *cg_road_at(const cg_atlas *a, int32_t i) { return i >= 0 && i < a->road_count ? &a->roads[i] : NULL; }
 
 int32_t cg_pick(const cg_atlas *a, int32_t layer, cg_point at) {
     const cg_layer *in = cg_layer_at(a, layer);
@@ -534,28 +399,4 @@ int32_t cg_pick(const cg_atlas *a, int32_t layer, cg_point at) {
         if (yes) return i;
     }
     return -1;
-}
-
-static bool same_code(const char *a, const char *b) {
-    for (; *a && *b; ++a, ++b) if ((*a | 32) != (*b | 32)) return false;
-    return *a == *b;
-}
-
-int32_t cg_home_of(const cg_atlas *a, int32_t town) {
-    const cg_town *t = cg_town_at(a, town);
-    if (!t) return -1;
-    const int32_t n = a->layers[0].count;
-    if (t->code[0]) for (int32_t i = 0; i < n; ++i) if (same_code(a->places[i].flag, t->code)) return i;
-    const int32_t here = cg_pick(a, 0, t->at);
-    if (here >= 0) return here;
-    int32_t best = 0;
-    float least = INFINITY;
-    for (int32_t i = 0; i < n; ++i) {
-        const cg_path *r = &a->places[i].rings[a->places[i].focus];
-        const float x = (r->right + r->left) / 2, y = (r->top + r->bottom) / 2, across = fabsf(x - t->at.x);
-        const double dx = (across < 360 - across ? across : 360 - across) * cos((y + t->at.y) * 3.14159265358979323846 / 360);
-        const float d = (float)(dx * dx + (y - t->at.y) * (y - t->at.y));
-        if (d < least) { least = d; best = i; }
-    }
-    return best;
 }

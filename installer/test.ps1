@@ -24,7 +24,7 @@ try {
         $there = $_.FullName.Replace("$base\content\atlas", "$app\atlas")
         !(Test-Path -LiteralPath $there) -or (Get-FileHash $there).Hash -ne (Get-FileHash $_.FullName).Hash }
     Assert 'the atlas is complete' (!$missing)
-    foreach ($f in 'LICENSE.txt', 'NOTICE.md', 'LGPL-3.0-only.txt', 'GPL-3.0-only.txt', 'Qt-third-party.txt', 'data\Boundaries.md', 'data\Localities and roads.txt') {
+    foreach ($f in 'LICENSE.txt', 'NOTICE.md', 'LGPL-3.0-only.txt', 'GPL-3.0-only.txt', 'Qt-third-party.txt', 'data\Boundaries.md', 'data\Cities.txt') {
         Assert "licences\$f" (Test-Path "$app\licences\$f")
     }
     $entry = Get-ItemProperty $key

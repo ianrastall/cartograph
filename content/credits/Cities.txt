@@ -1,0 +1,3 @@
+cities.tsv lists the capital and the biggest cities of each country. Which cities it has is Cartograph's own choice: see tools/cities.txt.
+
+Their positions, regions and time zones are adapted from the Countries, States and Cities Database by dr5hn and contributors, https://github.com/dr5hn/countries-states-cities-database, available under ODbL 1.0 at https://opendatacommons.org/licenses/odbl/1-0/. The adapted database is distributed under the same licence. Some points use the nearby coordinate of Natural Earth, which is in the public domain, and a few were set by hand: see tools/cities_fixes.py.

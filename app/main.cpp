@@ -1,5 +1,4 @@
 #include "main_window.hpp"
-#include "offline_maps.hpp"
 #include "smoke.hpp"
 #include "theme.hpp"
 #include <QDir>
@@ -32,7 +31,6 @@ int main(int argc, char **argv) {
     }
     window.show();
     const QString atlas = app.applicationDirPath() + "/atlas";
-    model.openStreets(atlas, smoke >= 0 ? QDir::current().filePath("maps") : offlineMapsFolder());
     model.open(atlas, settings.text("opening"));
     return app.exec();
 }

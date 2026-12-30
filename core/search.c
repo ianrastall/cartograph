@@ -8,11 +8,10 @@ static int32_t place_score(const char *fold, const char *key, size_t n) {
     return strcmp(fold, key) == 0 ? 0 : starts_with(fold, key, n) ? 2 : strstr(fold, key) ? 6 : 100;
 }
 
-/* `rest` is what follows the town's name: does it say where the town is? */
-static bool qualifies(const town_folds *t, const char *rest) {
-    const size_t n = strlen(rest), r = strlen(t->region);
-    if (starts_with(t->region, rest, n) || starts_with(t->country, rest, n) || strcmp(t->code, rest) == 0 || strcmp(t->state_code, rest) == 0) return true;
-    return n > r && memcmp(t->region, rest, r) == 0 && starts_with(t->country, rest + r, n - r);
+/* `rest` is what follows the city's name: does it say where the city is? */
+static bool qualifies(const city_folds *c, const char *rest) {
+    const size_t n = strlen(rest);
+    return starts_with(c->region, rest, n) || starts_with(c->country, rest, n);
 }
 
 /* Where a mark comes in the order of names: after a space and before digits and letters. 0: it does not count. */
@@ -82,41 +81,15 @@ int32_t cg_search(const cg_atlas *a, const char *query, cg_match *out, int32_t l
         if (score < 100) offer(&r, (cg_match){score + (a->places[i].layer > 0), false, i}, a->places[i].name);
     }
 
-    /* A name of one letter would match far too much. */
-    size_t letters = 0;
-    for (const char *p = key; *p; ++p) letters += (*p & 0xC0) != 0x80;
-    int32_t *seen = NULL, seen_count = 0, seen_room = 0, partial = 0;
-    for (int32_t k = 0; letters >= 2 && k < a->order_count; ++k) {
-        const int32_t i = a->order[k];
-        const town_folds *f = &a->folds[i];
-        if (f->name[0] != key[0]) continue;
+    for (int32_t i = 0; i < a->city_count; ++i) {
+        const city_folds *f = &a->folds[i];
         size_t m = 0;                                /* how far they agree */
         while (key[m] && f->name[m] == key[m]) ++m;
-        const bool exact = !key[m] && !f->name[m];
-        const bool qualified = !exact && !f->name[m] && qualifies(f, key + m);
-        if (!exact && !qualified) {
-            if (partial >= 24 || key[m]) continue;
-            ++partial;
-        }
-        const cg_town *t = &a->towns[i];
-        if (t->country[0]) {                         /* one of each name and area */
-            bool again = false;
-            for (int32_t s = 0; s < seen_count && !again; ++s) {
-                const cg_town *o = &a->towns[seen[s]];
-                again = o->region == t->region && o->country == t->country && strcmp(o->name, t->name) == 0;
-            }
-            if (again) continue;
-            if (seen_count == seen_room) {
-                int32_t *bigger = realloc(seen, (size_t)(seen_room + 256) * sizeof *seen);
-                if (!bigger) break;
-                seen = bigger;
-                seen_room += 256;
-            }
-            seen[seen_count++] = i;
-        }
-        offer(&r, (cg_match){qualified ? -1 : exact ? 1 : 5, true, i}, t->name);
+        const bool exact = !key[m] && !f->name[m], qualified = !exact && !f->name[m] && qualifies(f, key + m);
+        /* Milan comes before Lombardy, whose capital it is, but Luxembourg is the country first. */
+        const int32_t score = qualified || (exact && strcmp(f->name, f->country) != 0) ? -1 : exact ? 1 : 5;
+        if (m && (qualified || !key[m])) offer(&r, (cg_match){score, true, i}, a->cities[i].name);
     }
-    free(seen);
     if (key != small) free(key);
     for (int32_t i = 0; i < r.count; ++i) out[i] = r.best[i].match;
     return r.count;

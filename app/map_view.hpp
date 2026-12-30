@@ -25,16 +25,15 @@ protected:
 private:
     void names(QPainter &painter);
     void mark(QPainter &painter, cg_point at, const QString &name, QList<QRectF> &taken);
-    void towns(QPainter &painter, const QString &marked, QList<QRectF> &taken);
-    void streets(QPainter &painter, QList<QRectF> &taken);
-    int townAt(QPointF p) const;
+    void cities(QPainter &painter, const QString &marked, QList<QRectF> &taken);
+    int cityAt(QPointF p) const;
     void click(QPointF p);
     qreal textScale() const { return fontMetrics().height() / 16.0; }
     QPointF pixels(QPointF p) const { return p * devicePixelRatioF(); }
     AtlasModel &model_;
     QuizModel &quiz_;
-    struct TownLabel { QRectF box; int town; };
-    QList<TownLabel> towns_;                // to be clicked
+    struct CityLabel { QRectF box; int city; };
+    QList<CityLabel> cities_;                // to be clicked
     bool labels_ = true, pressed_ = false, moved_ = false, frame_ = false;    // frame: used with the keyboard
     QPointF from_;
     cg_point center_{};

@@ -26,11 +26,8 @@ static partial class Program {
         string root=args[0],tests=Path.Combine(root,"tests","reference");
         FoldTable(Path.Combine(root,"core","fold_table.inc"));
         var clock=System.Diagnostics.Stopwatch.StartNew();
-        var a=new Atlas(Path.Combine(root,"content","atlas"));
+        var a=new Atlas(args[1]);
         Console.WriteLine($"load {clock.ElapsedMilliseconds} ms");
-        string atlas=Path.Combine(root,"content","atlas");
-        if(args.Length==4){Streets(a,atlas,args[1],args[2],int.Parse(args[3]));return;}      // over the maps that are installed
-        Streets(a,atlas,Path.Combine(root,"tests","maps"),Path.Combine(tests,"streets.txt"),0);
         var ids=a.All.Select((p,i)=>(p,i)).ToDictionary(t=>t.p,t=>t.i);
 
         using(var w=Create(Path.Combine(tests,"atlas.txt"))){
@@ -42,18 +39,10 @@ static partial class Program {
                 h.Add(p.Rings.IndexOf(p.Focus));
                 foreach(int n in p.Neighbours.Select(q=>ids[q]).OrderBy(n=>n))h.Add(n);
             }
-            var t=new Hash();
-            void Town(Town v){
-                t.Add(v.Pos);t.Add(v.Rank);t.Add(v.Population);
-                foreach(var s in new[]{v.Name,v.Country,v.Region,v.Code,v.StateCode,v.Zone,v.Year,v.SearchName})t.Add(s);
-            }
-            foreach(var v in a.Towns)Town(v);
-            foreach(int cell in a.Grid.Keys.OrderBy(k=>k))foreach(var v in a.Grid[cell])Town(v);
             var g=new Hash();
             foreach(var p in a.Rivers.Concat(a.Lakes))g.Add(p);
-            foreach(var r in a.Roads){g.Add(r.Rank);g.Add(r.Line);}
-            w.WriteLine($"{a.World.Count}\t{a.Regions.Count}\t{a.All.Count}\t{a.Towns.Count}\t{a.LocalityCount}\t{a.Rivers.Length}\t{a.Lakes.Length}\t{a.Roads.Count}");
-            w.WriteLine($"{h}\t{t}\t{g}");
+            w.WriteLine($"{a.World.Count}\t{a.Regions.Count}\t{a.All.Count}\t{a.Rivers.Length}\t{a.Lakes.Length}");
+            w.WriteLine($"{h}\t{g}");
         }
 
         using(var w=Create(Path.Combine(tests,"picks.txt"))){
@@ -84,13 +73,11 @@ static partial class Program {
             }
         }
 
-        TownViews(a,Path.Combine(tests,"towns.txt"));
-
         using(var w=Create(Path.Combine(tests,"frames.txt"))){
             Place By(string n)=>a.World.First(p=>p.Name==n);
-            void Frame(string layer,int width,int height,float ui,Pt at,float zoom,string selected,string wrong,bool water,bool roads){
+            void Frame(string layer,int width,int height,float ui,Pt at,float zoom,string selected,string wrong,bool water){
                 var list=layer==""?a.World:a.Regions[layer];
-                var c=new Chart{Regional=new RegionalRoads(""),Water=water,Roads=roads};
+                var c=new Chart{Regional=new RegionalRoads(""),Water=water,Roads=false};
                 c.Resize(width,height);
                 var chosen=list.FirstOrDefault(p=>p.Name==selected);
                 if(zoom>0)c.View(at,zoom);else if(chosen!=null)c.Fit(chosen.Focus,1.5f);else c.Fit(By(layer).Focus,1.23f);
@@ -99,57 +86,26 @@ static partial class Program {
                 c.Draw(a,list,chosen,list.FirstOrDefault(p=>p.Name==wrong),ui);
                 double ms=clock.Elapsed.TotalMilliseconds;
                 var h=new Hash();foreach(int v in c.Pixels)h.Add(v&0xffffff);
-                w.WriteLine(string.Join("\t",layer,width,height,N(ui),N(at.X),N(at.Y),N(zoom),selected,wrong,water?1:0,roads?1:0,N(c.Center.X),N(c.Center.Y),N(c.Zoom),h));
+                w.WriteLine(string.Join("\t",layer,width,height,N(ui),N(at.X),N(at.Y),N(zoom),selected,wrong,water?1:0,N(c.Center.X),N(c.Center.Y),N(c.Zoom),h));
                 Console.WriteLine($"{layer} {selected} {width}x{height}: {ms:F1} ms");
             }
             for(int warm=0;warm<2;warm++){
                 if(warm==1)w.BaseStream.Position=0;
-                Frame("",1016,712,1,new Pt(0,0),1,"","",true,true);
-                Frame("",2560,1700,2.5f,new Pt(0,0),1,"Brazil","",true,true);
-                Frame("",1016,712,1,new Pt(0,0),0,"Italy","France",true,true);
-                Frame("",1016,712,1.25f,new Pt(-90,40),12,"United States of America","",true,true);
-                Frame("",801,333,.9f,new Pt(179,65),4,"Russia","",false,false);
-                Frame("Japan",1016,712,1,new Pt(0,0),0,"Tokyo","Osaka",true,true);
-                Frame("Canada",1500,900,1.4f,new Pt(0,0),0,"","",true,false);
-                Frame("Kenya",640,480,1,new Pt(36.82f,-1.29f),510,"","",true,true);
-                Frame("",50,40,1,new Pt(12.45f,41.9f),12000,"Italy","",true,true);
+                Frame("",1016,712,1,new Pt(0,0),1,"","",true);
+                Frame("",2560,1700,2.5f,new Pt(0,0),1,"Brazil","",true);
+                Frame("",1016,712,1,new Pt(0,0),0,"Italy","France",true);
+                Frame("",1016,712,1.25f,new Pt(-90,40),12,"United States of America","",true);
+                Frame("",801,333,.9f,new Pt(179,65),4,"Russia","",false);
+                Frame("Japan",1016,712,1,new Pt(0,0),0,"Tokyo","Osaka",true);
+                Frame("Canada",1500,900,1.4f,new Pt(0,0),0,"","",true);
+                Frame("Kenya",640,480,1,new Pt(36.82f,-1.29f),510,"","",true);
+                Frame("",50,40,1,new Pt(12.45f,41.9f),12000,"Italy","",true);
                 w.Flush();
             }
         }
     }
 
-    // LabelTown in Explore.cs up to where the text is measured: the towns in view, in the order they get their label.
-    static void TownViews(Atlas a,string path){
-        using var w=Create(path);
-        var rng=new Random(23);
-        for(int i=0;i<60;i++){
-            var near=i%4==0?new Pt((float)(rng.NextDouble()*360-180),(float)(rng.NextDouble()*180-90)):a.Towns[rng.Next(a.Towns.Count)].Pos;
-            float zoom=i<4?new[]{2.4f,2.5f,7f,7.1f}[i]:(float)Math.Pow(2,1+rng.NextDouble()*12);
-            var c=new Chart{Regional=new RegionalRoads("")};
-            c.Resize(i%2==0?1016:640,i%3==0?712:900);c.View(near,zoom);
-            var found=new List<Town>();
-            if(c.Zoom>2.4f){
-                double rank=Math.Log(c.Zoom,2)*1.65;
-                void LabelTown(Town t){
-                    if(t.Rank>rank)return;
-                    var s=c.Screen(t.Pos);
-                    if(s.X<0||s.X>c.W||s.Y<0||s.Y>c.H)return;
-                    found.Add(t);
-                }
-                foreach(var t in a.Towns)LabelTown(t);
-                if(c.Zoom>7){
-                    var nw=c.Geo(0,0);var se=c.Geo(c.W,c.H);
-                    for(int y=Math.Max(-90,(int)Math.Floor(se.Y));y<=Math.Min(90,(int)Math.Floor(nw.Y));y++)
-                    for(int x=Math.Max(-180,(int)Math.Floor(nw.X));x<=Math.Min(180,(int)Math.Floor(se.X));x++)
-                        if(a.Grid.TryGetValue(Atlas.Cell(x,y),out var bucket))foreach(var t in bucket)LabelTown(t);
-                }
-            }
-            var h=new Hash();foreach(var t in found){h.Add(t.Name);h.Add(t.Pos);}
-            w.WriteLine(string.Join("\t",c.W,c.H,N(near.X),N(near.Y),N(zoom),found.Count,h));
-        }
-    }
-
-    // LivingAtlas.Matches in Explore.cs, without the actions.
+    // LivingAtlas.Matches in Explore.cs, without the actions and the towns.
     static List<(int score,string name,string note)> Matches(Atlas book,string query){
         string key=Atlas.Fold(query);
         var pool=new List<(int score,string name,string note)>();
@@ -162,28 +118,6 @@ static partial class Program {
             if(s>=100)continue;
             bool regional=!string.IsNullOrEmpty(f.Country)&&book.Regions.TryGetValue(f.Country,out var ls)&&ls.Contains(f);
             pool.Add((s+(regional?1:0),f.Name,(regional?f.Country:f.Continent)+(f.Capital!=""?"   /   "+f.Capital:"")));
-        }
-        var seen=new HashSet<string>();
-        if(key.Length>=2&&book.Index.TryGetValue(key.Substring(0,2),out var candidates)){
-            int partial=0;
-            foreach(var t in candidates){
-                bool exact=key==t.SearchName;
-                bool longer=key.Length>t.SearchName.Length;
-                bool qualified=false;
-                if(longer&&key.StartsWith(t.SearchName,StringComparison.Ordinal)){
-                    string rest=key.Substring(t.SearchName.Length);
-                    qualified=Atlas.Fold(t.Region).StartsWith(rest,StringComparison.Ordinal)
-                        ||Atlas.Fold(t.Country).StartsWith(rest,StringComparison.Ordinal)
-                        ||Atlas.Fold(t.Code)==rest||Atlas.Fold(t.StateCode)==rest
-                        ||Atlas.Fold(t.Region+t.Country).StartsWith(rest,StringComparison.Ordinal);
-                }
-                if(!exact&&!qualified){
-                    if(partial>=24||!t.SearchName.StartsWith(key,StringComparison.Ordinal))continue;
-                    partial++;
-                }
-                if(t.Country!=""&&!seen.Add(t.Name+"|"+t.Area))continue;
-                pool.Add((qualified?-1:exact?1:5,t.Name,t.Country!=""?t.Area:"City"));
-            }
         }
         return pool.OrderBy(m=>m.score).ThenBy(m=>m.name).Take(8).ToList();
     }

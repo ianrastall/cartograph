@@ -3,7 +3,6 @@
 #include <QKeyEvent>
 #include <QMouseEvent>
 #include <QPainter>
-#include <QSet>
 #include <QToolTip>
 #include <QWheelEvent>
 #include <cmath>
@@ -88,58 +87,70 @@ void MapView::mark(QPainter &painter, cg_point at, const QString &name, QList<QR
     taken.append(box.adjusted(-20, 0, 0, 0));
 }
 
-// Smaller towns, as far as there is room. They keep their distance from what is taken.
-void MapView::towns(QPainter &painter, const QString &marked, QList<QRectF> &taken) {
+// The capital and the biggest cities, as far as there is room. They keep their distance from what is taken.
+void MapView::cities(QPainter &painter, const QString &marked, QList<QRectF> &taken) {
     const cg_atlas *a = model_.atlas();
-    painter.setFont(font());
-    const QFontMetricsF metrics(font());
     const qreal s = textScale();
-    QSet<QString> used{marked.toLower()};
-    for (int i : model_.townsInView()) {
-        const cg_town &t = *cg_town_at(a, i);
-        const QPointF p = model_.toScreen(t.at) / devicePixelRatioF();
-        // Most are turned away here, before their text is measured.
-        if (!isFree(QRectF(p.x() - 3, p.y() - 10 * s, 16, 20 * s), rect(), taken)) continue;
+    QFont bold = font();
+    bold.setBold(true);
+    const QFontMetricsF metrics(font()), wide(bold);
+    const QList<int> all = model_.citiesInView();
+    QList<QPointF> dots;
+    for (int i : all) dots.append(model_.toScreen(cg_city_at(a, i)->at) / devicePixelRatioF());
+    for (qsizetype k = 0; k < all.size(); ++k) {
+        const int i = all[k];
+        const cg_city &t = *cg_city_at(a, i);
         const QString name = QString::fromUtf8(t.name);
-        if (used.contains(name.toLower())) continue;
-        QRectF box(p.x() + 5, p.y() - 10 * s, metrics.horizontalAdvance(name) + 12 * s, 20 * s);
-        if (box.right() > width()) box.moveRight(p.x() - 5);
-        if (!isFree(box, rect(), taken)) continue;
+        if (t.home == model_.highlighted() && name == marked) continue;
+        const QPointF p = dots[k];
+        const qreal w = (t.capital ? wide : metrics).horizontalAdvance(name) + 12 * s, h = 20 * s;
+        // To the right of the dot, or on another side. Best is where no other city disappears below it.
+        const QRectF sides[] = {{p.x() + 6, p.y() - h / 2, w, h}, {p.x() - 6 - w, p.y() - h / 2, w, h}, {p.x() - w / 2, p.y() - 6 - h, w, h}, {p.x() - w / 2, p.y() + 6, w, h}};
+        QRectF box;
+        for (const bool careful : {true, false}) for (const QRectF &side : sides) {
+            if (!box.isNull() || !isFree(side, rect(), taken)) continue;
+            bool covers = false;
+            for (qsizetype o = 0; careful && o < dots.size() && !covers; ++o) covers = o != k && side.adjusted(-5, -5, 5, 5).contains(dots[o]);
+            if (!covers) box = side;
+        }
+        if (box.isNull()) continue;
+        painter.setFont(t.capital ? bold : font());
         painter.setPen(Qt::NoPen);
         painter.setBrush(QColor("#275059"));
         painter.drawRoundedRect(box, 3, 3);
         painter.setBrush(QColor("#0c2331"));
-        painter.drawEllipse(p, 3, 3);
-        painter.setBrush(QColor("#f8f6ee"));
-        painter.drawEllipse(p, 1.5, 1.5);
+        painter.drawEllipse(p, t.capital ? 5 : 4, t.capital ? 5 : 4);
+        painter.setBrush(t.capital ? QColor("#ffc36e") : QColor("#f8f6ee"));
+        painter.drawEllipse(p, t.capital ? 3 : 2, t.capital ? 3 : 2);
         painter.setPen(Qt::white);
         painter.drawText(box, Qt::AlignCenter, name);
-        used.insert(name.toLower());
-        towns_.append({box.adjusted(-8, 0, 0, 0), i});
-        taken.append(box.adjusted(-8, 0, 12, 7));
+        const QRectF whole = box.united(QRectF(p.x() - 5, p.y() - 5, 10, 10));
+        cities_.append({whole, i});
+        taken.append(whole.adjusted(-2, -2, 2, 2));
     }
 }
 
 void MapView::names(QPainter &painter) {
     const cg_atlas *a = model_.atlas();
     const qreal d = devicePixelRatioF();
-    towns_.clear();
+    cities_.clear();
     QList<QRectF> taken;
     for (const QObject *o : children()) {
         if (auto *w = qobject_cast<const QWidget *>(o); w && w->isVisible()) taken.append(w->geometry());
     }
     const cg_place *chosen = cg_place_at(a, model_.highlighted());
     QString marked;
-    if (model_.town() >= 0) {
-        const cg_town *t = cg_town_at(a, model_.town());
+    if (model_.city() >= 0) {
+        const cg_city *t = cg_city_at(a, model_.city());
         marked = QString::fromUtf8(t->name);
         mark(painter, t->at, marked, taken);
     } else if (chosen) {
         // In a round, the capital only shows as the answer to a question about capitals.
         const cg_path &r = chosen->rings[chosen->focus];
-        const bool capital = chosen->pinned && (!quiz_.active() || (quiz_.game() == QuizModel::Game::Capitals && quiz_.answered()));
-        marked = QString::fromUtf8(capital ? chosen->capital : chosen->name);
-        mark(painter, capital ? chosen->pin : cg_point{(r.left + r.right) / 2, (r.bottom + r.top) / 2}, marked, taken);
+        const cg_city *capital = cg_city_at(a, model_.capitalOf(model_.highlighted()));
+        const bool pinned = (chosen->pinned || capital) && (!quiz_.active() || (quiz_.game() == QuizModel::Game::Capitals && quiz_.answered()));
+        marked = QString::fromUtf8(pinned ? chosen->capital : chosen->name);
+        mark(painter, !pinned ? cg_point{(r.left + r.right) / 2, (r.bottom + r.top) / 2} : chosen->pinned ? chosen->pin : capital->at, marked, taken);
     }
     if (!labels_ || (quiz_.active() && !quiz_.answered())) return;
     if (model_.zoom() < 2.2f) {
@@ -154,6 +165,7 @@ void MapView::names(QPainter &painter) {
             if (isFree(box, rect(), taken)) painter.drawText(box, Qt::AlignCenter, name);
         }
     }
+    cities(painter, marked, taken);
     QFont bold = font();
     bold.setBold(true);
     painter.setFont(bold);
@@ -176,31 +188,6 @@ void MapView::names(QPainter &painter) {
         painter.drawText(box, Qt::AlignCenter, name);
         taken.append(box);
     }
-    towns(painter, marked, taken);
-    if (!quiz_.active()) streets(painter, taken);
-}
-
-void MapView::streets(QPainter &painter, QList<QRectF> &taken) {
-    painter.setFont(font());
-    const QFontMetricsF metrics(font());
-    const qreal s = textScale(), d = devicePixelRatioF();
-    QSet<QString> used;
-    for (const auto &[at, name] : model_.streetNamesInView()) {
-        if (used.size() >= 20) return;
-        const QPointF p = at / d;
-        // Most are turned away here, before their text is measured.
-        if (!isFree(QRectF(p.x() - 20, p.y() - 24 * s, 40, 48 * s), rect(), taken) || used.contains(name.toLower())) continue;
-        const qreal w = metrics.horizontalAdvance(name) + 12 * s;
-        const QRectF box(p.x() - w / 2, p.y() - 9 * s, w, 18 * s), room = box.adjusted(-20, -15 * s, 20, 15 * s);
-        if (!isFree(room, rect(), taken)) continue;
-        painter.setPen(Qt::NoPen);
-        painter.setBrush(QColor("#fff4d9"));
-        painter.drawRoundedRect(box, 3, 3);
-        painter.setPen(QColor("#653e2d"));
-        painter.drawText(box, Qt::AlignCenter, name);
-        used.insert(name.toLower());
-        taken.append(room);
-    }
 }
 
 void MapView::mousePressEvent(QMouseEvent *e) {
@@ -220,10 +207,10 @@ void MapView::mouseMoveEvent(QMouseEvent *e) {
     }
     const cg_point at = model_.toGeo(pixels(e->position()));
     emit pointed(std::abs(at.y) <= 90 && std::abs(at.x) <= 180 ? AtlasModel::coordinates(at, 2) : QString());
-    const bool town = townAt(e->position()) >= 0;
-    setCursor(town || quiz_.onMap() ? Qt::PointingHandCursor : Qt::ArrowCursor);
+    const bool city = cityAt(e->position()) >= 0;
+    setCursor(city || quiz_.onMap() ? Qt::PointingHandCursor : Qt::ArrowCursor);
     // In a round, a name under the pointer would be the answer.
-    const QString name = town || quiz_.active() ? QString() : model_.placeName(model_.placeAt(pixels(e->position())));
+    const QString name = city || quiz_.active() ? QString() : model_.placeName(model_.placeAt(pixels(e->position())));
     if (name != toolTip()) {
         setToolTip(name);
         if (name.isEmpty()) QToolTip::hideText();
@@ -236,14 +223,14 @@ void MapView::mouseReleaseEvent(QMouseEvent *e) {
     unsetCursor();
     if (!moved_) click(e->position());
 }
-int MapView::townAt(QPointF p) const {
+int MapView::cityAt(QPointF p) const {
     if (quiz_.active()) return -1;
-    for (const TownLabel &t : towns_) if (t.box.contains(p)) return t.town;
+    for (const CityLabel &t : cities_) if (t.box.contains(p)) return t.city;
     return -1;
 }
 void MapView::click(QPointF p) {
     if (quiz_.active()) quiz_.answer(model_.placeAt(pixels(p)));
-    else if (const int t = townAt(p); t >= 0) model_.selectTown(t);
+    else if (const int t = cityAt(p); t >= 0) model_.selectCity(t, false);
     else model_.selectAt(pixels(p));
 }
 void MapView::focusInEvent(QFocusEvent *e) {

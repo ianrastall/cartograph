@@ -10,49 +10,33 @@ static int usage(void) {
     puts("cartograph-cli --version\n"
          "cartograph-cli <atlas folder> search <words>\n"
          "cartograph-cli <atlas folder> at <longitude> <latitude>\n"
-         "cartograph-cli <atlas folder> draw <place> <width> <height> <file.bmp> [zoom] [folder of regions]");
+         "cartograph-cli <atlas folder> countries\n"
+         "cartograph-cli <atlas folder> cities <country>\n"
+         "cartograph-cli <atlas folder> draw <place> <width> <height> <file.bmp> [zoom]");
     return 2;
 }
 
 static void show(const cg_atlas *a, const cg_match *m) {
-    if (m->town) {
-        const cg_town *t = cg_town_at(a, m->index);
-        printf("%s\t%s\t%s\t%.4f\t%.4f\n", t->name, t->region, t->country, t->at.x, t->at.y);
+    if (m->city) {
+        const cg_city *c = cg_city_at(a, m->index);
+        printf("%s\t%s\t%s\t%.4f\t%.4f\n", c->name, c->region, cg_place_at(a, c->home)->name, c->at.x, c->at.y);
     } else {
         const cg_place *p = cg_place_at(a, m->index);
         printf("%s\t%s\t%s\n", p->name, p->layer ? p->country : p->continent, p->capital);
     }
 }
 
-static int draw(const cg_atlas *a, const char *name, int w, int h, const wchar_t *file, float zoom, const char *atlas, const char *regions) {
+static int draw(const cg_atlas *a, const char *name, int w, int h, const wchar_t *file, float zoom) {
     cg_match m;
     if (!cg_search(a, name, &m, 1)) { fprintf(stderr, "No such place.\n"); return 1; }
-    const cg_place *p = cg_place_at(a, m.town ? cg_home_of(a, m.index) : m.index);
-    cg_scene s = {p->layer, m.town ? cg_home_of(a, m.index) : m.index, -1, true, true, 1, NULL, regions != NULL};
+    const int32_t i = m.city ? cg_city_at(a, m.index)->home : m.index;
+    const cg_place *p = cg_place_at(a, i);
+    const cg_scene s = {p->layer, i, -1, true, 1};
     cg_chart *c = cg_chart_create();
-    cg_maps *maps = NULL;
-    cg_streets *streets = NULL;
     const uint32_t *pixels = NULL;
     if (c && cg_chart_resize(c, w, h) == CG_OK) {
-        if (m.town) cg_chart_view(c, cg_town_at(a, m.index)->at, 350);
-        else cg_chart_fit(c, &p->rings[p->focus], 1.5f);
+        cg_chart_fit(c, &p->rings[p->focus], 1.5f);
         if (zoom > 0) cg_chart_view(c, cg_chart_center(c), zoom);
-        if (regions) {
-            LARGE_INTEGER t[3], f;
-            QueryPerformanceFrequency(&f);
-            if (cg_maps_open(atlas, regions, &maps) != CG_OK) fprintf(stderr, "The regions could not be opened.\n");
-            QueryPerformanceCounter(&t[0]);
-            cg_maps_streets(maps, cg_chart_geo(c, (cg_point){0, 0}), cg_chart_geo(c, (cg_point){(float)w, (float)h}), NULL, NULL, &streets);
-            cg_streets *better = NULL;
-            cg_maps_borders(maps, streets, NULL, NULL, &better);
-            if (better) { cg_streets_close(streets); streets = better; }
-            QueryPerformanceCounter(&t[1]);
-            s.streets = streets;
-            cg_chart_draw(c, a, &s);
-            QueryPerformanceCounter(&t[2]);
-            printf("%d streets read in %.0f ms, drawn in %.0f ms\n", cg_streets_count(streets),
-                1000.0 * (double)(t[1].QuadPart - t[0].QuadPart) / (double)f.QuadPart, 1000.0 * (double)(t[2].QuadPart - t[1].QuadPart) / (double)f.QuadPart);
-        }
         pixels = cg_chart_draw(c, a, &s);
     }
     bool ok = false;
@@ -67,8 +51,6 @@ static int draw(const cg_atlas *a, const char *name, int w, int h, const wchar_t
         }
     }
     cg_chart_destroy(c);
-    cg_streets_close(streets);
-    cg_maps_close(maps);
     if (!ok) fprintf(stderr, "The picture could not be made.\n");
     return ok ? 0 : 1;
 }
@@ -77,8 +59,8 @@ int main(void) {
     int n = 0;
     wchar_t **wide = CommandLineToArgvW(GetCommandLineW(), &n);
     if (!wide) return 1;
-    char *v[9] = {0};
-    for (int i = 0; i < n && i < 9; ++i) {
+    char *v[8] = {0};
+    for (int i = 0; i < n && i < 8; ++i) {
         const int size = WideCharToMultiByte(CP_UTF8, 0, wide[i], -1, NULL, 0, NULL, NULL);
         v[i] = malloc((size_t)size);
         if (!v[i]) return 1;
@@ -86,7 +68,7 @@ int main(void) {
     }
     SetConsoleOutputCP(CP_UTF8);
     if (n == 2 && strcmp(v[1], "--version") == 0) { puts(cg_version()); return 0; }
-    if (n < 4 || n > 9) return usage();
+    if (n < 3 || n > 8) return usage();
     char message[200];
     cg_atlas *a = NULL;
     if (cg_atlas_open(v[1], &a, message, sizeof message) != CG_OK) { fprintf(stderr, "%s\n", message); return 1; }
@@ -96,12 +78,23 @@ int main(void) {
         const int32_t found = cg_search(a, v[3], m, 20);
         for (int32_t i = 0; i < found; ++i) show(a, &m[i]);
         result = found ? 0 : 1;
+    } else if (strcmp(v[2], "countries") == 0 && n == 3) {
+        for (int32_t i = 0; i < cg_layer_at(a, 0)->count; ++i) {
+            const cg_place *p = cg_place_at(a, i);
+            printf("%s\t%s\t%s\t%d\t%.4f\t%.4f\n", p->name, p->flag, p->capital, p->pinned, p->pin.x, p->pin.y);
+        }
+    } else if (strcmp(v[2], "cities") == 0 && n == 4) {
+        int32_t i = 0, count;
+        while (i < cg_layer_at(a, 0)->count && strcmp(cg_place_at(a, i)->name, v[3]) != 0) ++i;
+        const int32_t first = cg_cities_of(a, i, &count);
+        for (int32_t k = first; k < first + count; ++k) printf("%s%s\n", cg_city_at(a, k)->name, cg_city_at(a, k)->capital ? "\tcapital" : "");
+        result = count ? 0 : 1;
     } else if (strcmp(v[2], "at") == 0 && n == 5) {
         const int32_t i = cg_pick(a, 0, (cg_point){strtof(v[3], NULL), strtof(v[4], NULL)});
         if (i >= 0) puts(cg_place_at(a, i)->name);
         result = i >= 0 ? 0 : 1;
     } else if (strcmp(v[2], "draw") == 0 && n >= 7) {
-        result = draw(a, v[3], atoi(v[4]), atoi(v[5]), wide[6], n > 7 ? strtof(v[7], NULL) : 0, v[1], v[8]);
+        result = draw(a, v[3], atoi(v[4]), atoi(v[5]), wide[6], n > 7 ? strtof(v[7], NULL) : 0);
     } else {
         result = usage();
     }

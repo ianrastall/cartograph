@@ -31,7 +31,7 @@ static void run(AtlasModel &m) {
 
     find(m, "Brazil");
     auto c = m.card();
-    CHECK(c.title == "Brazil" && c.context == "South America" && c.subtitle.contains("Bras") && c.divisions == 27 && c.pinned && !c.flag.isEmpty());
+    CHECK(c.title == "Brazil" && c.context == "South America" && c.subtitle.contains("Bras") && c.divisions == 27 && !c.flag.isEmpty());
     CHECK(!row(c, "Population").isEmpty() && row(c, "Capital").isEmpty());
     CHECK(m.placeAt(m.toScreen({-47.88f, -15.79f})) == m.selected());
     m.setPage(AtlasModel::Page::Geography);
@@ -50,14 +50,20 @@ static void run(AtlasModel &m) {
 
     find(m, "Illinois");
     CHECK(m.card().subtitle.contains("Springfield") && m.layer() > 0);
-    find(m, "Springfield Illinois");
+    find(m, "Chicago");
     c = m.card();
-    CHECK(c.town && c.title == "Springfield" && c.subtitle == "Illinois" && c.context.startsWith("United States") && m.layer() == 0 && m.zoom() == 350);
-    CHECK(row(c, "Coordinates").endsWith("W") && !row(c, "Population").isEmpty());
-    m.locate();
-    CHECK(m.zoom() == 2300);
+    CHECK(c.city && c.title == "Chicago" && c.kicker == "CITY" && c.context.startsWith("United States") && m.layer() == 0);
+    CHECK(row(c, "Region") == "Illinois" && row(c, "Coordinates").endsWith("W") && row(c, "Other large cities").contains("Los Angeles"));
     m.backToCountry();
-    CHECK(!m.card().town);
+    CHECK(!m.card().city);
+    // A click on a name leaves the map where it is.
+    const float zoom = m.zoom();
+    const cg_point center = m.center();
+    m.magnify(1.5f, {300, 300});
+    const float closer = m.zoom();
+    m.selectCity(m.capitalOf(m.selected()), false);
+    CHECK(m.zoom() == closer && closer > zoom && m.card().kicker == "CAPITAL" && m.card().title.startsWith("Washington"));
+    m.pan(center, {});
 
     // A drag moves what was under the pointer along with it.
     m.fit();

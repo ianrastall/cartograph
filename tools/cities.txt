@@ -1,0 +1,174 @@
+# The biggest cities of each country, biggest first. The capital is added if it is not among them.
+# Three each, five for large countries, eight for the largest. Fewer where there are no more of note.
+# Make content/atlas/cities.tsv again with tools/cities.py after a change.
+Afghanistan: Kabul, Kandahar, Herat
+Albania: Tirana, Durrës, Vlorë
+Algeria: Algiers, Oran, Constantine
+Angola: Luanda, Huambo, Lubango
+Argentina: Buenos Aires, Córdoba, Rosario, Mendoza, San Miguel de Tucumán
+Armenia: Yerevan, Gyumri, Vanadzor
+Australia: Sydney, Melbourne, Brisbane, Perth, Adelaide
+Austria: Vienna, Graz, Linz
+Azerbaijan: Baku, Sumqayit, Ganja
+Bahamas: Nassau, Freeport
+Bangladesh: Dhaka, Chittagong, Khulna, Rajshahi, Sylhet
+Belarus: Minsk, Gomel, Vitebsk
+Belgium: Brussels, Antwerp, Ghent
+Belize: Belize City, San Ignacio
+Benin: Cotonou, Porto-Novo, Parakou
+Bhutan: Thimphu, Phuntsholing
+Bolivia: Santa Cruz, La Paz, Cochabamba
+Bosnia and Herzegovina: Sarajevo, Banja Luka, Tuzla
+Botswana: Gaborone, Francistown, Maun
+Brazil: São Paulo, Rio de Janeiro, Belo Horizonte, Brasília, Salvador, Fortaleza, Manaus, Porto Alegre
+Brunei: Bandar Seri Begawan, Kuala Belait
+Bulgaria: Sofia, Plovdiv, Varna
+Burkina Faso: Ouagadougou, Bobo-Dioulasso, Koudougou
+Burundi: Bujumbura, Gitega
+Cabo Verde: Praia, Mindelo
+Cambodia: Phnom Penh, Siem Reap, Battambang
+Cameroon: Douala, Yaoundé, Bamenda
+Canada: Toronto, Montreal, Vancouver, Calgary, Edmonton
+Central African Republic: Bangui, Berbérati, Bambari
+Chad: N'Djamena, Moundou, Abéché
+Chile: Santiago, Valparaíso, Concepción
+China: Shanghai, Beijing, Guangzhou, Shenzhen, Chongqing, Chengdu, Wuhan, Xi'an
+Colombia: Bogotá, Medellín, Cali, Barranquilla, Cartagena
+Costa Rica: San José, Limón, Alajuela
+Croatia: Zagreb, Split, Rijeka
+Cuba: Havana, Santiago de Cuba, Camagüey
+Cyprus: Nicosia, Limassol, Larnaca
+Czechia: Prague, Brno, Ostrava
+Democratic Republic of the Congo: Kinshasa, Mbuji-Mayi, Lubumbashi, Kananga, Kisangani
+Denmark: Copenhagen, Aarhus, Odense
+Djibouti: Djibouti, Ali Sabieh
+Dominican Republic: Santo Domingo, Santiago, San Pedro de Macorís
+Ecuador: Guayaquil, Quito, Cuenca
+Egypt: Cairo, Alexandria, Port Said, Suez, Luxor
+El Salvador: San Salvador, Santa Ana, San Miguel
+Equatorial Guinea: Bata, Malabo
+Eritrea: Asmara, Keren, Massawa
+Estonia: Tallinn, Tartu, Narva
+Ethiopia: Addis Ababa, Dire Dawa, Mekele, Gondar, Hawassa
+Fiji: Suva, Lautoka, Nadi
+Finland: Helsinki, Tampere, Turku
+France: Paris, Marseille, Lyon, Toulouse, Nice
+Gabon: Libreville, Port-Gentil, Franceville
+Gambia: Serekunda, Brikama
+Georgia: Tbilisi, Batumi, Kutaisi
+Germany: Berlin, Hamburg, Munich, Cologne, Frankfurt
+Ghana: Accra, Kumasi, Tamale
+Greece: Athens, Thessaloniki, Patras
+Guatemala: Guatemala City, Quetzaltenango, Cobán
+Guinea: Conakry, Nzérékoré, Kankan
+Guinea-Bissau: Bissau, Gabú
+Guyana: Georgetown, Linden
+Haiti: Port-au-Prince, Cap-Haïtien, Gonaïves
+Honduras: Tegucigalpa, San Pedro Sula, La Ceiba
+Hungary: Budapest, Debrecen, Szeged
+Iceland: Reykjavík, Akureyri
+India: Mumbai, New Delhi, Bengaluru, Kolkata, Chennai, Hyderabad, Ahmedabad, Pune
+Indonesia: Jakarta, Surabaya, Bandung, Medan, Makassar
+Iran: Tehran, Mashhad, Isfahan, Shiraz, Tabriz
+Iraq: Baghdad, Mosul, Basra
+Ireland: Dublin, Cork, Galway
+Israel: Jerusalem, Tel Aviv, Haifa
+Italy: Rome, Milan, Naples, Turin, Palermo
+Ivory Coast: Abidjan, Bouaké, Yamoussoukro
+Jamaica: Kingston, Montego Bay
+Japan: Tokyo, Yokohama, Osaka, Nagoya, Sapporo
+Jordan: Amman, Zarqa, Irbid
+Kazakhstan: Almaty, Astana, Shymkent
+Kenya: Nairobi, Mombasa, Kisumu
+Kosovo: Pristina, Prizren
+Kuwait: Kuwait City
+Kyrgyzstan: Bishkek, Osh, Karakol
+Laos: Vientiane, Savannakhet, Pakse
+Latvia: Riga, Daugavpils, Liepāja
+Lebanon: Beirut, Tripoli, Sidon
+Lesotho: Maseru
+Liberia: Monrovia, Gbarnga, Buchanan
+Libya: Tripoli, Benghazi, Misrata
+Lithuania: Vilnius, Kaunas, Klaipėda
+Luxembourg: Luxembourg, Esch-sur-Alzette
+Madagascar: Antananarivo, Toamasina, Antsirabe
+Malawi: Lilongwe, Blantyre, Mzuzu
+Malaysia: Kuala Lumpur, George Town, Johor Bahru
+Mali: Bamako, Sikasso, Ségou
+Mauritania: Nouakchott, Nouadhibou
+Mexico: Mexico City, Guadalajara, Monterrey, Puebla, Tijuana
+Moldova: Chișinău, Tiraspol, Bălți
+Mongolia: Ulaanbaatar, Erdenet, Darkhan
+Montenegro: Podgorica, Nikšić
+Morocco: Casablanca, Fez, Marrakesh
+Mozambique: Maputo, Nampula, Beira
+Myanmar: Yangon, Mandalay, Naypyidaw
+Namibia: Windhoek, Walvis Bay, Rundu
+Nepal: Kathmandu, Pokhara, Biratnagar
+Netherlands: Amsterdam, Rotterdam, The Hague
+New Zealand: Auckland, Christchurch, Wellington
+Nicaragua: Managua, León, Matagalpa
+Niger: Niamey, Zinder, Maradi
+Nigeria: Lagos, Kano, Ibadan, Abuja, Port Harcourt
+North Korea: Pyongyang, Hamhung, Chongjin
+North Macedonia: Skopje, Bitola, Kumanovo
+Norway: Oslo, Bergen, Trondheim
+Oman: Muscat, Salalah, Sohar
+Pakistan: Karachi, Lahore, Faisalabad, Rawalpindi, Peshawar
+Palestine: Gaza City, Hebron, Nablus
+Panama: Panama City, Colón, David
+Papua New Guinea: Port Moresby, Lae, Mount Hagen
+Paraguay: Asunción, Ciudad del Este, Encarnación
+Peru: Lima, Arequipa, Trujillo
+Philippines: Manila, Quezon City, Davao, Cebu City, Zamboanga
+Poland: Warsaw, Kraków, Łódź, Wrocław, Poznań
+Portugal: Lisbon, Porto, Braga
+Puerto Rico: San Juan, Ponce, Mayagüez
+Qatar: Doha, Al Khor
+Republic of Serbia: Belgrade, Novi Sad, Niš
+Republic of the Congo: Brazzaville, Pointe-Noire, Dolisie
+Romania: Bucharest, Cluj-Napoca, Timișoara
+Russia: Moscow, Saint Petersburg, Novosibirsk, Yekaterinburg, Kazan, Omsk, Krasnoyarsk, Vladivostok
+Rwanda: Kigali, Butare
+Saudi Arabia: Riyadh, Jeddah, Mecca, Medina, Dammam
+Senegal: Dakar, Touba, Thiès
+Sierra Leone: Freetown, Bo, Kenema
+Slovakia: Bratislava, Košice, Prešov
+Slovenia: Ljubljana, Maribor, Celje
+Solomon Islands: Honiara, Gizo
+Somalia: Mogadishu, Kismayo, Baidoa
+Somaliland: Hargeisa, Berbera
+South Africa: Johannesburg, Cape Town, Durban, Pretoria, Port Elizabeth
+South Korea: Seoul, Busan, Incheon, Daegu, Daejeon
+South Sudan: Juba, Malakal, Wau
+Spain: Madrid, Barcelona, Valencia, Seville, Zaragoza
+Sri Lanka: Colombo, Kandy, Jaffna
+Sudan: Khartoum, Omdurman, Port Sudan
+Suriname: Paramaribo, Nieuw Nickerie
+Sweden: Stockholm, Gothenburg, Malmö
+Switzerland: Zürich, Geneva, Basel
+Syria: Damascus, Aleppo, Homs
+Taiwan: Taipei, Kaohsiung, Taichung
+Tajikistan: Dushanbe, Khujand, Bokhtar
+Thailand: Bangkok, Chiang Mai, Nakhon Ratchasima, Hat Yai, Udon Thani
+Timor-Leste: Dili, Baucau
+Togo: Lomé, Sokodé, Kara
+Trinidad and Tobago: Port of Spain, San Fernando
+Tunisia: Tunis, Sfax, Sousse
+Turkmenistan: Ashgabat, Türkmenabat, Mary
+Türkiye: Istanbul, Ankara, İzmir, Bursa, Antalya
+Uganda: Kampala, Gulu, Mbarara
+Ukraine: Kyiv, Kharkiv, Odesa, Dnipro, Donetsk
+United Arab Emirates: Dubai, Abu Dhabi, Sharjah
+United Kingdom: London, Birmingham, Manchester, Glasgow, Leeds
+United Republic of Tanzania: Dar es Salaam, Mwanza, Dodoma
+United States of America: New York, Los Angeles, Chicago, Houston, Phoenix, Philadelphia, San Antonio, San Diego
+Uruguay: Montevideo, Salto, Paysandú
+Uzbekistan: Tashkent, Samarkand, Namangan
+Vanuatu: Port Vila, Luganville
+Venezuela: Caracas, Maracaibo, Valencia
+Vietnam: Ho Chi Minh City, Hanoi, Haiphong, Da Nang, Cần Thơ
+Yemen: Sanaa, Aden, Taiz
+Zambia: Lusaka, Kitwe, Ndola
+Zimbabwe: Harare, Bulawayo, Mutare
+eSwatini: Mbabane, Manzini
