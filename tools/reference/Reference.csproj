@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the original Unity sources, unchanged, to record what they answer.
+       Run tools/reference/run.ps1. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Original Condition="'$(Original)'==''">D:\unity\cartograph\Cartograph</Original>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs;Streets.cs;Unity.cs" />
+    <Compile Include="$(Original)\Assets\Atlas.cs" />
+    <Compile Include="$(Original)\Assets\Chart.cs" />
+    <Compile Include="$(Original)\Assets\RegionalRoads.cs" />
+    <Compile Include="$(Original)\Assets\VectorTile.cs" />
+  </ItemGroup>
+</Project>

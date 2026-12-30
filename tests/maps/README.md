@@ -1,0 +1,1 @@
+A few map tiles of Andorra, Monaco and Cairo, Illinois, for the tests. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), prepared by [Geofabrik](https://www.geofabrik.de/) in the Shortbread schema, under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). `tools/reference/small_maps.py` takes them from regions installed by Offline Maps.

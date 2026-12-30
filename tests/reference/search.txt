@@ -1,0 +1,1139 @@
+?	
+0	Antarctica	Antarctica
+0	Ashmore and Cartier Islands	Oceania
+0	Bajo Nuevo Bank (Petrel Is.)	North America
+0	Baykonur Cosmodrome	Asia
+0	Bir Tawil	Africa
+0	Brazilian Island	South America
+0	Clipperton Island	Seven seas (open ocean)
+0	Coral Sea Islands	Oceania
+?	i
+2	Iceland	Europe   /   Reykjavík
+2	India	Asia   /   New Delhi
+2	Indian Ocean Territories	Asia
+2	Indonesia	Asia   /   Jakarta
+2	Iran	Asia   /   Tehran
+2	Iraq	Asia   /   Baghdad
+2	Ireland	Europe   /   Dublin
+2	Isle of Man	Europe   /   Douglas
+?	Illinois
+1	Illinois	United States of America   /   Springfield
+1	Illinois	Kansas · United States
+1	Illinois	North Dakota · United States
+?	Springfield Illinois
+-1	Springfield	Illinois · United States
+?	springfield il
+-1	Springfield	Illinois · United States
+?	Tokyo
+0	Japan	Asia   /   Tokyo
+1	Tokyo	Japan   /   Shinjuku
+1	Tokyo	Tokyo · Japan
+?	Kenya
+0	Kenya	Africa   /   Nairobi
+5	Kenyam	Papua Pegunungan · Indonesia
+?	san
+1	San	Ségou · Mali
+2	Chile	South America   /   Santiago
+2	Costa Rica	North America   /   San José
+2	Dominican Republic	North America   /   Santo Domingo
+2	El Salvador	North America   /   San Salvador
+2	Puerto Rico	North America   /   San Juan
+2	San Marino	Europe   /   San Marino
+2	Yemen	Asia   /   Sanaa
+?	SAN JOSÉ
+0	Costa Rica	North America   /   San José
+1	San Jose	California · United States
+1	San Jose	Nueva Ecija · Philippines
+1	San Jose	Batangas · Philippines
+1	San Jose	Camarines Sur · Philippines
+1	San Jose	Tarlac · Philippines
+1	San Jose	Dinagat Islands · Philippines
+1	San Jose	Negros Oriental · Philippines
+?	são paulo
+1	São Paulo	Brazil   /   São Paulo
+1	São Paulo	São Paulo · Brazil
+1	São Paulo	Lisbon · Portugal
+5	São Paulo das Missões	Rio Grande do Sul · Brazil
+5	São Paulo de Olivença	Amazonas · Brazil
+5	São Paulo do Potengi	Rio Grande do Norte · Brazil
+?	Zürich
+1	Zürich	Switzerland   /   Zürich
+1	Zürich	Zürich · Switzerland
+?	new york
+1	New York	United States of America   /   Albany
+1	New York	Missouri · United States
+1	New York	City
+5	New York City	New York · United States
+5	New York Mills	New York · United States
+5	New York Mills	Minnesota · United States
+?	köln
+1	Köln	North Rhine-Westphalia · Germany
+5	Kolno	Podlaskie · Poland
+5	Kolno	Warmia-Masuria · Poland
+?	東京
+?	Москва
+?	saint
+2	Antigua and Barbuda	North America   /   Saint John's
+2	Grenada	North America   /   Saint George's
+2	Guernsey	Europe   /   Saint Peter Port
+2	Jersey	Europe   /   Saint Helier
+2	Saint Barthelemy	North America   /   Gustavia
+2	Saint Helena	Seven seas (open ocean)   /   Jamestown
+2	Saint Kitts and Nevis	North America   /   Basseterre
+2	Saint Lucia	North America   /   Castries
+?	st. john's
+1	Newfoundland and Labrador	Canada   /   St. John's
+1	St. John's	Newfoundland and Labrador · Canada
+1	St. Johns	Minnesota · United States
+1	St. Johns	Bonaire · Bonaire, Sint Eustatius and Saba
+5	St Johns Park	New South Wales · Australia
+5	St Johnsbury	Vermont · United States
+5	St. John's East	Saint Catherine · Jamaica
+5	St. John's West	Saint Catherine · Jamaica
+?	paris texas
+-1	Paris	Texas · United States
+?	paris fr
+-1	Paris	Paris · France
+?	victoria
+0	Seychelles	Africa   /   Victoria
+1	British Columbia	Canada   /   Victoria
+1	Victoria	Australia   /   Melbourne
+1	Victoria	Malta
+1	Victoria	La Rivière Anglaise · Seychelles
+1	Victoria	Tamaulipas · Mexico
+1	Victoria	Victoria · Malta
+1	Victoria	Saint Mark · Grenada
+?	xyzzy
+?	a
+2	Afghanistan	Asia   /   Kabul
+2	Akrotiri Sovereign Base Area	Asia   /   Episkopi Cantonment
+2	Aland	Europe   /   Mariehamn
+2	Albania	Europe   /   Tirana
+2	Algeria	Africa   /   Algiers
+2	American Samoa	Oceania   /   Pago Pago
+2	Andorra	Europe   /   Andorra
+2	Angola	Africa   /   Luanda
+?	Côte d'Ivoire
+?	al
+1	Ål	Buskerud · Norway
+2	Aland	Europe   /   Mariehamn
+2	Albania	Europe   /   Tirana
+2	Algeria	Africa   /   Algiers
+2	Niue	Oceania   /   Alofi
+3	Al Ahmadi	Kuwait
+3	Al Asimah	Kuwait
+3	Al Bahah	Saudi Arabia
+?	washington
+1	Washington	United States of America   /   Olympia
+1	Washington	Indiana · United States
+1	Washington	Ohio · United States
+1	Washington	Sunderland · United Kingdom
+1	Washington	New Jersey · United States
+1	Washington	Michigan · United States
+1	Washington	Utah · United States
+1	Washington	Illinois · United States
+?	Ciudad Guzman
+1	Ciudad Guzman	Jalisco · Mexico
+5	Ciudad Guzmán CERESO	Jalisco · Mexico
+?	Slove
+2	Slovenia	Europe   /   Ljubljana
+3	Slovenj Gradec	Slovenia
+3	Slovenska Bistrica	Slovenia
+3	Slovenske Konjice	Slovenia
+5	Slovechne	Zhytomyrska · Ukraine
+5	Slovenj Gradec	Slovenj Gradec · Slovenia
+5	Slovenska Bistrica	Slovenska Bistrica · Slovenia
+5	Slovenske Konjice	Slovenske Konjice · Slovenia
+?	Fen
+5	Fenain	Nord · France
+5	Fene	A Coruña · Spain
+5	Fenegrò	Como · Italy
+5	Fengbin Township	Hualien · Taiwan
+5	Fengcheng	Liaoning · China
+5	Fenghuang	Hunan · China
+5	Fenglin Township	Hualien · Taiwan
+5	Fengtai (Ninghe)	Tianjin · China
+?	Herzego
+3	Herzegovina-Neretva	Bosnia and Herzegovina
+6	Bosnia and Herzegovina	Europe   /   Sarajevo
+7	West Herzegovina	Bosnia and Herzegovina
+?	Mend
+3	Mendoza	Argentina   /   Mendoza
+5	Mendaha	Jambi · Indonesia
+5	Mendarda	Gujarat · India
+5	Mende	Lozère · France
+5	Mendefera	Debub · Eritrea
+5	Mendeleyevo	Moscow · Russia
+5	Mendeleyevsk	Tatarstan · Russia
+5	Menden	North Rhine-Westphalia · Germany
+?	North Yorkshire
+1	North Yorkshire	United Kingdom
+?	Ba
+1	Ba	Ba · Fiji Islands
+2	Azerbaijan	Asia   /   Baku
+2	Bahamas	North America   /   Nassau
+2	Bahrain	Asia   /   Manama
+2	Bajo Nuevo Bank (Petrel Is.)	North America
+2	Bangladesh	Asia   /   Dhaka
+2	Barbados	North America   /   Bridgetown
+2	Baykonur Cosmodrome	Asia
+?	Cen
+2	Central African Republic	Africa   /   Bangui
+3	Centar	North Macedonia
+3	Centar župa	North Macedonia
+3	Central	Botswana
+3	Central	Fiji
+3	Central	Ghana
+3	Central	Papua New Guinea
+3	Central	Paraguay
+?	Ancona
+1	Ancona	Ancona · Italy
+1	Marche	Italy   /   Ancona
+?	Đakovic
+3	Đakovica	Kosovo
+?	Caboolture
+1	Caboolture	Queensland · Australia
+5	Caboolture South	Queensland · Australia
+?	Del
+3	Delaware	United States of America   /   Dover
+3	Delčevo	North Macedonia
+3	Delhi	India
+3	Delta	Nigeria   /   Asaba
+3	Delta Amacuro	Venezuela
+3	Jura	Switzerland   /   Delémont
+5	Del Nayar	Nayarit · Mexico
+5	Delacree Park/ Union Gardens	Saint Andrew · Jamaica
+?	Victori
+-1	Victor	Idaho · United States
+-1	Victor	Illinois · United States
+2	Seychelles	Africa   /   Victoria
+3	British Columbia	Canada   /   Victoria
+3	Durango	Mexico   /   Victoria de Durango
+3	Victoria	Australia   /   Melbourne
+3	Victoria	Malta
+5	Victoria	La Rivière Anglaise · Seychelles
+?	Lautém
+1	Lautem	Lautém · Timor-Leste
+1	Lautém	Timor-Leste
+?	Ipú
+1	Ipú	Ceará · Brazil
+5	Ipuã	São Paulo · Brazil
+5	Ipuaçu	Santa Catarina · Brazil
+5	Ipubi	Pernambuco · Brazil
+5	Ipueira	Rio Grande do Norte · Brazil
+5	Ipueiras	Ceará · Brazil
+5	Ipueiras	Piauí · Brazil
+5	Ipueiras	Tocantins · Brazil
+?	Vieux Fort
+1	Vieux Fort	Saint Lucia
+1	Vieux Fort	Vieux Fort · Saint Lucia
+1	Vieux-Fort	Basse-Terre · Guadeloupe
+5	Vieux Fort/Laborie Highway	Vieux Fort · Saint Lucia
+?	Foz do I
+5	Foz do Iguaçu	Paraná · Brazil
+?	Olom
+3	Olomoucký	Czechia
+5	Olombrada	Segovia · Spain
+5	Olomouc	Olomouc · Czech Republic
+6	Colombia	South America   /   Bogota
+6	Solomon Islands	Oceania   /   Honiara
+6	Sri Lanka	Asia   /   Colombo
+7	North Solomons	Papua New Guinea
+?	Pri
+2	Kosovo	Europe   /   Pristina
+3	Priekules	Latvia
+3	Priekulu	Latvia
+3	Prilep	North Macedonia
+3	Primor'ye	Russia
+3	Primorsko-Goranska	Croatia
+3	Prince Edward Island	Canada   /   Charlottetown
+3	Princes Town	Trinidad and Tobago
+?	Ora
+1	Ora	South Tyrol · Italy
+1	Ora	Illinois · United States
+1	Ora	North Dakota · United States
+2	Aruba	North America   /   Oranjestad
+3	Orahovac	Kosovo
+3	Oran	Algeria
+3	Orange Walk	Belize
+5	Oradea	Bihor · Romania
+?	Francistown
+1	Francistown	Botswana
+1	Francistown	City
+?	Ari
+1	Ari	Chieti · Italy
+3	Arica y Parinacota	Chile
+3	Arima	Trinidad and Tobago
+3	Arizona	United States of America   /   Phoenix
+5	Ariana	Ariana · Tunisia
+5	Ariano Irpino	Avellino · Italy
+5	Ariano Irpino-Martiri	Avellino · Italy
+5	Arica	Arica y Parinacota · Chile
+?	New Taip
+3	New Taipei City	Taiwan
+5	New Taipei	City
+?	Mala
+1	Mala	Lima · Peru
+1	Malå	Västerbotten · Sweden
+2	Equatorial Guinea	Africa   /   Malabo
+2	Malawi	Africa   /   Lilongwe
+2	Malaysia	Asia   /   Kuala Lumpur
+3	Malabon	Philippines
+3	Malaita	Solomon Islands
+3	Malampa	Vanuatu
+?	Aiken
+1	Aiken	South Carolina · United States
+?	Klina
+1	Klina	Kosovo
+1	Klina	Peja · Kosovo
+5	Klinan	South Cotabato · Philippines
+?	Islama
+2	Pakistan	Asia   /   Islamabad
+5	Isla Mayor	Sevilla · Spain
+5	Islamabad	Islamabad · Pakistan
+?	Kasaï-
+3	Kasaï-Occidental	Democratic Republic of the Congo
+3	Kasaï-Oriental	Democratic Republic of the Congo
+5	Kasai Shi	Hyōgo · Japan
+?	Salern
+5	Salernes	Var · France
+5	Salerno	Salerno · Italy
+?	Dornod
+1	Dornod	Mongolia
+?	Anyang
+1	Anyang	City
+5	Anyang Shi	Henan · China
+5	Anyang-si	Gyeonggi · South Korea
+?	Kis
+3	Kisela Voda	North Macedonia
+3	Kisii	Kenya   /   Kisii
+3	Kisoro	Uganda
+3	Kissidougou	Guinea
+3	Kisumu	Kenya   /   Kisumu
+5	Kisai	Saitama · Japan
+5	Kisangani	Tshopo · Democratic Republic of the Congo
+5	Kisaran	Sumatera Utara · Indonesia
+?	Es
+2	Estonia	Europe   /   Tallinn
+2	eSwatini	Africa   /   Mbabane
+3	Escaldes-Engordany	Andorra
+3	Eschen	Liechtenstein
+3	Escuintla	Guatemala
+3	Esfahan	Iran
+3	Eskisehir	Türkiye   /   Eskişehir
+3	Esmeraldas	Ecuador
+?	Aračino
+3	Aračinovo	North Macedonia
+?	Kurs
+3	Kursk	Russia
+5	Kuršanec	Međimurje · Croatia
+5	Kursavka	Stavropol · Russia
+5	Kuršėnai	Šiauliai · Lithuania
+5	Kurseong	West Bengal · India
+5	Kursk	Kursk · Russia
+5	Kurskaya	Stavropol · Russia
+5	Kurske	Autonomous Republic of Crimea · Ukraine
+?	Szekszárd
+1	Szekszárd	Hungary
+1	Szekszárd	Szekszárd · Hungary
+?	Ho
+1	Ho	Volta · Ghana
+2	Honduras	North America   /   Tegucigalpa
+2	Hong Kong S.A.R.	Asia   /   Hong Kong
+2	Solomon Islands	Oceania   /   Honiara
+3	Hawaii	United States of America   /   Honolulu
+3	Hồ Chí Minh city	Vietnam
+3	Hòa Bình	Vietnam
+3	Hoce-Slivnica	Slovenia
+?	Rochdale
+1	Rochdale	United Kingdom
+1	Rochdale	Rochdale · United Kingdom
+?	Novi 
+1	Novi	Michigan · United States
+5	Novi Banovci	Srem · Serbia
+5	Novi Bečej	Central Banat · Serbia
+5	Novi Bilokorovychi	Zhytomyrska · Ukraine
+5	Novi di Modena	Modena · Italy
+5	Novi Grad	Republika Srpska · Bosnia and Herzegovina
+5	Novi Karlovci	Srem · Serbia
+5	Novi Kneževac	North Banat · Serbia
+?	Al Hud
+3	Al Hudaydah	Yemen
+3	Al Hudud ash Shamaliyah	Saudi Arabia
+5	Al Hudaydah	Al Hudaydah · Yemen
+?	Camaquã
+1	Camaquã	Rio Grande do Sul · Brazil
+?	Isabel
+1	Isabel	Solomon Islands
+1	Isabel	Leyte · Philippines
+1	Isabel	Illinois · United States
+1	Isabel	North Dakota · United States
+3	Isabela	Philippines
+5	Isabel Segunda	Puerto Rico · United States
+5	Isabela	Basilan · Philippines
+5	Isabela	Negros Occidental · Philippines
+?	Ga
+2	Botswana	Africa   /   Gaborone
+2	Gabon	Africa   /   Libreville
+2	Gambia	Africa   /   Banjul
+2	Palestine	Asia   /   Gaza City
+3	Gaafu Alifu	Maldives
+3	Gaafu Dhaalu	Maldives
+3	Gabès	Tunisia
+3	Gaborone	Botswana
+?	Poo
+3	Pool	Republic of the Congo
+3	Poole	United Kingdom
+5	Poojapitiya	Kandy · Sri Lanka
+5	Pool	Leeds · United Kingdom
+5	Poole	Bournemouth, Christchurch and Poole · United Kingdom
+5	Pooler	Georgia · United States
+5	Poolesville	Maryland · United States
+5	Poon-a-Bayabao	Lanao del Sur · Philippines
+?	Zaria
+1	Zaria	Kaduna · Nigeria
+?	North Kordufan
+1	North Kordufan	Sudan
+?	Smara
+1	Smara	Western Sahara
+5	Smarano	Trentino · Italy
+6	Eritrea	Africa   /   Asmara
+?	Saint 
+2	Antigua and Barbuda	North America   /   Saint John's
+2	Grenada	North America   /   Saint George's
+2	Guernsey	Europe   /   Saint Peter Port
+2	Jersey	Europe   /   Saint Helier
+2	Saint Barthelemy	North America   /   Gustavia
+2	Saint Helena	Seven seas (open ocean)   /   Jamestown
+2	Saint Kitts and Nevis	North America   /   Basseterre
+2	Saint Lucia	North America   /   Castries
+?	Bacău
+1	Bacau	Romania
+1	Bacău	Bacău · Romania
+?	Samut
+3	Samut Prakan	Thailand
+3	Samut Sakhon	Thailand
+3	Samut Songkhram	Thailand
+5	Samut Prakan	Samut Prakan · Thailand
+5	Samut Sakhon	Samut Sakhon · Thailand
+5	Samut Songkhram	Samut Songkhram · Thailand
+?	Quito
+0	Ecuador	South America   /   Quito
+1	Quito	Pichincha · Ecuador
+?	Haa Ali
+3	Haa Alifu	Maldives
+?	Müns
+5	Munsan	Gyeonggi · South Korea
+5	Munsey Park	New York · United States
+5	Munshāt ‘Alī Āghā	Kafr El-Sheikh · Egypt
+5	Munshiganj	Munshiganj · Bangladesh
+5	Münsing	Bavaria · Germany
+5	Münsingen	Baden-Württemberg · Germany
+5	Münsingen	Bern · Switzerland
+5	Munson	Ohio · United States
+?	Saip
+2	Northern Mariana Islands	Oceania   /   Saipan
+3	Saipan	Northern Mariana Islands
+?	St. L
+5	St Lawrence	Anse la Raye · Saint Lucia
+5	St Lawrence Estate	Anse la Raye · Saint Lucia
+5	St Leonards	New South Wales · Australia
+5	St Leonards	Dorset · United Kingdom
+5	St. Lawrence	Wisconsin · United States
+5	St. Lawrence	Minnesota · United States
+5	St. Lawrence	South Dakota · United States
+5	St. Leonards	Westmoreland · Jamaica
+?	Seti
+1	Seti	Nepal
+3	Sétif	Algeria
+5	Sétif	Sétif · Algeria
+5	Setiles	Guadalajara · Spain
+7	North Ossetia	Russia
+?	Omd
+5	Omdurman	Khartoum · Sudan
+?	Gulu
+1	Gulu	Uganda
+1	Gulu	Northern · Uganda
+5	Gŭlŭbovo	Stara Zagora · Bulgaria
+?	Gi
+2	Gibraltar	Europe   /   Gibraltar
+3	Gia Lai	Vietnam
+3	Gifu	Japan   /   Gifu
+3	Gilan	Iran
+3	Giresun	Türkiye   /   Giresun
+3	Gisborne District	New Zealand
+3	Gitega	Burundi
+3	Giurgiu	Romania
+?	Nangarh
+3	Nangarhar	Afghanistan
+?	Quetzaltenango
+1	Quetzaltenango	Quetzaltenango · Guatemala
+?	Düzce
+1	Düzce	Türkiye   /   Düzce
+?	Bida
+1	Bida	Niger · Nigeria
+5	Bidache	Pyrénées-Atlantiques · France
+5	Bidania-Goiatz	Gipuzkoa · Spain
+5	Bidar	Karnataka · India
+5	Bidart	Pyrénées-Atlantiques · France
+5	Bidasar	Rajasthan · India
+5	Bidaurreta	Navarra · Spain
+?	Št
+2	Falkland Islands	South America   /   Stanley
+2	Sweden	Europe   /   Stockholm
+3	Baden-Württemberg	Germany   /   Stuttgart
+3	Grand Est	France   /   Strasbourg
+3	Lower Austria	Austria   /   St. Pölten
+3	Newfoundland and Labrador	Canada   /   St. John's
+3	Nidwalden	Switzerland   /   Stans
+3	St. Gallen	Switzerland   /   St. Gallen
+?	Ab
+2	Ivory Coast	Africa   /   Abidjan
+2	Nigeria	Africa   /   Abuja
+2	United Arab Emirates	Asia   /   Abu Dhabi
+3	Aberdeen	United Kingdom
+3	Aberdeenshire	United Kingdom
+3	Abia	Nigeria   /   Umuahia
+3	Abim	Uganda
+3	Abkhazia	Georgia
+?	Trans Nzoia
+1	Trans Nzoia	Kenya   /   Kitale
+?	Smole
+3	Smolensk	Russia
+5	Smolec	Lower Silesia · Poland
+5	Smolenice	Trnava · Slovakia
+5	Smolenka	Zabaykalsky · Russia
+5	Smolenshchina	Irkutsk · Russia
+5	Smolensk	Smolensk · Russia
+5	Smolenskaya	Krasnodar · Russia
+5	Smolenskiy Rayon	Altai · Russia
+?	Croy
+1	Croy	North Lanarkshire · United Kingdom
+3	Croydon	United Kingdom
+5	Croydon	Croydon · United Kingdom
+5	Croydon	Victoria · Australia
+5	Croydon	New South Wales · Australia
+5	Croydon	Pennsylvania · United States
+5	Croydon	New Hampshire · United States
+5	Croydon	Queensland · Australia
+?	Pal
+2	Federated States of Micronesia	Oceania   /   Palikir
+2	Palau	Oceania   /   Melekeok
+2	Palestine	Asia   /   Gaza City
+3	Balearic Islands	Spain   /   Palma
+3	Palauli	Samoa
+3	Palawan	Philippines
+3	Pallisa	Uganda
+3	Palmerston	Cook Islands
+?	Nyí
+3	Nyíregyháza	Hungary
+5	Nyimba	Eastern · Zambia
+5	Nyingchi	City
+5	Nyírábrány	Hajdú-Bihar County · Hungary
+5	Nyíracsád	Hajdú-Bihar County · Hungary
+5	Nyíradony	Hajdú-Bihar County · Hungary
+5	Nyírbátor	Szabolcs-Szatmár-Bereg County · Hungary
+5	Nyírbéltek	Szabolcs-Szatmár-Bereg County · Hungary
+?	Mandya
+1	Mandya	Karnataka · India
+?	Muko
+3	Mukono	Uganda
+5	Mukō Shi	Kyōto · Japan
+5	Mukomuko	Bengkulu · Indonesia
+5	Mukono	Central · Uganda
+?	Ho
+1	Ho	Volta · Ghana
+2	Honduras	North America   /   Tegucigalpa
+2	Hong Kong S.A.R.	Asia   /   Hong Kong
+2	Solomon Islands	Oceania   /   Honiara
+3	Hawaii	United States of America   /   Honolulu
+3	Hồ Chí Minh city	Vietnam
+3	Hòa Bình	Vietnam
+3	Hoce-Slivnica	Slovenia
+?	Astara
+1	Astara	Azerbaijan
+1	Astara	Astara · Azerbaijan
+1	Astara	Gilan · Iran
+?	Esc
+3	Escaldes-Engordany	Andorra
+3	Eschen	Liechtenstein
+3	Escuintla	Guatemala
+5	Es Castell	Islas Baleares · Spain
+5	Es Coll de'n Rabassa	Islas Baleares · Spain
+5	Escada	Pernambuco · Brazil
+5	Escalante	Negros Occidental · Philippines
+5	Escalerillas	San Luis Potosí · Mexico
+?	Jutiapa
+1	Jutiapa	Guatemala
+1	Jutiapa	Jutiapa · Guatemala
+1	Jutiapa	Atlántida · Honduras
+1	Jutiapa	El Paraíso · Honduras
+?	Andkh
+5	Andkhoy	Faryab · Afghanistan
+5	Andkhvoy	City
+?	Ray
+1	Ray	Jharkhand · India
+1	Ray	Indiana · United States
+1	Ray	Michigan · United States
+1	Ray	North Dakota · United States
+3	Raymah	Yemen
+3	Rayong	Thailand
+5	Raya	Uttar Pradesh · India
+5	Rayachoti	Andhra Pradesh · India
+?	Beeville
+1	Beeville	Texas · United States
+?	Agri
+1	Agri	Türkiye   /   Ağrı
+5	Agriá	Thessaly · Greece
+5	Agrícola Lázaro Cárdenas	Veracruz de Ignacio de la Llave · Mexico
+5	Agricolândia	Piauí · Brazil
+5	Agrieș	Bistrița-Năsăud · Romania
+5	Agrigento	Agrigento · Italy
+5	Agrij	Sălaj · Romania
+5	Agrinio	West Greece · Greece
+?	Kitgum
+1	Kitgum	Uganda
+1	Kitgum	Northern · Uganda
+?	Par
+1	Par	Cornwall · United Kingdom
+2	France	Europe   /   Paris
+2	Paraguay	South America   /   Asunción
+2	Suriname	South America   /   Paramaribo
+3	Entre Ríos	Argentina   /   Paraná
+3	Île-de-France	France   /   Paris
+3	Para	Suriname
+3	Pará	Brazil   /   Belém
+?	Morawa
+1	Morawa	Western Australia · Australia
+?	Maluk
+3	Maluku	Indonesia
+3	Maluku Utara	Indonesia
+?	Yitulihe
+1	Yitulihe	City
+?	Kisoro
+1	Kisoro	Uganda
+1	Kisoro	Western · Uganda
+?	Birjand
+1	Birjand	South Khorasan · Iran
+?	Hirat
+1	Hirat	Afghanistan
+5	Hiratachō	Shimane · Japan
+5	Hiratsuka	Kanagawa · Japan
+?	Savanna
+1	Savanna	Illinois · United States
+3	Savannakhét	Laos
+5	Savanna-la-Mar	Westmoreland · Jamaica
+5	Savannah	Georgia · United States
+5	Savannah	Tennessee · United States
+5	Savannah	Texas · United States
+5	Savannah	Missouri · United States
+5	Savannah	New York · United States
+?	Nor
+2	Norfolk Island	Oceania   /   Kingston
+2	North Korea	Asia   /   Pyongyang
+2	North Macedonia	Europe   /   Skopje
+2	Northern Cyprus	Asia
+2	Northern Mariana Islands	Oceania   /   Saipan
+2	Norway	Europe   /   Oslo
+3	Nord	Cameroon
+3	Nord	Haiti
+?	Frontera
+1	Frontera	Coahuila de Zaragoza · Mexico
+1	Frontera	Tabasco · Mexico
+1	Frontera	Santa Cruz de Tenerife · Spain
+5	Frontera Comalapa	Chiapas · Mexico
+5	Frontera Corozal	Chiapas · Mexico
+5	Frontera Hidalgo	Chiapas · Mexico
+5	Fronteras	Sonora · Mexico
+?	Korçë
+1	Korçë	Albania
+1	Korçë	Korçë · Albania
+?	Innsbruc
+3	Tyrol	Austria   /   Innsbruck
+5	Innsbruck	Tyrol · Austria
+?	Nantou
+1	Nantou	Taiwan
+1	Nantou	Nantou · Taiwan
+?	San
+1	San	Ségou · Mali
+2	Chile	South America   /   Santiago
+2	Costa Rica	North America   /   San José
+2	Dominican Republic	North America   /   Santo Domingo
+2	El Salvador	North America   /   San Salvador
+2	Puerto Rico	North America   /   San Juan
+2	San Marino	Europe   /   San Marino
+2	Yemen	Asia   /   Sanaa
+?	Cantemir
+1	Cantemir	Moldova
+1	Cantemir	Cantemir · Moldova
+?	Ciudad G
+5	Ciudad General Escobedo	Nuevo León · Mexico
+5	Ciudad General Terán	Nuevo León · Mexico
+5	Ciudad Guadalupe Victoria	Baja California · Mexico
+5	Ciudad Guayana	Bolívar · Venezuela
+5	Ciudad Gustavo Díaz Ordaz	Tamaulipas · Mexico
+5	Ciudad Guzman	Jalisco · Mexico
+5	Ciudad Guzmán CERESO	Jalisco · Mexico
+?	Kuwa
+2	Kuwait	Asia   /   Kuwait City
+5	Kuwait City	Al Asimah · Kuwait
+5	Kuwana	Mie · Japan
+?	La
+2	Bolivia	South America   /   La Paz
+2	Laos	Asia   /   Vientiane
+2	Latvia	Europe   /   Riga
+3	Abruzzo	Italy   /   L'Aquila
+3	Baja California Sur	Mexico   /   La Paz
+3	Buenos Aires	Argentina   /   La Plata
+3	Canary Islands	Spain   /   Las Palmas / Santa Cruz de Tenerife
+3	L'Artibonite	Haiti
+?	Gra
+2	Turks and Caicos Islands	North America   /   Grand Turk
+3	Gracias a Dios	Honduras
+3	Grad	Slovenia
+3	Grad Beograd	Republic of Serbia
+3	Grad Sofiya	Bulgaria
+3	Grad Zagreb	Croatia
+3	Gradsko	North Macedonia
+3	Granada	Nicaragua
+?	Tacna
+1	Tacna	Peru
+1	Tacna	Tacna · Peru
+?	Myko
+3	Mykolayiv	Ukraine
+5	Mykolaiv	Lvivska · Ukraine
+5	Mykolaivka	Autonomous Republic of Crimea · Ukraine
+5	Mykolayiv	Mykolaivska · Ukraine
+5	Mykolayivka	Odeska · Ukraine
+5	Mykolayivs’kyy Rayon	Odeska · Ukraine
+5	Mykonos	South Aegean · Greece
+?	Musan
+1	Musan	City
+3	Musandam	Oman
+5	Musan-ŭp	North Hamgyong · North Korea
+5	Musano	Treviso · Italy
+5	Musanze	Northern · Rwanda
+?	War
+2	Poland	Europe   /   Warsaw
+3	Masovian	Poland   /   Warsaw
+3	Wardak	Afghanistan
+3	Warmian-Masurian	Poland   /   Olsztyn
+3	Warrap	South Sudan
+3	Warrington	United Kingdom
+3	Warwick	Bermuda
+3	Warwickshire	United Kingdom
+?	Gun
+3	Gunma	Japan   /   Maebashi
+5	Guna	Madhya Pradesh · India
+5	Gunbarrel	Colorado · United States
+5	Gundelfingen	Baden-Württemberg · Germany
+5	Gundelfingen	Bavaria · Germany
+5	Gundelsheim	Baden-Württemberg · Germany
+5	Gundlupet	Karnataka · India
+5	Güney	Denizli · Turkey
+?	West Berkshire
+1	West Berkshire	United Kingdom
+?	Va
+2	Liechtenstein	Europe   /   Vaduz
+2	Malta	Europe   /   Valletta
+2	Vanuatu	Oceania   /   Port Vila
+2	Vatican City	Europe   /   Vatican City
+3	Castile and León	Spain   /   Valladolid
+3	Cesar	Colombia   /   Valledupar
+3	Kronoberg	Sweden   /   Växjö
+3	Va'a-o-Fonoti	Samoa
+?	Wes
+2	Western Sahara	Africa   /   Bir Lehlou
+3	West Azarbaijan	Iran
+3	West Bengal	India
+3	West Berkshire	United Kingdom
+3	West Bosnia	Bosnia and Herzegovina
+3	West Coast	Gambia
+3	West Coast	New Zealand
+3	West Dunbartonshire	United Kingdom
+?	Port
+2	Haiti	North America   /   Port-au-Prince
+2	Mauritius	Africa   /   Port Louis
+2	Papua New Guinea	Oceania   /   Port Moresby
+2	Portugal	Europe   /   Lisbon
+2	Trinidad and Tobago	North America   /   Port-of-Spain
+2	Vanuatu	Oceania   /   Port Vila
+3	Port Glaud	Seychelles
+3	Port Louis	Mauritius
+?	Zalaege
+3	Zalaegerszeg	Hungary
+5	Zalaegerszeg	Zalaegerszeg · Hungary
+?	Katherine
+1	Katherine	Northern Territory · Australia
+5	Katherine East	Northern Territory · Australia
+5	Katherine South	Northern Territory · Australia
+?	Lun
+3	Lunda Norte	Angola
+3	Lunda Sul	Angola
+5	L'Union	Haute-Garonne · France
+5	Lun Pequeño	Sarangani · Philippines
+5	Luna	La Union · Philippines
+5	Luna	Apayao · Philippines
+5	Luna	Isabela · Philippines
+5	Lunavada	Gujarat · India
+?	Iba
+1	Iba	Zambales · Philippines
+3	Ibanda	Uganda
+3	Ibaraki	Japan   /   Mito
+3	Oyo	Nigeria   /   Ibadan
+3	Tolima	Colombia   /   Ibagué
+5	Ibaan	Batangas · Philippines
+5	Ibadan	Oyo · Nigeria
+5	Ibagué	Tolima · Colombia
+?	Lya
+3	Lyantonde	Uganda
+5	Lyakhavichy	Brest · Belarus
+5	Lyalichi	Primorsky · Russia
+5	Lyambir’	Mordovia · Russia
+5	Lyambirskiy Rayon	Mordovia · Russia
+5	Lyamino	Perm · Russia
+5	Lyangasovo	Kirov · Russia
+5	Lyantonde	Central · Uganda
+?	Bucha
+1	Bucha	Kyivska · Ukraine
+1	Bucha	Thuringia · Germany
+2	Romania	Europe   /   Bucharest
+3	Bucharest	Romania
+5	Buch am Ahorn	Baden-Württemberg · Germany
+5	Buch am Buchrain	Bavaria · Germany
+5	Buchach	Ternopilska · Ukraine
+5	Buchanan	Grand Bassa · Liberia
+?	Karabük
+1	Karabük	Türkiye   /   Karabük
+1	Karabük	City
+?	Rạch Giá
+1	Rạch Giá	An Giang · Vietnam
+?	Ajaria
+1	Ajaria	Georgia
+?	Vin
+3	Vĩnh Long	Vietnam
+3	Vĩnh Phúc	Vietnam
+3	Vinica	North Macedonia
+3	Vinnytsya	Ukraine
+5	Viña del Mar	Valparaíso · Chile
+5	Vincennes	Val-de-Marne · France
+5	Vineland	New Jersey · United States
+5	Vingt Cinq	Agalega Islands · Mauritius
+?	Al 
+1	Ål	Buskerud · Norway
+2	Aland	Europe   /   Mariehamn
+2	Albania	Europe   /   Tirana
+2	Algeria	Africa   /   Algiers
+2	Niue	Oceania   /   Alofi
+3	Al Ahmadi	Kuwait
+3	Al Asimah	Kuwait
+3	Al Bahah	Saudi Arabia
+?	Balkanabat
+1	Balkanabat	Balkan · Turkmenistan
+?	Gloden
+3	Glodeni	Moldova
+5	Glodeni	Glodeni · Moldova
+5	Glodeni	Dâmbovița · Romania
+5	Glodeni	Mureș · Romania
+5	Glodenii Gândului	Iași · Romania
+?	Sobr
+5	Sobradiel	Zaragoza · Spain
+5	Sobradillo	Salamanca · Spain
+5	Sobradinho	Bahia · Brazil
+5	Sobradinho	Rio Grande do Sul · Brazil
+5	Sobradinho	Distrito Federal · Brazil
+5	Sobradinho II	Distrito Federal · Brazil
+5	Sobrado	Paraíba · Brazil
+5	Sobrado	Porto · Portugal
+?	Limpopo
+1	Limpopo	South Africa   /   Polokwane
+?	Batu
+1	Batu	Jawa Timur · Indonesia
+5	Batu Arang	Selangor · Malaysia
+5	Batu Berendam	Malacca · Malaysia
+5	Batu Caves	Selangor · Malaysia
+5	Batu Feringgi	Penang · Malaysia
+5	Batu Gajah	Perak · Malaysia
+5	Batu Pahat	Johor · Malaysia
+5	Batuan	Masbate · Philippines
+?	Sharjah
+1	Sharjah	United Arab Emirates
+1	Sharjah	Sharjah · United Arab Emirates
+?	Mor
+1	Mór	Fejér County · Hungary
+2	Comoros	Africa   /   Moroni
+2	Morocco	Africa   /   Rabat
+3	Iwate	Japan   /   Morioka
+3	Michoacán	Mexico   /   Morelia
+3	Moravce	Slovenia
+3	Moravicki	Republic of Serbia
+3	Moravske Toplice	Slovenia
+?	Guerns
+2	Guernsey	Europe   /   Saint Peter Port
+5	Guernsey	Wyoming · United States
+?	Minnea
+5	Minneapolis	Minnesota · United States
+5	Minneapolis	Kansas · United States
+?	Gümü
+3	Gümüshane	Türkiye   /   Gümüşhane
+5	Gümüşhacıköy	Amasya · Turkey
+5	Gümüşhane	Gümüşhane · Turkey
+5	Gümüşova	Düzce · Turkey
+?	Al Hasakah
+1	Al Hasakah	Al-Hasakah · Syria
+?	Križev
+3	Križevci	Slovenia
+5	Križevci	Koprivnica-Križevci · Croatia
+5	Križevci pri Ljutomeru	Križevci · Slovenia
+7	Koprivničko-Križevačka	Croatia
+?	Xinyang
+1	Xinyang	City
+?	Telanga
+3	Telangana	India
+?	Ba
+1	Ba	Ba · Fiji Islands
+2	Azerbaijan	Asia   /   Baku
+2	Bahamas	North America   /   Nassau
+2	Bahrain	Asia   /   Manama
+2	Bajo Nuevo Bank (Petrel Is.)	North America
+2	Bangladesh	Asia   /   Dhaka
+2	Barbados	North America   /   Bridgetown
+2	Baykonur Cosmodrome	Asia
+?	Comoe
+1	Comoe	Ivory Coast
+7	N'zi-Comoé	Ivory Coast
+7	Sud-Comoé	Ivory Coast
+?	Nazr
+5	Nazran	Ingushetia · Russia
+5	Nazranovskiy Rayon	Ingushetia · Russia
+5	Nazret	Oromia · Ethiopia
+?	Caloocan
+1	Caloocan	Philippines
+1	Caloocan	National Capital Region (Metro Manila) · Philippines
+?	Granja
+1	Granja	Ceará · Brazil
+5	Granja de Acegua	Cerro Largo · Uruguay
+5	Granja de Moreruela	Zamora · Spain
+5	Granja de Rocamora	Alicante · Spain
+5	Granja de Torrehermosa	Badajoz · Spain
+5	Granja Pallero	Cerro Largo · Uruguay
+5	Granjas Ampliación Santa Rosa	Estado de México · Mexico
+?	Benghaz
+3	Benghazi	Libya
+5	Benghazi	Benghazi · Libya
+?	Kaédi
+1	Kaédi	Gorgol · Mauritania
+?	Fontan
+3	Fontana, Gozo	Malta
+5	Fontana	California · United States
+5	Fontana	Fontana · Malta
+5	Fontana	Chaco · Argentina
+5	Fontana	Wisconsin · United States
+5	Fontana Liri	Frosinone · Italy
+5	Fontanafredda	Pordenone · Italy
+5	Fontanals de Cerdanya	Girona · Spain
+?	Littl
+3	Arkansas	United States of America   /   Little Rock
+5	Little Canada	Minnesota · United States
+5	Little Cayman	Little Cayman · Cayman Islands
+5	Little Chalfont	Buckinghamshire · United Kingdom
+5	Little Chute	Wisconsin · United States
+5	Little Egg Harbor	New Jersey · United States
+5	Little Elm	Texas · United States
+5	Little Falls	New Jersey · United States
+?	Malat
+3	Malatya	Türkiye   /   Malatya
+5	Mala Tokmachka	Zaporizka · Ukraine
+5	Malataverne	Drôme · France
+5	Malatya	City
+?	Alvora
+5	Alvorada	Rio Grande do Sul · Brazil
+5	Alvorada	Tocantins · Brazil
+5	Alvorada d'Oeste	Rondônia · Brazil
+5	Alvorada de Minas	Minas Gerais · Brazil
+5	Alvorada do Gurguéia	Piauí · Brazil
+5	Alvorada do Norte	Goiás · Brazil
+5	Alvorada do Sul	Paraná · Brazil
+?	María Trinidad Sánchez
+1	María Trinidad Sánchez	Dominican Republic
+?	Yur
+5	Yur’yanskiy Rayon	Kirov · Russia
+5	Yur’yev-Pol’skiy	Vladimir · Russia
+5	Yur’yevets	Ivanovo · Russia
+5	Yur’yevetskiy Rayon	Ivanovo · Russia
+5	Yur”yivs’kyy Rayon	Dnipropetrovska · Ukraine
+5	Yura	Arequipa · Peru
+5	Yurécuaro	Michoacán de Ocampo · Mexico
+5	Yüreğir	Adana · Turkey
+?	Kasese
+1	Kasese	Uganda
+1	Kasese	Western · Uganda
+?	Sa
+2	Antigua and Barbuda	North America   /   Saint John's
+2	Bosnia and Herzegovina	Europe   /   Sarajevo
+2	Chile	South America   /   Santiago
+2	Costa Rica	North America   /   San José
+2	Dominican Republic	North America   /   Santo Domingo
+2	El Salvador	North America   /   San Salvador
+2	Grenada	North America   /   Saint George's
+2	Guernsey	Europe   /   Saint Peter Port
+?	Saint Ge
+2	Grenada	North America   /   Saint George's
+3	Saint George	Antigua and Barbuda
+3	Saint George	Barbados
+3	Saint George	Dominica
+3	Saint George	Grenada
+3	Saint George	Saint Vincent and the Grenadines
+3	Saint George Basseterre	Saint Kitts and Nevis
+3	Saint George Gingerland	Saint Kitts and Nevis
+?	Pointe-à-Pitre
+1	Pointe-à-Pitre	Pointe-à-Pitre · Guadeloupe
+?	Dihok
+1	Dihok	Iraq
+1	Dihok	Dohuk · Iraq
+?	Chicouti
+5	Chicoutimi	City
+?	North Br
+3	North Brabant	Netherlands   /   's-Hertogenbosch
+5	North Braddock	Pennsylvania · United States
+5	North Branch	Minnesota · United States
+5	North Branch	Michigan · United States
+5	North Branch	Pennsylvania · United States
+5	North Branford	Connecticut · United States
+5	North Brighton	South Australia · Australia
+5	North Brookfield	Massachusetts · United States
+?	Wate
+3	Waterford (City)	Ireland
+3	Waterford (County)	Ireland
+5	Water Eaton	Milton Keynes · United Kingdom
+5	Waterberg	Limpopo · South Africa
+5	Waterboro	Maine · United States
+5	Waterbury	Connecticut · United States
+5	Waterford	Michigan · United States
+5	Waterford	Waterford · Ireland
+?	Mariehamn
+0	Aland	Europe   /   Mariehamn
+1	Mariehamn	Aland
+1	Mariehamn	Mariehamn · Aland Islands
+?	Mudan
+5	Mudan Township	Pingtung · Taiwan
+5	Mudangiang	City
+5	Mudanya	Bursa · Turkey
+?	Piet
+3	KwaZulu-Natal	South Africa   /   Pietermaritzburg
+3	Pietà	Malta
+5	Piet Retief	Mpumalanga · South Africa
+5	Pietà	Pietà · Malta
+5	Pieterlen	Bern · Switzerland
+5	Pietermaritzburg	KwaZulu-Natal · South Africa
+5	Pietra Ligure	Savona · Italy
+5	Pietragalla	Potenza · Italy
+?	Gor
+1	Gor	Granada · Spain
+3	Goranboy	Azerbaijan
+3	Gorenja vas-Poljane	Slovenia
+3	Gorgol	Mauritania
+3	Gorišnica	Slovenia
+3	Gorj	Romania
+3	Gornja Radgona	Slovenia
+3	Gornji Grad	Slovenia
+?	Oued
+3	Oued el Dahab	Morocco
+5	Oued Amlil	Fès-Meknès · Morocco
+5	Oued el Abtal	Mascara · Algeria
+5	Oued el Alleug	Blida · Algeria
+5	Oued Fodda	Chlef · Algeria
+5	Oued Laou	Tétouan · Morocco
+5	Oued Lill	Manouba · Tunisia
+5	Oued Meliz	Jendouba · Tunisia
+?	Settat
+1	Settat	Settat · Morocco
+?	Mata
+-1	Mat	Dibër · Albania
+1	Mata	Rio Grande do Sul · Brazil
+2	Wallis and Futuna	Oceania   /   Mata-Utu
+3	Matabeleland North	Zimbabwe
+3	Matabeleland South	Zimbabwe
+3	Matagalpa	Nicaragua
+3	Mātale	Sri Lanka
+3	Matam	Senegal
+?	Serdobsk
+1	Serdobsk	Penza · Russia
+?	Marsa
+1	Marsa	Malta
+1	Marsa	Marsa · Malta
+1	Mârșa	Giurgiu · Romania
+1	Mârșa	Sibiu · Romania
+3	Marsabit	Kenya   /   Marsabit
+3	Marsaskala	Malta
+3	Marsaxlokk	Malta
+5	Marsa Alam	Red Sea · Egypt
+?	Navaj
+5	Navajas	Castellón · Spain
+5	Navajas	Jalisco · Mexico
+5	Navajo	New Mexico · United States
+5	Navajoa	City
+5	Navajún	La Rioja · Spain
+?	Tak
+1	Tak	Thailand
+1	Tak	Tak · Thailand
+3	Kagawa	Japan   /   Takamatsu
+3	Takamaka	Seychelles
+3	Takêv	Cambodia
+3	Takhar	Afghanistan
+5	Ta Khmau	Kandal · Cambodia
+5	Takab	West Azarbaijan · Iran
+?	Tess
+5	Tessala	Sidi Bel Abbès · Algeria
+5	Tessalit	City
+5	Tessaoua	Maradi · Niger
+5	Tessé-la-Madeleine	Orne · France
+5	Tessenderlo	Limburg · Belgium
+5	Tessenei	City
+5	Tessennano	Viterbo · Italy
+5	Tessera	Venice · Italy
+?	Distri
+3	District of Columbia	United States of America   /   Washington, D.C.
+3	Distrito Capital	Venezuela
+3	Distrito Federal	Brazil   /   Brasília
+3	Distrito Nacional	Dominican Republic
+5	Distrito Central	Francisco Morazán · Honduras
+5	Distrito de Alanje	Chiriquí Province · Panama
+5	Distrito de Barú	Chiriquí Province · Panama
+5	Distrito de Boquete	Chiriquí Province · Panama
+?	El Aris
+5	El Arish	City
+?	Es
+2	Estonia	Europe   /   Tallinn
+2	eSwatini	Africa   /   Mbabane
+3	Escaldes-Engordany	Andorra
+3	Eschen	Liechtenstein
+3	Escuintla	Guatemala
+3	Esfahan	Iran
+3	Eskisehir	Türkiye   /   Eskişehir
+3	Esmeraldas	Ecuador
+?	Lisbon
+0	Portugal	Europe   /   Lisbon
+1	Lisbon	Lisbon · Portugal
+1	Lisbon	Maine · United States
+1	Lisbon	New York · United States
+1	Lisbon	Connecticut · United States
+1	Lisbon	Ohio · United States
+1	Lisbon	Iowa · United States
+1	Lisbon	North Dakota · United States
+?	Niuas
+1	Niuas	Tonga
+?	Dawr
+5	Dawra	City
+?	Missi
+3	Mississippi	United States of America   /   Jackson
+5	Missillac	Loire-Atlantique · France
+5	Mission	Texas · United States
+5	Mission	British Columbia · Canada
+5	Mission	Kansas · United States
+5	Mission	Illinois · United States
+5	Mission	South Dakota · United States
+5	Mission	Oregon · United States
+?	Inverc
+3	Inverclyde	United Kingdom
+5	Invercargill	Southland · New Zealand

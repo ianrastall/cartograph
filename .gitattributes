@@ -1,0 +1,7 @@
+* text=auto
+*.bin binary
+*.png binary
+*.tsv -text
+/tests/reference/* -text
+*.mbtiles binary
+/content/** -text

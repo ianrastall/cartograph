@@ -1,0 +1,7 @@
+/build/
+/tools/reference/bin/
+/tools/reference/obj/
+CMakeUserPresets.json
+/.vs/
+*Setup.exe
+__pycache__/
