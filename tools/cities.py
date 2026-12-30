@@ -1,10 +1,10 @@
 """Makes content/atlas/cities.tsv from tools/cities.txt: country, city, longitude, latitude, 1 for the capital, region, time zone.
 
-cities.py <file> <file> ; both come from the atlas of the Unity version:
-  localities.tsv, and a list "name <tab> rank <tab> longitude <tab> latitude" of its major towns ("-" for none).
+cities.py <localities.tsv of the Unity version>
+The major towns at the start of physical.bin are the second source. Run capitals.py first if the capitals have changed.
 What neither has is in cities_fixes.py. The names and capitals of the countries come from cartograph-cli <atlas> countries.
 """
-import collections, pathlib, subprocess, sys, unicodedata
+import collections, pathlib, struct, subprocess, sys, unicodedata
 here = pathlib.Path(__file__).resolve().parent
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -19,10 +19,12 @@ for line in open(sys.argv[1], encoding='utf-8'):
     f = line.rstrip('\r\n').split('\t')
     towns[f[5].lower(), fold(f[2])].append((int(f[1] or 0), float(f[3]), float(f[4]), f[7], f[9]))
 major = collections.defaultdict(list)
-if sys.argv[2] != '-':
-    for line in open(sys.argv[2], encoding='utf-8'):
-        f = line.rstrip('\r\n').split('\t')
-        major[fold(f[0])].append((-int(f[1]), float(f[2]), float(f[3])))
+data = (here.parent / 'content/atlas/physical.bin').read_bytes()
+at_ = 4
+for _ in range(struct.unpack_from('<i', data)[0]):
+    rank, x, y, n = struct.unpack_from('<iffi', data, at_)
+    major[fold(data[at_ + 16:at_ + 16 + n].decode('utf-8'))].append((-rank, x, y))
+    at_ += 16 + n
 
 cli = here.parent / 'build/windows-msvc-release/bin/cartograph-cli.exe'
 def ask(*words):

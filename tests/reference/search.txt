@@ -77,7 +77,7 @@
 2	Albania	Europe   /   Tirana
 2	Algeria	Africa   /   Algiers
 2	American Samoa	Oceania   /   Pago Pago
-2	Andorra	Europe   /   Andorra
+2	Andorra	Europe   /   Andorra la Vella
 2	Angola	Africa   /   Luanda
 ?	Côte d'Ivoire
 ?	al
@@ -140,8 +140,8 @@
 3	Delta	Nigeria   /   Asaba
 3	Delta Amacuro	Venezuela
 3	Jura	Switzerland   /   Delémont
+6	Equatorial Guinea	Africa   /   Ciudad de la Paz
 6	India	Asia   /   New Delhi
-7	Agusan del Norte	Philippines
 ?	Victori
 2	Seychelles	Africa   /   Victoria
 3	British Columbia	Canada   /   Victoria
@@ -160,7 +160,7 @@
 ?	Foz do I
 ?	Olom
 3	Olomoucký	Czechia
-6	Colombia	South America   /   Bogota
+6	Colombia	South America   /   Bogotá
 6	Solomon Islands	Oceania   /   Honiara
 6	Sri Lanka	Asia   /   Colombo
 7	North Solomons	Papua New Guinea
@@ -196,7 +196,6 @@
 ?	New Taip
 3	New Taipei City	Taiwan
 ?	Mala
-2	Equatorial Guinea	Africa   /   Malabo
 2	Malawi	Africa   /   Lilongwe
 2	Malaysia	Asia   /   Kuala Lumpur
 3	Malabon	Philippines
@@ -204,6 +203,7 @@
 3	Malampa	Vanuatu
 3	Malanje	Angola
 3	Malatya	Türkiye   /   Malatya
+6	Guatemala	North America   /   Guatemala City
 ?	Aiken
 ?	Klina
 1	Klina	Kosovo
@@ -317,6 +317,7 @@
 ?	Gulu
 1	Gulu	Uganda
 ?	Gi
+2	Burundi	Africa   /   Gitega
 2	Gibraltar	Europe   /   Gibraltar
 3	Gia Lai	Vietnam
 3	Gifu	Japan   /   Gifu
@@ -324,7 +325,6 @@
 3	Giresun	Türkiye   /   Giresun
 3	Gisborne District	New Zealand
 3	Gitega	Burundi
-3	Giurgiu	Romania
 ?	Nangarh
 3	Nangarhar	Afghanistan
 ?	Quetzaltenango
@@ -341,7 +341,6 @@
 3	Nidwalden	Switzerland   /   Stans
 3	St. Gallen	Switzerland   /   St. Gallen
 ?	Ab
-2	Ivory Coast	Africa   /   Abidjan
 2	Nigeria	Africa   /   Abuja
 2	United Arab Emirates	Asia   /   Abu Dhabi
 3	Aberdeen	United Kingdom
@@ -349,6 +348,7 @@
 3	Abia	Nigeria   /   Umuahia
 3	Abim	Uganda
 3	Abkhazia	Georgia
+3	Abra	Philippines
 ?	Trans Nzoia
 1	Trans Nzoia	Kenya   /   Kitale
 ?	Smole
@@ -357,7 +357,7 @@
 3	Croydon	United Kingdom
 ?	Pal
 2	Federated States of Micronesia	Oceania   /   Palikir
-2	Palau	Oceania   /   Melekeok
+2	Palau	Oceania   /   Ngerulmud
 2	Palestine	Asia   /   Gaza City
 3	Balearic Islands	Spain   /   Palma
 3	Palauli	Samoa
@@ -467,7 +467,6 @@
 3	Canary Islands	Spain   /   Las Palmas / Santa Cruz de Tenerife
 3	L'Artibonite	Haiti
 ?	Gra
-2	Turks and Caicos Islands	North America   /   Grand Turk
 3	Gracias a Dios	Honduras
 3	Grad	Slovenia
 3	Grad Beograd	Republic of Serbia
@@ -475,6 +474,7 @@
 3	Grad Zagreb	Croatia
 3	Gradsko	North Macedonia
 3	Granada	Nicaragua
+3	Grand Bassa	Liberia
 ?	Tacna
 1	Tacna	Peru
 ?	Myko
@@ -517,14 +517,14 @@
 3	West Coast	New Zealand
 3	West Dunbartonshire	United Kingdom
 ?	Port
+2	Benin	Africa   /   Porto-Novo
 2	Haiti	North America   /   Port-au-Prince
 2	Mauritius	Africa   /   Port Louis
 2	Papua New Guinea	Oceania   /   Port Moresby
 2	Portugal	Europe   /   Lisbon
-2	Trinidad and Tobago	North America   /   Port-of-Spain
+2	Trinidad and Tobago	North America   /   Port of Spain
 2	Vanuatu	Oceania   /   Port Vila
 3	Port Glaud	Seychelles
-3	Port Louis	Mauritius
 ?	Zalaege
 3	Zalaegerszeg	Hungary
 ?	Katherine

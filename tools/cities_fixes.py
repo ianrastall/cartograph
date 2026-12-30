@@ -7,8 +7,7 @@ ALIASES = {
     ('Haiti', 'Cap-Haïtien'): ['Okap', 'Cap Haitien'],
     ('Qatar', 'Al Khor'): ['Al Khawr'],
     ('Yemen', 'Taiz'): ["Ta'izz", 'Ta‘izz'],
-    ('Denmark', 'København'): ['Copenhagen'],
-    ('Kazakhstan', 'Nur-Sultan'): ['Astana'],
+    ('Kazakhstan', 'Astana'): ['Nur-Sultan'],
 }
 # (country, city): longitude, latitude, region, time zone
 PLACES = {

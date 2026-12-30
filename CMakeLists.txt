@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(Cartograph VERSION 0.2.0 LANGUAGES C CXX)
+project(Cartograph VERSION 0.2.1 LANGUAGES C CXX)
 include(CTest)
 option(CARTOGRAPH_GUI "Build the Qt desktop preview" ON)
 set(CMAKE_C_STANDARD 17)

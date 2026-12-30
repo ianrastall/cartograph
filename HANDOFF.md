@@ -1,6 +1,6 @@
-# Cartograph C17 0.2.0 – handoff
+# Cartograph C17 0.2.1 – handoff
 
-30 December 2026. Exploring, practice rounds, the capital and biggest cities of each country, settings and text size, installer. See the [migration](docs/migration.md). Installed on the user's account and committed locally on 30 December 2026; not published, and there is no remote.
+30 December 2026. Exploring, practice rounds, the capital and biggest cities of each country, settings and text size, installer. See the [migration](docs/migration.md). 0.2.1 corrects capitals. Installed on the user's account and committed locally on 30 December 2026; nothing is published, and there is no remote.
 
 **This is a geography quiz, not a road map.** 0.1.0 also had streets, roads, exact borders and detailed shores from the user's 250 GB of Offline Maps, and 160,756 towns. The user tried it and wanted none of that: capital, biggest cities, and that's it. It is all in commit `066d2a8` if it is ever needed. Don't bring it back unasked.
 
@@ -14,12 +14,14 @@
 | `services/` | `Settings`: the file `%LOCALAPPDATA%\Cartograph C17\settings.ini`. Values that make no sense count as missing. |
 | `app/` | Qt Widgets: `MapView` shows the picture and the names, `PracticePanel` the question and the result, `MainWindow` the rest. `TextSize` holds rules that are run again when the size changes: put every fixed size through it. `smoke.cpp` is the test that uses the window. |
 | `installer/` | `build.ps1` makes the installer, `stage.ps1` collects what is shipped, `test.ps1` tries it, `licences/` goes beside the program. |
-| `content/` | The atlas, copied unchanged, and `cities.tsv`. The build puts it beside the programs. |
+| `content/` | The atlas, unchanged but for 15 capitals, and `cities.tsv`. The build puts it beside the programs. |
 | `tests/reference/` | What the original C# code answers. `tools/reference/run.ps1` makes it again, and `core/fold_table.inc` with it (needs .NET 10 and the Unity project). |
 
 ## Cities
 
-`tools/cities.txt` says which cities each country has, the biggest first: two or three, five for large countries, eight for the largest, and the capital if it is not among them. It is written by hand, because the populations in the original's data are missing or wrong too often to choose by. `tools/cities.py` finds their positions in the original's `localities.tsv` and writes `content/atlas/cities.tsv`; `tools/cities_fixes.py` has other spellings and the few positions that were missing or wrong. Update `content/SHA256SUMS` afterwards.
+`tools/cities.txt` says which cities each country has, the biggest first: two or three, five for large countries, eight for the largest, and the capital if it is not among them. It is written by hand, because the populations in the original's data are missing or wrong too often to choose by. `tools/cities.py` finds their positions in the original's `localities.tsv` and writes `content/atlas/cities.tsv`; `tools/cities_fixes.py` has other spellings and the few positions that were missing or wrong.
+
+The capitals of the original are partly out of date. `tools/capitals.py` corrects 15 of them and makes `content/atlas/atlas.bin` from the original's; it also says by which rule. All others were compared with the Factbook entries inside the atlas. After a change run `capitals.py`, build (`cities.py` asks `cartograph-cli`), `cities.py`, `tools/reference/run.ps1`, and renew `content/SHA256SUMS`.
 
 `cg_chart_cities` decides which to name: first the chosen country's, then the capitals of countries that are large enough in the picture, then their other cities. With divisions open, only that country's. `MapView::cities` puts each name on a free side of its dot. During a round there are none until the question is answered.
 
@@ -72,7 +74,7 @@ Drawing fits into a frame at 60 Hz except for very large pictures. No assembly: 
 
 ## Known gaps
 
-- Some capitals in the atlas are out of date or debatable, on the cards and in the Capitals rounds: Kazakhstan (Nur-Sultan, now Astana), Tanzania (Dar es Salaam), Burundi (Bujumbura), Ivory Coast (Abidjan), Benin (Cotonou). Spellings vary: København, Bogota.
+- The atlas gives Gaza City as the capital of Palestine and Bir Lehlou as that of Western Sahara, both disputed. Neither is asked in a round. The Factbook text for Equatorial Guinea still speaks of Malabo.
 - Scores are not kept after a round, as in the original.
 - Not yet tried with a screen reader or high contrast. The colours are fixed, so high contrast is not followed.
 - The installer is not signed.

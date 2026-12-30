@@ -42,7 +42,7 @@ This builds, tests and makes `CartographC17Setup.exe` (needs Inno Setup 6). `ins
 
 ## Data
 
-The atlas comes unchanged from the Unity version, except for the short list of cities; `content/SHA256SUMS` lists the files and `content/credits` the sources and their licences. Factbook figures are archival. Some boundaries are historical, and the coordinates of a city may be those of a nearby centre. Flags are from Flagpedia. Rivers and lakes are from Natural Earth. Boundaries and centres include geoBoundaries, GeoNames and © OpenStreetMap contributors. The countries-states-cities database and data derived from OpenStreetMap are used under the ODbL 1.0.
+The atlas comes unchanged from the Unity version, except for the short list of cities and 15 corrected capitals; `content/SHA256SUMS` lists the files and `content/credits` the sources and their licences. Factbook figures are archival. Some boundaries are historical, and the coordinates of a city may be those of a nearby centre. Flags are from Flagpedia. Rivers and lakes are from Natural Earth. Boundaries and centres include geoBoundaries, GeoNames and © OpenStreetMap contributors. The countries-states-cities database and data derived from OpenStreetMap are used under the ODbL 1.0.
 
 ## Licence
 

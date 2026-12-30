@@ -216,6 +216,14 @@ static void test_cities(const cg_atlas *a) {
         if (!there) printf("not found: %s\n", asked[i].words);
         CHECK(there);
     }
+    /* Capitals that the original has wrong */
+    const struct { const char *country, *capital; } right[] = {{"Andorra", "Andorra la Vella"}, {"Benin", "Porto-Novo"}, {"Burundi", "Gitega"},
+        {"Denmark", "Copenhagen"}, {"Equatorial Guinea", "Ciudad de la Paz"}, {"Ivory Coast", "Yamoussoukro"}, {"Kazakhstan", "Astana"},
+        {"South Africa", "Pretoria"}, {"United Republic of Tanzania", "Dodoma"}};
+    for (size_t i = 0; i < sizeof right / sizeof *right; ++i) {
+        const cg_place *p = cg_place_at(a, named(a, 0, right[i].country));
+        CHECK(p && strcmp(p->capital, right[i].capital) == 0 && cg_pick(a, 0, p->pin) == named(a, 0, right[i].country));
+    }
     /* What Enter opens */
     const struct { const char *words; bool city; const char *name; } first[] = {{"milan", true, "Milan"}, {"paris", true, "Paris"}, {"luxembourg", false, "Luxembourg"},
         {"singapore", false, "Singapore"}, {"italy", false, "Italy"}, {"lombardy", false, "Lombardy"}, {"mexico", false, "Mexico"}, {"mexico city", true, "Mexico City"}};
