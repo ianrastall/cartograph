@@ -20,7 +20,7 @@ The core knows nothing of Qt. It takes a scene and returns pixels, so another sh
 
 1. **Explore.** Atlas, map, search, cards, divisions, random place. *Done 30 December 2026.*
 2. **Practice and town names.** Find on Map, Capitals and Flags with scope by continent, keys 1–4, score and review of the misses, in a view model of its own. Names of cities on the map, that open their cards. A whole round can be played with the mouse alone and with the keyboard alone. *Done 30 December 2026.*
-3. **Remembering and size.** Window position, switches, practice area and last opening country, in `%LOCALAPPDATA%\Cartograph C17`. Text size from 80 to 200 %, on top of Windows' own setting. *Done 30 December 2026.*
-4. **Installable.** Licence, notices for Qt and the data, icon, per-user Inno Setup installer with its own Start entry **Cartograph C17**. *Done 30 December 2026, tried in a scratch folder.*
+3. **Remembering and size.** Window position, switches, practice area and last opening country, in `%LOCALAPPDATA%\Cartograph`. Text size from 80 to 200 %, on top of Windows' own setting. *Done 30 December 2026.*
+4. **Installable.** Licence, notices for Qt and the data, icon, per-user Inno Setup installer with its own Start entry **Cartograph**. *Done 30 December 2026, tried in a scratch folder.*
 5. **Streets, tried and dropped.** 0.1.0 drew streets, exact borders and shores from the packages of another program, Offline Maps. In use it was far too much for a geography quiz. 0.2.0 has the capital and the biggest cities of each country, and needs no other maps. *Decided and done 30 December 2026.*
 6. **Replacing the original.** Only once steps 2 to 5 are done: the name Cartograph, version 1.0.

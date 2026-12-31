@@ -2,6 +2,7 @@
 #include "settings.hpp"
 #include "../app/placement.hpp"
 #include <QCoreApplication>
+#include <QDir>
 #include <QFile>
 #include <QRandomGenerator>
 #include <QTemporaryDir>
@@ -57,8 +58,20 @@ int main(int argc, char **argv) {
     nowhere.set("text", 90);
     nowhere.write();
     CHECK(nowhere.number("text", 100, 80, 200) == 90);
+    // The folder from when the program had another name comes along, once.
+    {
+        QTemporaryDir old;
+        qputenv("LOCALAPPDATA", old.path().toUtf8());
+        const QDir local(old.path());
+        local.mkpath("Cartograph C17/Maps");
+        { QFile f(local.filePath("Cartograph C17/settings.ini")); (void)f.open(QFile::WriteOnly); f.write("[General]\nzoom=5\n"); }
+        const QString here = Settings::defaultFile();
+        CHECK(here == local.filePath("Cartograph/settings.ini") && Settings(here).text("zoom") == "5" && !local.exists("Cartograph C17") && local.exists("Cartograph/Maps"));
+        local.mkpath("Cartograph C17");
+        CHECK(Settings::defaultFile() == here && local.exists("Cartograph C17"));
+    }
     qputenv("LOCALAPPDATA", "C:\\Some where");
-    CHECK(Settings::defaultFile() == "C:/Some where/Cartograph C17/settings.ini");
+    CHECK(Settings::defaultFile() == "C:/Some where/Cartograph/settings.ini");
     // Below a taskbar at the top, the title bar can still be reached.
     const QRect below(0, 48, 1920, 1032);
     CHECK(placed({0, 0, 1553, 964}, below, false) == QRect(0, 48, 1553, 964));

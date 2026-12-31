@@ -6,12 +6,12 @@ add_library(cartograph_vm STATIC ../viewmodels/atlas_model.cpp ../viewmodels/atl
 target_include_directories(cartograph_vm PUBLIC ../viewmodels ../services)
 target_link_libraries(cartograph_vm PUBLIC Qt6::Core cartograph_core)
 configure_file(icon.rc.in "${CMAKE_CURRENT_BINARY_DIR}/icon.rc" @ONLY)
-qt_add_executable(CartographC17 WIN32 "${CMAKE_CURRENT_BINARY_DIR}/icon.rc" main.cpp main_window.cpp main_window.hpp map_view.cpp map_view.hpp
+qt_add_executable(Cartograph WIN32 "${CMAKE_CURRENT_BINARY_DIR}/icon.rc" main.cpp main_window.cpp main_window.hpp map_view.cpp map_view.hpp
     practice_panel.cpp practice_panel.hpp smoke.cpp smoke.hpp text_size.cpp text_size.hpp theme.hpp)
-target_link_libraries(CartographC17 PRIVATE cartograph_vm Qt6::Widgets shell32)
-add_dependencies(CartographC17 atlas)
+target_link_libraries(Cartograph PRIVATE cartograph_vm Qt6::Widgets shell32)
+add_dependencies(Cartograph atlas)
 if(MSVC)
-    foreach(t cartograph_vm CartographC17)
+    foreach(t cartograph_vm Cartograph)
         target_compile_options(${t} PRIVATE /utf-8 /W4 /permissive- /Zc:__cplusplus)
     endforeach()
 endif()
@@ -31,7 +31,7 @@ if(BUILD_TESTING)
         file(COPY "$ENV{SystemRoot}/Fonts/${f}.ttf" DESTINATION "${CMAKE_BINARY_DIR}/fonts")
     endforeach()
     foreach(t screen screen-150 screen-small)
-        add_test(NAME app.${t} COMMAND CartographC17 --smoke-test WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}/tests")
+        add_test(NAME app.${t} COMMAND Cartograph --smoke-test WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}/tests")
     endforeach()
     set_tests_properties(viewmodel.atlas viewmodel.quiz viewmodel.settings app.screen app.screen-150 app.screen-small PROPERTIES TIMEOUT 60
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QPA_FONTDIR=${CMAKE_BINARY_DIR}/fonts;QT_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt6::Core>/../plugins"

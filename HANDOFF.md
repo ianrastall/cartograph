@@ -1,6 +1,6 @@
-# Cartograph C17 0.2.1 – handoff
+# Cartograph 0.3.0 – handoff
 
-30 December 2026. Exploring, practice rounds, the capital and biggest cities of each country, settings and text size, installer. See the [migration](docs/migration.md). 0.2.1 corrects capitals. Published at <https://github.com/ianrastall/cartograph>.
+30 December 2026. Exploring, practice rounds, the capital and biggest cities of each country, settings and text size, installer. See the [migration](docs/migration.md). 0.2.1 corrects capitals. 0.3.0 has the plain name (before, it was called "Cartograph C17"; the data folder and the installed copy are taken over) and compiler protections. Published at <https://github.com/ianrastall/cartograph>.
 
 **This is a geography quiz, not a road map.** 0.1.0 also had streets, roads, exact borders and detailed shores, read from map packages of 250 GB, and 160,756 towns. In use that was far too much: capital, biggest cities, and that's it. It is all in commit `066d2a8` if it is ever needed.
 
@@ -11,7 +11,7 @@
 | `core/` | C17 library: reading the atlas, finding the place at a point, search, and drawing the map into 32-bit pixels. `cartograph.h` is all that others use. Only `file_windows.c` touches the system. |
 | `cli/` | `cartograph-cli`: search, place at a point, map as a BMP file |
 | `viewmodels/` | Qt Core only. `AtlasModel`: the chosen place, its card, search, and movements of the map. Reads the atlas in the background. `QuizModel`: the rounds; it tells `AtlasModel` what the map may show. |
-| `services/` | `Settings`: the file `%LOCALAPPDATA%\Cartograph C17\settings.ini`. Values that make no sense count as missing. |
+| `services/` | `Settings`: the file `%LOCALAPPDATA%\Cartograph\settings.ini`. Values that make no sense count as missing. |
 | `app/` | Qt Widgets: `MapView` shows the picture and the names, `PracticePanel` the question and the result, `MainWindow` the rest. `TextSize` holds rules that are run again when the size changes: put every fixed size through it. `smoke.cpp` is the test that uses the window. |
 | `installer/` | `build.ps1` makes the installer, `stage.ps1` collects what is shipped, `test.ps1` tries it, `licences/` goes beside the program. |
 | `content/` | The atlas, unchanged but for 15 capitals, and `cities.tsv`. The build puts it beside the programs. |
@@ -40,7 +40,7 @@ Windows may open a window behind a taskbar at the top, where its title bar canno
 - **viewmodel.atlas** – cards, divisions, cities, dragging, a missing atlas, closing while it still reads.
 - **viewmodel.quiz** – whole rounds of every game in every part of the world, Find on Map and Capitals in every country with divisions, and that no question shows its answer on the map.
 - **viewmodel.settings** – what is kept, 300 damaged files, no place to write; where a window goes with a taskbar at the top or left.
-- **app.screen**, **app.screen-150**, **app.screen-small** – on virtual screens of 2560 × 1440, the same at 150 %, and 1366 × 768: the real window off screen, used with keys, mouse and buttons: among others, a round on the map with the mouse alone and one with the keyboard alone, larger text, and that a second window has everything the first one was left with. `CartographC17 --smoke-test <folder>` also saves pictures; outside the tests it needs `QT_QPA_FONTDIR` (the build makes `fonts`) and a screen file from `tests/`, or it fails.
+- **app.screen**, **app.screen-150**, **app.screen-small** – on virtual screens of 2560 × 1440, the same at 150 %, and 1366 × 768: the real window off screen, used with keys, mouse and buttons: among others, a round on the map with the mouse alone and one with the keyboard alone, larger text, and that a second window has everything the first one was left with. `Cartograph --smoke-test <folder>` also saves pictures; outside the tests it needs `QT_QPA_FONTDIR` (the build makes `fonts`) and a screen file from `tests/`, or it fails.
 - `installer/test.ps1` (half a minute, not part of `build.ps1`) – a trial installer with another name and identity, in a scratch folder: refusal while the program is open, complete atlas, licences, shortcut, start without developer tools on the path, update, removal, settings kept.
 
 ## Speed

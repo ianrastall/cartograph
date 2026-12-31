@@ -2,10 +2,16 @@
 #include <QDir>
 #include <QStandardPaths>
 
+// Up to 0.2.1 the program had another name, and so had its folder.
+static QString ownFolder(const QDir &local) {
+    const QString now = local.filePath("Cartograph"), before = local.filePath("Cartograph C17");
+    return QFileInfo::exists(now) || !QFileInfo::exists(before) || QDir().rename(before, now) ? now : before;
+}
+
 QString Settings::defaultFile() {
     QString folder = qEnvironmentVariable("LOCALAPPDATA");
     if (folder.isEmpty()) folder = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
-    return QDir(folder).filePath("Cartograph C17/settings.ini");
+    return ownFolder(folder) + "/settings.ini";
 }
 
 bool Settings::flag(const char *name, bool otherwise) const {

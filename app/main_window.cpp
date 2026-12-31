@@ -27,7 +27,7 @@ static void showWhenOn(QPushButton *b) {
 
 MainWindow::MainWindow(AtlasModel &model, QuizModel &quiz, Settings &settings)
     : model_(model), quiz_(quiz), settings_(settings), size_(settings.number("text", 100, 80, 200), this) {
-    setWindowTitle(tr("Cartograph C17"));
+    setWindowTitle(tr("Cartograph"));
     const QSize room = screen()->availableSize();
     size_.apply([=, this] {
         setMinimumSize(std::min(size_.px(TextSize::WindowWidth), room.width()), std::min(size_.px(TextSize::WindowHeight), room.height() - 32));
@@ -199,7 +199,7 @@ void MainWindow::about() {
     box->setWindowTitle(tr("About Cartograph"));
     box->setTextFormat(Qt::RichText);
     box->setTextInteractionFlags(Qt::TextBrowserInteraction);
-    box->setText(tr("<h3>Cartograph C17 %1</h3>"
+    box->setText(tr("<h3>Cartograph %1</h3>"
         "<p>An offline atlas. Its own code is in the public domain.</p>"
         "<p><b>Facts</b>: CIA World Factbook, with the dates of its figures.<br>"
         "<b>Cities and divisions</b>: <a href='https://github.com/dr5hn/countries-states-cities-database'>Countries, States and Cities Database</a>, "

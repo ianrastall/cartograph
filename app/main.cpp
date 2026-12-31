@@ -8,10 +8,11 @@
 #include <shobjidl.h>
 
 int main(int argc, char **argv) {
-    SetCurrentProcessExplicitAppUserModelID(L"Oberon.Cartograph.C17");
-    CreateMutexW(nullptr, FALSE, L"Oberon.Cartograph.C17");      // tells the installer that it is open
+    SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);      // never from the folder a file was opened in
+    SetCurrentProcessExplicitAppUserModelID(L"Oberon.Cartograph");
+    CreateMutexW(nullptr, FALSE, L"Oberon.Cartograph");      // tells the installer that it is open
     QApplication app(argc, argv);
-    app.setApplicationName("Cartograph C17");
+    app.setApplicationName("Cartograph");
     app.setApplicationVersion(cg_version());
     app.setOrganizationName("Oberon");
     applyOberonDark(app);

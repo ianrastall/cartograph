@@ -1,4 +1,4 @@
-# Makes CartographC17Setup.exe from a Release build that passed its tests.
+# Makes CartographSetup.exe from a Release build that passed its tests.
 # -Trial uses the build that is there and makes an installer with a name and identity of its own, for installer\test.ps1.
 [CmdletBinding()]
 param([switch]$Trial, [string]$Out)
@@ -15,7 +15,7 @@ if (!$Trial) {
         }
     } finally { Pop-Location }
 }
-$version = (Get-Item -LiteralPath "$base\build\windows-msvc-release\bin\CartographC17.exe").VersionInfo.ProductVersion
+$version = (Get-Item -LiteralPath "$base\build\windows-msvc-release\bin\Cartograph.exe").VersionInfo.ProductVersion
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'No version.' }
 $stage = "$base\build\payload-$([guid]::NewGuid())"
 try {
@@ -30,4 +30,4 @@ try {
 } finally {
     if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse }
 }
-if ($Trial) { "$Out\CartographC17TestSetup.exe" } else { "$Out\CartographC17Setup.exe" }
+if ($Trial) { "$Out\CartographTestSetup.exe" } else { "$Out\CartographSetup.exe" }

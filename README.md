@@ -1,12 +1,12 @@
 # Cartograph
 
-A geography quiz and atlas for Windows, all offline: every country with its capital and biggest cities, the divisions of 211 countries, and a study card for each place. It has a C17 core and a C++23 window made with Qt. It is an early version, called **Cartograph C17** on the Start menu. It grew out of [Geography Challenge](https://github.com/ianrastall/geography-challenge) and a version made with Unity.
+A geography quiz and atlas for Windows, all offline: every country with its capital and biggest cities, the divisions of 211 countries, and a study card for each place. It has a C17 core and a C++23 window made with Qt. It is an early version. It grew out of [Geography Challenge](https://github.com/ianrastall/geography-challenge) and a version made with Unity.
 
 ![France, its biggest cities and its study card](docs/preview.png)
 
 ## Install
 
-Download `CartographC17Setup.exe` from the [latest release](https://github.com/ianrastall/cartograph/releases/latest) and run it. It is for 64-bit Windows 10 or 11, installs for the current user, needs no administrator rights, and adds **Cartograph C17** to the Start menu. A later installer updates the copy that is there. It is not signed, so Windows may warn about it. Remove it under Installed apps; the settings stay in `%LOCALAPPDATA%\Cartograph C17`.
+Download `CartographSetup.exe` from the [latest release](https://github.com/ianrastall/cartograph/releases/latest) and run it. It is for 64-bit Windows 10 or 11, installs for the current user, needs no administrator rights, and adds **Cartograph** to the Start menu. A later installer updates the copy that is there. It is not signed, so Windows may warn about it. Remove it under Installed apps; the settings stay in `%LOCALAPPDATA%\Cartograph`.
 
 ## What works
 
@@ -39,7 +39,7 @@ This needs Visual Studio 2026 with C++, CMake 3.28, Ninja, PowerShell 7 and Qt 6
     pwsh -File tools\preview.ps1
     pwsh -File installer\build.ps1
 
-`preview.ps1` makes `build\preview\CartographC17.exe`, which starts with a double-click. `installer\build.ps1` builds, tests and makes `CartographC17Setup.exe` (needs Inno Setup 6), and `installer\test.ps1` tries a copy of it in a scratch folder. See [HANDOFF.md](HANDOFF.md) for the details.
+`preview.ps1` makes `build\preview\Cartograph.exe`, which starts with a double-click. `installer\build.ps1` builds, tests and makes `CartographSetup.exe` (needs Inno Setup 6), and `installer\test.ps1` tries a copy of it in a scratch folder. See [HANDOFF.md](HANDOFF.md) for the details.
 
 ## Data
 
